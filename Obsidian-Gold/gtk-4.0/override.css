@@ -205,54 +205,115 @@ entry:focus-within {
   outline-color: rgba(226, 190, 104, 0.55);
 }
 
-/* --- Window Controls: Option 1 Smoked Obsidian Medallions (Libadwaita & GTK4) --- */
-windowcontrols > button {
+/* --- Mutter X11/SSD Frames (Terminator, Transmission, XWayland apps via mutter-x11-frames GTK4) --- */
+headerbar.default-decoration,
+.default-decoration.titlebar:not(headerbar) {
+  min-height: 36px;
+  padding: 4px 8px;
+}
+
+window:not(.maximized):not(.tiled):not(.fullscreen) headerbar.default-decoration,
+window:not(.maximized):not(.tiled):not(.fullscreen) .default-decoration.titlebar:not(headerbar),
+window:not(.maximized):not(.tiled):not(.fullscreen) {
+  border-radius: 12px 12px 0 0;
+}
+
+window.csd:not(.maximized):not(.tiled):not(.fullscreen) {
+  border-radius: 12px;
+}
+
+window.maximized headerbar.default-decoration,
+window.tiled headerbar.default-decoration,
+window.fullscreen headerbar.default-decoration,
+window.maximized .default-decoration.titlebar:not(headerbar),
+window.tiled .default-decoration.titlebar:not(headerbar),
+window.fullscreen .default-decoration.titlebar:not(headerbar),
+window.maximized,
+window.tiled,
+window.fullscreen {
+  border-radius: 0;
+}
+
+/* --- Window Controls: Option 1 Smoked Obsidian Medallions (Libadwaita, GTK4 & mutter-x11-frames) --- */
+windowcontrols > button,
+windowcontrols button,
+headerbar.default-decoration windowcontrols button,
+.default-decoration.titlebar:not(headerbar) windowcontrols button {
+  background: transparent;
   background-color: transparent;
   background-image: none;
   border: none;
   box-shadow: none;
-  padding: 2px;
-  margin: 0 2px;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 1px;
+  margin: 0 3px;
 }
 
-windowcontrols > button > image {
+windowcontrols > button:hover,
+windowcontrols button:hover,
+windowcontrols > button:active,
+windowcontrols button:active,
+headerbar.default-decoration windowcontrols button:hover,
+headerbar.default-decoration windowcontrols button:active {
+  background: transparent;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+windowcontrols > button > image,
+windowcontrols button > image,
+headerbar.default-decoration windowcontrols button > image,
+.default-decoration.titlebar:not(headerbar) windowcontrols button > image {
   min-width: 24px;
   min-height: 24px;
   padding: 0;
   border-radius: 9999px;
-  background-color: rgba(16, 18, 25, 0.84);
+  background-color: rgba(16, 18, 25, 0.86);
   background-image: none;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #e4e1d9;
   box-shadow: none;
 }
 
-windowcontrols > button:hover > image {
-  background-color: rgba(64, 50, 24, 0.92);
-  border-color: rgba(232, 194, 106, 0.76);
+windowcontrols > button:hover > image,
+windowcontrols button:hover > image,
+headerbar.default-decoration windowcontrols button:hover > image {
+  background-color: rgba(64, 50, 24, 0.94);
+  border-color: rgba(232, 194, 106, 0.78);
   color: #fcf2d4;
 }
 
-windowcontrols > button:active > image {
+windowcontrols > button:active > image,
+windowcontrols button:active > image,
+headerbar.default-decoration windowcontrols button:active > image {
   background-color: rgba(46, 36, 17, 0.96);
   border-color: rgba(242, 208, 124, 0.90);
   color: #fff8e4;
 }
 
-windowcontrols > button.close:hover > image {
-  background-color: rgba(94, 36, 34, 0.92);
-  border-color: rgba(224, 128, 120, 0.78);
+windowcontrols > button.close:hover > image,
+windowcontrols button.close:hover > image,
+headerbar.default-decoration windowcontrols button.close:hover > image {
+  background-color: rgba(94, 36, 34, 0.94);
+  border-color: rgba(224, 128, 120, 0.80);
   color: #ffecea;
 }
 
-windowcontrols > button.close:active > image {
+windowcontrols > button.close:active > image,
+windowcontrols button.close:active > image,
+headerbar.default-decoration windowcontrols button.close:active > image {
   background-color: rgba(74, 26, 25, 0.96);
   border-color: rgba(236, 146, 138, 0.90);
   color: #ffffff;
 }
 
-windowcontrols > button:backdrop > image {
-  background-color: rgba(14, 16, 22, 0.55);
+windowcontrols > button:backdrop > image,
+windowcontrols button:backdrop > image,
+headerbar.default-decoration windowcontrols button:backdrop > image {
+  background-color: rgba(14, 16, 22, 0.58);
   border-color: rgba(255, 255, 255, 0.06);
   color: rgba(224, 221, 214, 0.52);
 }

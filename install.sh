@@ -46,9 +46,11 @@ ln -sfn "$THEMES_DIR/$THEME_NAME/gtk-4.0/override.css" "$GTK4_CONFIG/gtk.css"
 ln -sfn "$THEMES_DIR/$THEME_NAME/gtk-4.0/override.css" "$GTK4_CONFIG/gtk-dark.css"
 ln -sfn "$THEMES_DIR/$THEME_NAME/gtk-4.0/assets" "$GTK4_CONFIG/assets"
 
-# 4. Apply GTK & Icon settings
+# 4. Apply GTK & Icon settings (toggle gtk-theme so mutter-x11-frames & running GTK apps live-reload!)
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-dark'
 gsettings set org.gnome.desktop.interface gtk-theme "$THEME_NAME"
+gsettings set org.gnome.desktop.interface icon-theme 'Yaru'
 gsettings set org.gnome.desktop.interface icon-theme "$ICON_NAME"
 
 # 5. Apply GNOME Shell theme (Quick Settings & Top Bar) via User Themes extension
