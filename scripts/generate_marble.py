@@ -204,36 +204,40 @@ def main():
     )
     qs_img.save(os.path.join(shell_assets, "quick-settings-marble.png"), optimize=True)
 
-    print("Generating seamless 1024x44 Top Bar obsidian-gold marble tile...")
-    panel_img = generate_seamless_obsidian_gold(
+    print("Generating isotropic seamless 1024x48 Top Bar obsidian-gold marble tile...")
+    # Generate at 1024x256 with base_px=4, base_py=1 (exact 256x256 square cells -> zero horizontal stretching!)
+    # Then crop a 48px band (taller than the ~32px panel, strictly seamless horizontally across X!)
+    panel_full = generate_seamless_obsidian_gold(
         width=1024,
-        height=44,
-        seed=233,
+        height=256,
+        seed=239,
         base_px=4,
         base_py=1,
-        gold_intensity=0.68,
-        vein_sharpness=27.0,
-        sparsity=0.54,
-        speck_density=0.45,
+        gold_intensity=0.72,
+        vein_sharpness=25.0,
+        sparsity=0.50,
+        speck_density=0.55,
         dark_floor=(7, 8, 11),
-        stone_hi=(14, 16, 21),
+        stone_hi=(15, 17, 22),
     )
+    panel_img = panel_full.crop((0, 96, 1024, 144))
     panel_img.save(os.path.join(shell_assets, "panel-marble.png"), optimize=True)
 
-    print("Generating seamless GTK4/GTK3 headerbar & sidebar marble tiles...")
-    header_img = generate_seamless_obsidian_gold(
+    print("Generating isotropic seamless GTK4/GTK3 headerbar & sidebar marble tiles...")
+    header_full = generate_seamless_obsidian_gold(
         width=1024,
-        height=64,
-        seed=331,
+        height=256,
+        seed=337,
         base_px=4,
         base_py=1,
         gold_intensity=0.58,
-        vein_sharpness=28.0,
-        sparsity=0.54,
+        vein_sharpness=26.0,
+        sparsity=0.52,
         speck_density=0.45,
         dark_floor=(11, 12, 16),
-        stone_hi=(18, 20, 26),
+        stone_hi=(19, 21, 27),
     )
+    header_img = header_full.crop((0, 88, 1024, 160))
     header_img.save(os.path.join(gtk4_assets, "header-marble.png"), optimize=True)
     header_img.save(os.path.join(gtk3_assets, "header-marble.png"), optimize=True)
 
@@ -244,8 +248,8 @@ def main():
         base_px=1,
         base_py=2,
         gold_intensity=0.48,
-        vein_sharpness=28.0,
-        sparsity=0.55,
+        vein_sharpness=26.0,
+        sparsity=0.53,
         speck_density=0.4,
         dark_floor=(10, 11, 15),
         stone_hi=(17, 19, 25),

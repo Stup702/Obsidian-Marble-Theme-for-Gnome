@@ -52,15 +52,15 @@ GNOME_SHELL_OVERRIDES = r"""
    Subdued deep obsidian black with sparse shiny gold marbling
    ========================================================================== */
 
-/* --- Top Panel (GPU-fast, zero CPU box-shadow blur, no cover rescaling) --- */
+/* --- Top Panel (GPU-fast, seamless full-width repeat, zero transition lag) --- */
 #panel {
   height: 2.35em;
   background-color: #08090c;
   background-image: url("assets/panel-marble.png");
-  background-repeat: repeat-x;
-  background-position: center;
+  background-repeat: repeat;
   border: 0px;
   box-shadow: none;
+  transition-duration: 0ms;
   color: #f0eee9;
   font-weight: 600;
 }
@@ -341,16 +341,21 @@ GNOME_SHELL_OVERRIDES = r"""
   background-color: rgba(218, 180, 96, 0.16);
 }
 
-/* --- Calendar, Date Menu & Notifications --- */
+/* --- Calendar, Date Menu & Notifications (lock all states to obsidian) --- */
 .calendar,
 .datemenu-today-button,
 .message,
 .events-button,
 .world-clocks-button,
-.weather-button {
-  background-color: rgba(13, 15, 20, 0.82);
+.weather-button,
+.message:focus,
+.events-button:focus,
+.world-clocks-button:focus,
+.weather-button:focus {
+  background-color: rgba(13, 15, 20, 0.88);
   border: 1px solid rgba(218, 180, 96, 0.16);
   border-radius: 12px;
+  box-shadow: none;
   color: #efede8;
 }
 
@@ -358,9 +363,14 @@ GNOME_SHELL_OVERRIDES = r"""
 .message:hover,
 .events-button:hover,
 .world-clocks-button:hover,
-.weather-button:hover {
-  background-color: rgba(24, 27, 35, 0.88);
+.weather-button:hover,
+.message:active,
+.events-button:active,
+.world-clocks-button:active,
+.weather-button:active {
+  background-color: rgba(24, 27, 35, 0.92);
   border-color: rgba(218, 180, 96, 0.30);
+  box-shadow: none;
 }
 
 .calendar .calendar-day.calendar-today {
@@ -507,12 +517,12 @@ headerbar:backdrop {
   border-bottom-color: rgba(218, 180, 96, 0.10);
 }
 
-/* --- Sidebar with Clean Hairline & Subtle Depth (1:1 non-scaled) --- */
+/* --- Sidebar with Clean Hairline & Seamless Full-Height Repeat --- */
 .navigation-sidebar,
 placessidebar {
   background-color: #0e1015;
   background-image: url("assets/sidebar-marble.png");
-  background-repeat: no-repeat;
+  background-repeat: repeat;
   background-position: top left;
 }
 
@@ -559,7 +569,6 @@ paned > separator,
 .nautilus-window listview > row,
 flowboxchild {
   border-radius: 10px;
-  transition: background-color 120ms ease, box-shadow 120ms ease;
 }
 
 .nautilus-window gridview > child:hover,

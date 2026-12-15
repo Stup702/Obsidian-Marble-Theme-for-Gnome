@@ -80,12 +80,12 @@ headerbar:backdrop {
   border-bottom-color: rgba(218, 180, 96, 0.10);
 }
 
-/* --- Sidebar with Clean Hairline & Subtle Depth (1:1 non-scaled) --- */
+/* --- Sidebar with Clean Hairline & Seamless Full-Height Repeat --- */
 .navigation-sidebar,
 placessidebar {
   background-color: #0e1015;
   background-image: url("assets/sidebar-marble.png");
-  background-repeat: no-repeat;
+  background-repeat: repeat;
   background-position: top left;
 }
 
@@ -132,7 +132,6 @@ paned > separator,
 .nautilus-window listview > row,
 flowboxchild {
   border-radius: 10px;
-  transition: background-color 120ms ease, box-shadow 120ms ease;
 }
 
 .nautilus-window gridview > child:hover,
