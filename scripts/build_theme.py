@@ -462,7 +462,7 @@ GTK4_CSS = r"""/* ==============================================================
 @define-color sidebar_fg_color #e8e5de;
 @define-color sidebar_backdrop_color #0c0d12;
 @define-color sidebar_shade_color rgba(0, 0, 0, 0.45);
-@define-color sidebar_border_color rgba(218, 180, 96, 0.16);
+@define-color sidebar_border_color rgba(218, 180, 96, 0.20);
 
 @define-color secondary_sidebar_bg_color #12141a;
 @define-color secondary_sidebar_fg_color #e6e3dc;
@@ -518,28 +518,70 @@ window.csd.tiled headerbar {
   border-radius: 0;
 }
 
-/* --- Headerbar with Whisper-Subtle Obsidian Gold Marbling (1:1 non-scaled) --- */
+/* --- Headerbar with Whisper-Subtle Obsidian Gold Marbling (pixel-exact + origin across split panes!) --- */
 headerbar {
+  min-height: 46px;
   background-color: #0e1015;
   background-image: url("assets/header-marble.png");
   background-repeat: repeat-x;
-  background-position: top left;
-  border-bottom: 1px solid rgba(218, 180, 96, 0.18);
+  background-position: top right;
+  border: none;
+  box-shadow: inset 0 -1px 0 rgba(218, 180, 96, 0.20);
 }
 
 headerbar:backdrop {
   background-color: #0b0c10;
   background-image: none;
-  border-bottom-color: rgba(218, 180, 96, 0.10);
+  border: none;
+  box-shadow: inset 0 -1px 0 rgba(218, 180, 96, 0.10);
 }
 
-/* --- Sidebar with Clean Hairline & Seamless Full-Height Repeat --- */
-.navigation-sidebar,
-placessidebar {
+/* Remove extra top-bar shadow & collapse-spacing 3px vertical offset so 4-quadrant + intersection is pixel-exact! */
+toolbarview > .top-bar {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+toolbarview > .top-bar box.collapse-spacing,
+toolbarview > .top-bar box.collapse-spacing > headerbar {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* --- Continuous Sidebar Marble (uses Libadwaita's single native @sidebar_border_color -> exact + origin!) --- */
+.sidebar-pane,
+overlay-split-view > .sidebar-pane,
+navigation-split-view > .sidebar-pane {
   background-color: #0e1015;
   background-image: url("assets/sidebar-marble.png");
-  background-repeat: repeat;
+  background-repeat: repeat-y;
   background-position: top left;
+  border: none;
+}
+
+.sidebar-pane headerbar {
+  min-height: 46px;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: inset 0 -1px 0 rgba(218, 180, 96, 0.20);
+}
+
+.sidebar-pane headerbar:backdrop {
+  background-color: rgba(11, 12, 16, 0.72);
+  background-image: none;
+  border: none;
+  box-shadow: inset 0 -1px 0 rgba(218, 180, 96, 0.10);
+}
+
+.navigation-sidebar,
+placessidebar {
+  background-color: transparent;
+  background-image: none;
 }
 
 .navigation-sidebar row,
@@ -565,12 +607,13 @@ placessidebar row:selected image {
   color: #e6c470;
 }
 
-/* Clean vertical hairline between sidebar and main view */
+/* Use Libadwaita's single native separator (no duplicate border on .sidebar-pane!) */
 leaflet > separator,
 flap > separator,
 paned > separator,
-.sidebar-pane {
-  border-right: 1px solid rgba(218, 180, 96, 0.14);
+navigation-split-view > separator,
+overlay-split-view > separator {
+  background-color: rgba(218, 180, 96, 0.20);
 }
 
 /* --- Nautilus / Files Path Bar & Selection Polish --- */

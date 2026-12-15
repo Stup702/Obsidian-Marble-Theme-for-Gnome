@@ -243,8 +243,8 @@ def main():
     header_img.save(os.path.join(gtk3_assets, "header-marble.png"), optimize=True)
 
     sidebar_img = generate_seamless_obsidian_gold(
-        width=256,
-        height=512,
+        width=400,
+        height=800,
         seed=443,
         base_px=1,
         base_py=2,
