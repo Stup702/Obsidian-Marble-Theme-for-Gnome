@@ -760,6 +760,14 @@ headerbar:backdrop,
   color: rgba(240, 237, 230, 0.65);
 }
 
+/* Match Files' 12px rounded top corners on floating GTK3/Mutter SSD windows */
+.ssd:not(.maximized):not(.tiled) decoration,
+.ssd:not(.maximized):not(.tiled) .titlebar,
+window.csd:not(.maximized):not(.tiled) > headerbar,
+window.csd:not(.maximized):not(.tiled) > .titlebar {
+  border-radius: 12px 12px 0 0;
+}
+
 /* Flush maximized / tiled windows directly against the GNOME top bar (no gap!) */
 window.maximized decoration,
 window.maximized decoration:backdrop,
