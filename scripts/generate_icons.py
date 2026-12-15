@@ -346,7 +346,21 @@ MIME_SPECS = {
     # 11. PDF (muted terracotta-crimson PDF ribbon)
     "application-pdf": ("#c46c64", badge_body("PDF", "#d67d75", font_size=11)),
 
-    # 12. Audio (muted sage-teal music note)
+    # 12. Video (matching vertical obsidian card + minimal cinema frame & play triangle)
+    "video-x-generic": ("#a98cc4", """
+  <g fill="none" stroke="#b69ad1" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="19" y="23.5" width="26" height="20" rx="2.8" fill="#12141c" fill-opacity="0.55"/>
+    <!-- Subtle top & bottom filmstrip notches -->
+    <line x1="23" y1="26.5" x2="25.2" y2="26.5" stroke="#b69ad1" stroke-width="1.5" opacity="0.72"/>
+    <line x1="30.9" y1="26.5" x2="33.1" y2="26.5" stroke="#b69ad1" stroke-width="1.5" opacity="0.72"/>
+    <line x1="38.8" y1="26.5" x2="41" y2="26.5" stroke="#b69ad1" stroke-width="1.5" opacity="0.72"/>
+    <line x1="23" y1="40.5" x2="25.2" y2="40.5" stroke="#b69ad1" stroke-width="1.5" opacity="0.72"/>
+    <line x1="30.9" y1="40.5" x2="33.1" y2="40.5" stroke="#b69ad1" stroke-width="1.5" opacity="0.72"/>
+    <line x1="38.8" y1="40.5" x2="41" y2="40.5" stroke="#b69ad1" stroke-width="1.5" opacity="0.72"/>
+  </g>
+  <polygon points="29.4,29.6 29.4,37.4 36.2,33.5" fill="#e6c472"/>"""),
+
+    # 13. Audio (muted sage-teal music note)
     "audio-x-generic": ("#74b0a2", """
   <g fill="none" stroke="#86c2b4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
     <path d="M28 43 V26 L40 23.5 V40.5"/>
@@ -494,9 +508,6 @@ def main():
     for name, (accent, body) in MIME_SPECS.items():
         with open(os.path.join(MIME_DIR, f"{name}.svg"), "w", encoding="utf-8") as f:
             f.write(DOC_SVG.format(accent=accent, body=body))
-
-    with open(os.path.join(MIME_DIR, "video-x-generic.svg"), "w", encoding="utf-8") as f:
-        f.write(VIDEO_SVG)
 
     for link_name, target in MIME_ALIASES.items():
         lp = os.path.join(MIME_DIR, link_name)

@@ -1,49 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <filter id="vidShadow" x="-12%" y="-10%" width="124%" height="126%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.62"/>
+    <filter id="docShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.1" flood-color="#000000" flood-opacity="0.58"/>
     </filter>
-    <linearGradient id="vidBg" x1="0" y1="0" x2="0.18" y2="1">
-      <stop offset="0%" stop-color="#312e42"/>
-      <stop offset="55%" stop-color="#222030"/>
-      <stop offset="100%" stop-color="#171622"/>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#252934"/>
+      <stop offset="55%" stop-color="#1a1d26"/>
+      <stop offset="100%" stop-color="#13151c"/>
     </linearGradient>
-    <linearGradient id="vidTopRim" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8b6b2d" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#ebd084" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#8b6b2d" stop-opacity="0.55"/>
+    <linearGradient id="foldBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#323747"/>
+      <stop offset="100%" stop-color="#1d202a"/>
     </linearGradient>
-    <linearGradient id="vidBottomBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#9e82bd" stop-opacity="0.35"/>
-      <stop offset="50%" stop-color="#e3c06c" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#9e82bd" stop-opacity="0.35"/>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a98cc4" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#a98cc4" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#a98cc4" stop-opacity="0.25"/>
     </linearGradient>
   </defs>
-  <g filter="url(#vidShadow)">
-    <!-- Raised slate-obsidian cinema frame with crisp border -->
-    <rect x="6" y="11" width="52" height="42" rx="5.5" fill="url(#vidBg)" stroke="#5b5474" stroke-width="1.15"/>
-    <!-- Delicate brushed-gold top rim matching folders -->
-    <line x1="11" y1="12.1" x2="53" y2="12.1" stroke="url(#vidTopRim)" stroke-width="1.0" stroke-linecap="round"/>
-    <!-- Dark filmstrip side tracks -->
-    <rect x="8.5" y="14" width="7" height="36" rx="1.8" fill="#12111a" opacity="0.88"/>
-    <rect x="48.5" y="14" width="7" height="36" rx="1.8" fill="#12111a" opacity="0.88"/>
-    <!-- High-visibility light-catching sprocket perforations -->
-    <g fill="#9389b0" opacity="0.82">
-      <rect x="10" y="16.5" width="4" height="4.4" rx="1"/>
-      <rect x="10" y="24.5" width="4" height="4.4" rx="1"/>
-      <rect x="10" y="32.5" width="4" height="4.4" rx="1"/>
-      <rect x="10" y="40.5" width="4" height="4.4" rx="1"/>
-      <rect x="50" y="16.5" width="4" height="4.4" rx="1"/>
-      <rect x="50" y="24.5" width="4" height="4.4" rx="1"/>
-      <rect x="50" y="32.5" width="4" height="4.4" rx="1"/>
-      <rect x="50" y="40.5" width="4" height="4.4" rx="1"/>
-    </g>
-    <!-- Subtle inner screen bezel -->
-    <rect x="17.5" y="15.5" width="29" height="33" rx="2.5" fill="#15141f" stroke="#443e59" stroke-width="0.8"/>
-    <line x1="19" y1="50.5" x2="45" y2="50.5" stroke="url(#vidBottomBar)" stroke-width="1.6" stroke-linecap="round"/>
-    <!-- Luminous brushed-gold play emblem -->
-    <circle cx="32" cy="32" r="10.2" fill="#1b1926" stroke="#e3bf6a" stroke-width="1.45"/>
-    <polygon points="29.3,27.1 29.3,36.9 37.4,32" fill="#f3d88c"/>
+
+  <g filter="url(#docShadow)">
+    <!-- Smoked obsidian document card with cut top-right corner -->
+    <path d="M13 7.5 C13 6.1 14.1 5 15.5 5 H40.5 L51 15.5 V56.5 C51 57.9 49.9 59 48.5 59 H15.5 C14.1 59 13 57.9 13 56.5 Z"
+          fill="url(#cardBg)" stroke="#333848" stroke-width="0.95"/>
+    <!-- Subtle folded dog-ear corner -->
+    <path d="M40.5 5 V13.2 C40.5 14.5 41.5 15.5 42.8 15.5 H51 Z"
+          fill="url(#foldBg)" stroke="#3c4254" stroke-width="0.7" stroke-linejoin="round"/>
+    <!-- Whisper-thin accent crease along fold -->
+    <path d="M40.5 5.4 L50.6 15.5" fill="none" stroke="#a98cc4" stroke-width="1.0" opacity="0.68"/>
+    <!-- Subtle muted type-color hairline along bottom rim -->
+    <line x1="17" y1="56.5" x2="47" y2="56.5" stroke="url(#accentBar)" stroke-width="1.6" stroke-linecap="round"/>
   </g>
+
+  <g fill="none" stroke="#b69ad1" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="19" y="23.5" width="26" height="20" rx="2.8" fill="#12141c" fill-opacity="0.55"/>
+    <!-- Subtle top & bottom filmstrip notches -->
+    <line x1="23" y1="26.5" x2="25.2" y2="26.5" stroke="#b69ad1" stroke-width="1.5" opacity="0.72"/>
+    <line x1="30.9" y1="26.5" x2="33.1" y2="26.5" stroke="#b69ad1" stroke-width="1.5" opacity="0.72"/>
+    <line x1="38.8" y1="26.5" x2="41" y2="26.5" stroke="#b69ad1" stroke-width="1.5" opacity="0.72"/>
+    <line x1="23" y1="40.5" x2="25.2" y2="40.5" stroke="#b69ad1" stroke-width="1.5" opacity="0.72"/>
+    <line x1="30.9" y1="40.5" x2="33.1" y2="40.5" stroke="#b69ad1" stroke-width="1.5" opacity="0.72"/>
+    <line x1="38.8" y1="40.5" x2="41" y2="40.5" stroke="#b69ad1" stroke-width="1.5" opacity="0.72"/>
+  </g>
+  <polygon points="29.4,29.6 29.4,37.4 36.2,33.5" fill="#e6c472"/>
 </svg>
