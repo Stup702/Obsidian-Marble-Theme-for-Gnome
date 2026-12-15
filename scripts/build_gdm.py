@@ -147,15 +147,19 @@ GDM_CSS_OVERRIDES = r"""
 
 #lockDialogGroup {
   background-color: #07080b;
-  background-image: url("resource:///org/gnome/shell/theme/Yaru/lockscreen-marble.png");
+  background-image: url("resource:///org/gnome/shell/theme/lockscreen-marble.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
+.login-dialog {
+  background-color: transparent;
+}
+
 .unlock-dialog {
   background-color: rgba(7, 8, 11, 0.78);
-  background-image: url("resource:///org/gnome/shell/theme/Yaru/lockscreen-marble.png");
+  background-image: url("resource:///org/gnome/shell/theme/lockscreen-marble.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -369,8 +373,10 @@ def build_gdm_gresource():
             out_file = os.path.join(tmp, rel)
             os.makedirs(os.path.dirname(out_file), exist_ok=True)
             data = subprocess.check_output(["gresource", "extract", YARU_GRES, rpath])
-            if rel.startswith("Yaru/") and rel.endswith(".css"):
-                text = data.decode("utf-8") + "\n" + GDM_CSS_OVERRIDES
+            if rel.endswith(".css") and not rel.endswith("pad-osd.css"):
+                text = data.decode("utf-8")
+                text = text.replace("#E95420", "#cfa64d").replace("#e95420", "#cfa64d").replace("#ef8661", "#e8c878")
+                text = text + "\n" + GDM_CSS_OVERRIDES
                 with open(out_file, "w", encoding="utf-8") as f:
                     f.write(text)
             else:
@@ -381,8 +387,8 @@ def build_gdm_gresource():
             else:
                 files_xml.append(f"    <file>{rel}</file>")
 
-        # Inject our 16:10 marble backdrop inside Yaru/
-        marble_rel = "Yaru/lockscreen-marble.png"
+        # Inject our 16:10 marble backdrop directly at /org/gnome/shell/theme/lockscreen-marble.png
+        marble_rel = "lockscreen-marble.png"
         shutil.copy2(marble_path, os.path.join(tmp, marble_rel))
         files_xml.append(f"    <file>{marble_rel}</file>")
 
