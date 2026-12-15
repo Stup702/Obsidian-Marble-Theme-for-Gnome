@@ -5,18 +5,18 @@
    ========================================================================== */
 @import url("yaru-base.css");
 
-@define-color theme_bg_color #0e0f14;
+@define-color theme_bg_color #0c0d0d;
 @define-color theme_fg_color #eeece7;
-@define-color theme_base_color #0a0b0f;
+@define-color theme_base_color #080909;
 @define-color theme_text_color #f1efe9;
-@define-color theme_selected_bg_color #c49b42;
-@define-color theme_selected_fg_color #0b0c10;
-@define-color borders rgba(218, 180, 96, 0.18);
-@define-color unfocused_borders rgba(218, 180, 96, 0.10);
+@define-color theme_selected_bg_color #ad8850;
+@define-color theme_selected_fg_color #0b0c0c;
+@define-color borders rgba(190, 154, 98, 0.18);
+@define-color unfocused_borders rgba(190, 154, 98, 0.10);
 
 window,
 .background {
-  background-color: #0d0e12;
+  background-color: #0b0c0c;
   color: #eeece7;
 }
 
@@ -27,12 +27,12 @@ headerbar,
 .ssd .titlebar {
   min-height: 40px;
   padding: 0 8px;
-  background-color: #0e1015;
+  background-color: #0d0e0e;
   background-image: url("assets/header-marble.png");
   background-repeat: repeat-x;
   background-position: top left;
   border-top: 0px solid transparent;
-  border-bottom: 1px solid rgba(218, 180, 96, 0.18);
+  border-bottom: 1px solid rgba(190, 154, 98, 0.18);
   box-shadow: none;
   color: #f0ede6;
 }
@@ -41,10 +41,10 @@ headerbar:backdrop,
 .titlebar:backdrop,
 .titlebar:backdrop:not(headerbar),
 .ssd .titlebar:backdrop {
-  background-color: #0b0c10;
+  background-color: #0b0c0c;
   background-image: none;
   border-top: 0px solid transparent;
-  border-bottom: 1px solid rgba(218, 180, 96, 0.10);
+  border-bottom: 1px solid rgba(190, 154, 98, 0.10);
   box-shadow: none;
   color: rgba(240, 237, 230, 0.65);
 }
@@ -82,39 +82,39 @@ window.tiled .titlebar {
 
 /* --- GTK3 Terminal / Notebook Tabs (obsidian + brushed-gold active indicator) --- */
 notebook > header {
-  background-color: #0b0c10;
-  border-color: rgba(218, 180, 96, 0.16);
+  background-color: #0b0c0c;
+  border-color: rgba(190, 154, 98, 0.16);
 }
 
 notebook > header.top > tabs > tab {
-  background-color: #0e1015;
+  background-color: #0d0e0e;
   color: rgba(235, 232, 224, 0.72);
-  border-color: rgba(218, 180, 96, 0.12);
+  border-color: rgba(190, 154, 98, 0.12);
   padding: 6px 14px;
 }
 
 notebook > header.top > tabs > tab:hover {
-  background-color: #161820;
+  background-color: #161617;
   color: #f5f1e6;
 }
 
 notebook > header.top > tabs > tab:checked {
-  background-color: #14161e;
+  background-color: #141415;
   color: #faf3df;
-  box-shadow: inset 0 -2px 0 #d4ae56;
+  box-shadow: inset 0 -2px 0 #c29c60;
 }
 
 .sidebar,
 placessidebar,
 stacksidebar {
-  background-color: #0e1015;
-  border-right: 1px solid rgba(218, 180, 96, 0.14);
+  background-color: #0d0e0e;
+  border-right: 1px solid rgba(190, 154, 98, 0.14);
 }
 
 .view,
 iconview,
 treeview.view {
-  background-color: #0a0b0f;
+  background-color: #080909;
   color: #f0eee8;
 }
 
@@ -122,37 +122,37 @@ treeview.view {
 iconview:selected,
 treeview.view:selected,
 row:selected {
-  background-color: rgba(212, 174, 86, 0.24);
+  background-color: rgba(186, 149, 92, 0.24);
   color: #fcf5e3;
 }
 
 menu,
 .menu,
 popover.background {
-  background-color: #101218;
-  border: 1px solid rgba(218, 180, 96, 0.24);
+  background-color: #0e0f0f;
+  border: 1px solid rgba(190, 154, 98, 0.24);
   color: #f0ede6;
 }
 
 menuitem:hover {
-  background-color: rgba(216, 178, 92, 0.18);
+  background-color: rgba(190, 153, 96, 0.18);
   color: #faf4e4;
 }
 
 switch:checked {
-  background-color: #c79e45;
-  border-color: #d6b058;
+  background-color: #b38d53;
+  border-color: #c49e62;
 }
 
 button.suggested-action {
-  background-image: linear-gradient(135deg, #b38b37, #d6b058);
-  border-color: #c9a24b;
-  color: #0b0c10;
+  background-image: linear-gradient(135deg, #9e7c49, #c49e62);
+  border-color: #b89257;
+  color: #0b0c0c;
 }
 
 entry:focus {
-  border-color: #d6b058;
-  box-shadow: inset 0 0 0 1px rgba(214, 176, 88, 0.45);
+  border-color: #c49e62;
+  box-shadow: inset 0 0 0 1px rgba(188, 151, 94, 0.45);
 }
 
 /* --- Window Controls: Option 1 Smoked Obsidian Medallions (GTK3 CSD & Mutter SSD) --- */
@@ -173,7 +173,7 @@ button.titlebutton:not(.appmenu).close {
   padding: 0;
   margin: 0 3px;
   border-radius: 9999px;
-  background-color: rgba(16, 18, 25, 0.84);
+  background-color: rgba(15, 15, 16, 0.84);
   background-image: none;
   border: 1px solid rgba(255, 255, 255, 0.13);
   color: #e4e1d9;
@@ -189,9 +189,9 @@ headerbar button.titlebutton:not(.appmenu).maximize:hover,
 .ssd .titlebar button.titlebutton.maximize:hover,
 button.titlebutton:not(.appmenu).minimize:hover,
 button.titlebutton:not(.appmenu).maximize:hover {
-  background-color: rgba(64, 50, 24, 0.92);
+  background-color: rgba(56, 44, 26, 0.92);
   background-image: none;
-  border-color: rgba(232, 194, 106, 0.76);
+  border-color: rgba(206, 168, 110, 0.76);
   color: #fcf2d4;
 }
 
@@ -203,9 +203,9 @@ headerbar button.titlebutton:not(.appmenu).maximize:active,
 .ssd .titlebar button.titlebutton.maximize:active,
 button.titlebutton:not(.appmenu).minimize:active,
 button.titlebutton:not(.appmenu).maximize:active {
-  background-color: rgba(46, 36, 17, 0.96);
+  background-color: rgba(40, 31, 18, 0.96);
   background-image: none;
-  border-color: rgba(242, 208, 124, 0.90);
+  border-color: rgba(218, 182, 126, 0.90);
   color: #fff8e4;
 }
 
@@ -241,16 +241,16 @@ headerbar button.titlebutton:not(.appmenu).close:backdrop,
 button.titlebutton:not(.appmenu).minimize:backdrop,
 button.titlebutton:not(.appmenu).maximize:backdrop,
 button.titlebutton:not(.appmenu).close:backdrop {
-  background-color: rgba(14, 16, 22, 0.55);
+  background-color: rgba(13, 13, 14, 0.55);
   background-image: none;
   border-color: rgba(255, 255, 255, 0.06);
   color: rgba(224, 221, 214, 0.52);
 }
 
 scrollbar slider {
-  background-color: rgba(218, 180, 96, 0.26);
+  background-color: rgba(190, 154, 98, 0.26);
 }
 
 scrollbar slider:hover {
-  background-color: rgba(226, 190, 104, 0.50);
+  background-color: rgba(200, 162, 104, 0.50);
 }

@@ -146,7 +146,7 @@ GDM_CSS_OVERRIDES = r"""
    ========================================================================== */
 
 #lockDialogGroup {
-  background-color: #07080b;
+  background-color: #070808;
   background-image: url("resource:///org/gnome/shell/theme/lockscreen-marble.png");
   background-size: cover;
   background-position: center;
@@ -158,7 +158,7 @@ GDM_CSS_OVERRIDES = r"""
 }
 
 .unlock-dialog {
-  background-color: rgba(7, 8, 11, 0.78);
+  background-color: rgba(8, 9, 9, 0.78);
   background-image: url("resource:///org/gnome/shell/theme/lockscreen-marble.png");
   background-size: cover;
   background-position: center;
@@ -166,7 +166,7 @@ GDM_CSS_OVERRIDES = r"""
 }
 
 .screen-shield-background {
-  background-color: #07080b;
+  background-color: #070808;
 }
 
 /* --- Centered Lock Screen Clock & Date (Champagne Ivory + Brushed Gold) --- */
@@ -185,7 +185,7 @@ GDM_CSS_OVERRIDES = r"""
 .unlock-dialog-clock .unlock-dialog-clock-date {
   font-size: 1.55em;
   font-weight: 500;
-  color: #e3c16d;
+  color: #d4b076;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.80);
 }
 
@@ -193,8 +193,8 @@ GDM_CSS_OVERRIDES = r"""
   margin-top: 2em;
   padding: 7px 20px;
   border-radius: 999px;
-  background-color: rgba(12, 14, 20, 0.76);
-  border: 1px solid rgba(218, 180, 96, 0.28);
+  background-color: rgba(12, 12, 13, 0.76);
+  border: 1px solid rgba(190, 154, 98, 0.28);
   color: #e9d7a8;
   font-weight: 600;
 }
@@ -202,8 +202,8 @@ GDM_CSS_OVERRIDES = r"""
 /* --- Top Bar on Login & Lock Screens --- */
 #panel.login-screen,
 #panel.unlock-screen {
-  background-color: rgba(8, 9, 12, 0.65);
-  border-bottom: 1px solid rgba(218, 180, 96, 0.14);
+  background-color: rgba(8, 9, 9, 0.65);
+  border-bottom: 1px solid rgba(190, 154, 98, 0.14);
 }
 
 /* --- User Avatar, Label & Smoked Obsidian Password Prompt --- */
@@ -215,15 +215,15 @@ GDM_CSS_OVERRIDES = r"""
 
 .login-dialog .user-widget .user-icon,
 .unlock-dialog .user-widget .user-icon {
-  background-color: rgba(16, 18, 25, 0.82);
-  border: 2px solid rgba(218, 180, 96, 0.45);
-  color: #e8c776;
+  background-color: rgba(15, 15, 16, 0.82);
+  border: 2px solid rgba(190, 154, 98, 0.45);
+  color: #d9b67e;
 }
 
 .login-dialog .login-dialog-prompt-entry,
 .unlock-dialog .login-dialog-prompt-entry {
-  background-color: rgba(11, 13, 19, 0.84);
-  border: 1px solid rgba(218, 180, 96, 0.30);
+  background-color: rgba(11, 12, 12, 0.84);
+  border: 1px solid rgba(190, 154, 98, 0.30);
   border-radius: 999px;
   color: #f6f0e2;
   padding: 8px 16px;
@@ -231,15 +231,15 @@ GDM_CSS_OVERRIDES = r"""
 
 .login-dialog .login-dialog-prompt-entry:hover,
 .unlock-dialog .login-dialog-prompt-entry:hover {
-  background-color: rgba(18, 21, 29, 0.90);
-  border-color: rgba(226, 188, 102, 0.50);
+  background-color: rgba(18, 18, 19, 0.90);
+  border-color: rgba(200, 162, 104, 0.50);
   color: #ffffff;
 }
 
 .login-dialog .login-dialog-prompt-entry:focus,
 .unlock-dialog .login-dialog-prompt-entry:focus {
-  background-color: rgba(16, 18, 26, 0.94);
-  border: 1.5px solid rgba(232, 196, 110, 0.78);
+  background-color: rgba(15, 15, 16, 0.94);
+  border: 1.5px solid rgba(206, 168, 110, 0.78);
   box-shadow: none !important;
   color: #fffaf0;
 }
@@ -253,8 +253,8 @@ GDM_CSS_OVERRIDES = r"""
 .login-dialog-button.switch-user-button,
 .login-dialog-button.login-dialog-auth-menu-button,
 .login-dialog-button.login-dialog-session-list-button {
-  background-color: rgba(14, 16, 22, 0.82);
-  border: 1px solid rgba(218, 180, 96, 0.22);
+  background-color: rgba(13, 13, 14, 0.82);
+  border: 1px solid rgba(190, 154, 98, 0.22);
   color: #efeae0;
   border-radius: 12px;
 }
@@ -268,16 +268,16 @@ GDM_CSS_OVERRIDES = r"""
 .login-dialog-button.switch-user-button:hover,
 .login-dialog-button.login-dialog-auth-menu-button:hover,
 .login-dialog-button.login-dialog-session-list-button:hover {
-  background-color: rgba(54, 42, 20, 0.88);
-  border-color: rgba(232, 194, 106, 0.62);
+  background-color: rgba(48, 37, 22, 0.88);
+  border-color: rgba(206, 168, 110, 0.62);
   box-shadow: none !important;
   color: #fbf3de;
 }
 
 .unlock-dialog-notifications-container .notification,
 .unlock-dialog-notifications-container .unlock-dialog-notification-source {
-  background-color: rgba(13, 15, 21, 0.84);
-  border: 1px solid rgba(218, 180, 96, 0.22);
+  background-color: rgba(12, 12, 13, 0.84);
+  border: 1px solid rgba(190, 154, 98, 0.22);
   border-radius: 12px;
   color: #f0ede6;
 }
@@ -375,7 +375,7 @@ def build_gdm_gresource():
             data = subprocess.check_output(["gresource", "extract", YARU_GRES, rpath])
             if rel.endswith(".css") and not rel.endswith("pad-osd.css"):
                 text = data.decode("utf-8")
-                text = text.replace("#E95420", "#cfa64d").replace("#e95420", "#cfa64d").replace("#ef8661", "#e8c878")
+                text = text.replace("#E95420", "#bc965b").replace("#e95420", "#bc965b").replace("#ef8661", "#d9b67e")
                 text = text + "\n" + GDM_CSS_OVERRIDES
                 with open(out_file, "w", encoding="utf-8") as f:
                     f.write(text)

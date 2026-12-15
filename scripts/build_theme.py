@@ -30,21 +30,21 @@ ButtonLayout=close,minimize,maximize:appmenu
 
 # Replace Yaru orange accents in the base GNOME Shell CSS & SVGs with burnished champagne gold
 YARU_COLOR_MAP = {
-    "#E95420": "#cfa64d",
-    "#e95420": "#cfa64d",
-    "#d34615": "#b8903b",
-    "#d14515": "#b8903b",
-    "#c54113": "#9e7a2e",
-    "#e54c17": "#cfa64d",
-    "#e64c17": "#d4ad55",
-    "#ea5d2c": "#ddb862",
-    "#ec6b3e": "#e5c474",
-    "#e95c2a": "#d9b35b",
-    "#ef8661": "#e8c878",
-    "#ef845f": "#e2be68",
-    "#f1916f": "#f0d48a",
-    "#f4a88d": "#f5df9f",
-    "#481807": "#261c0a",
+    "#E95420": "#bc965b",
+    "#e95420": "#bc965b",
+    "#d34615": "#a3804c",
+    "#d14515": "#a3804c",
+    "#c54113": "#876a3e",
+    "#e54c17": "#bc965b",
+    "#e64c17": "#c29c60",
+    "#ea5d2c": "#cca66b",
+    "#ec6b3e": "#d6b37a",
+    "#e95c2a": "#c8a266",
+    "#ef8661": "#d9b67e",
+    "#ef845f": "#d1ac71",
+    "#f1916f": "#e4c590",
+    "#f4a88d": "#ebd0a0",
+    "#481807": "#21190e",
 }
 
 GNOME_SHELL_OVERRIDES = r"""
@@ -56,7 +56,7 @@ GNOME_SHELL_OVERRIDES = r"""
 /* --- Top Panel (GPU-fast, seamless full-width repeat, zero transition lag) --- */
 #panel {
   height: 2.35em;
-  background-color: #08090c;
+  background-color: #080909;
   background-image: url("assets/panel-marble.png");
   background-repeat: repeat;
   border: 0px;
@@ -72,41 +72,41 @@ GNOME_SHELL_OVERRIDES = r"""
 
 #panel .panel-button:hover,
 #panel .panel-button:focus {
-  box-shadow: inset 0 0 0 100px rgba(216, 178, 92, 0.14);
+  box-shadow: inset 0 0 0 100px rgba(190, 153, 96, 0.14);
   color: #faf4e4;
 }
 
 #panel .panel-button:active,
 #panel .panel-button:checked {
-  box-shadow: inset 0 0 0 100px rgba(216, 178, 92, 0.24);
-  color: #f6df9e;
+  box-shadow: inset 0 0 0 100px rgba(190, 153, 96, 0.24);
+  color: #ebd0a0;
 }
 
 #panel .panel-button:active:hover,
 #panel .panel-button:checked:hover {
-  box-shadow: inset 0 0 0 100px rgba(216, 178, 92, 0.30);
+  box-shadow: inset 0 0 0 100px rgba(190, 153, 96, 0.30);
 }
 
 #panel .panel-button.clock-display:hover .clock,
 #panel .panel-button.clock-display:focus .clock {
-  box-shadow: inset 0 0 0 100px rgba(216, 178, 92, 0.14);
+  box-shadow: inset 0 0 0 100px rgba(190, 153, 96, 0.14);
 }
 
 #panel .panel-button.clock-display:active .clock,
 #panel .panel-button.clock-display:checked .clock {
-  box-shadow: inset 0 0 0 100px rgba(216, 178, 92, 0.24);
+  box-shadow: inset 0 0 0 100px rgba(190, 153, 96, 0.24);
 }
 
 #panel .panel-button#panelActivities .workspace-dot {
-  background-color: #e2be68;
+  background-color: #d1ac71;
 }
 
 /* --- Popovers (clean fast solid obsidian) & Quick Settings (1:1 marble, zero CPU blur) --- */
 .popup-menu-content,
 .candidate-popup-content {
-  background-color: #0b0c10;
+  background-color: #0b0c0c;
   border-radius: 16px;
-  border: 1px solid rgba(218, 180, 96, 0.28);
+  border: 1px solid rgba(190, 154, 98, 0.28);
   box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.25);
   color: #f2f0ea;
 }
@@ -114,7 +114,7 @@ GNOME_SHELL_OVERRIDES = r"""
 .quick-settings {
   padding: 18px;
   border-radius: 16px;
-  background-color: #090a0d;
+  background-color: #090a0a;
   background-image: url("assets/quick-settings-marble.png");
   background-repeat: repeat;
 }
@@ -134,7 +134,7 @@ GNOME_SHELL_OVERRIDES = r"""
 .quick-toggle,
 .quick-menu-toggle .quick-toggle,
 .quick-menu-toggle .quick-toggle-arrow {
-  background-color: rgba(13, 15, 20, 0.86);
+  background-color: rgba(12, 12, 13, 0.86);
   color: #e9e7e2;
   box-shadow: none;
 }
@@ -161,8 +161,8 @@ GNOME_SHELL_OVERRIDES = r"""
 .quick-toggle:hover,
 .quick-menu-toggle .quick-toggle:hover,
 .quick-menu-toggle .quick-toggle-arrow:hover {
-  background-color: rgba(24, 27, 35, 0.92);
-  border-color: rgba(218, 180, 96, 0.28);
+  background-color: rgba(23, 23, 24, 0.92);
+  border-color: rgba(190, 154, 98, 0.28);
   color: #faf6eb;
 }
 
@@ -170,12 +170,12 @@ GNOME_SHELL_OVERRIDES = r"""
 .quick-toggle:checked,
 .quick-menu-toggle .quick-toggle:checked,
 .quick-menu-toggle .quick-toggle-arrow:checked {
-  background-color: #3c2f16;
+  background-color: #382b19;
   background-gradient-direction: horizontal;
-  background-gradient-start: #2c2211;
-  background-gradient-end: #4c3b1c;
+  background-gradient-start: #292014;
+  background-gradient-end: #473720;
   color: #fbf3de;
-  border: 1px solid rgba(226, 188, 102, 0.58);
+  border: 1px solid rgba(200, 162, 104, 0.58);
   box-shadow: none;
 }
 
@@ -190,7 +190,7 @@ GNOME_SHELL_OVERRIDES = r"""
 
 .quick-toggle:checked .quick-toggle-icon,
 .quick-menu-toggle .quick-toggle:checked .quick-toggle-icon {
-  color: #f0cf7e;
+  color: #e0be86;
 }
 
 .quick-toggle:checked .quick-toggle-subtitle,
@@ -199,35 +199,35 @@ GNOME_SHELL_OVERRIDES = r"""
 }
 
 .quick-menu-toggle .quick-toggle-arrow:checked {
-  border: 1px solid rgba(226, 188, 102, 0.58);
-  border-left-color: rgba(226, 188, 102, 0.34);
+  border: 1px solid rgba(200, 162, 104, 0.58);
+  border-left-color: rgba(200, 162, 104, 0.34);
 }
 
 .quick-toggle:checked:hover,
 .quick-menu-toggle .quick-toggle:checked:hover,
 .quick-menu-toggle .quick-toggle-arrow:checked:hover {
-  background-color: #4d3c1d;
+  background-color: #493820;
   background-gradient-direction: horizontal;
-  background-gradient-start: #392c16;
-  background-gradient-end: #5d4822;
-  border-color: rgba(236, 200, 114, 0.72);
+  background-gradient-start: #362918;
+  background-gradient-end: #574326;
+  border-color: rgba(210, 172, 114, 0.72);
   color: #fff9e8;
 }
 
 .quick-toggle:checked:active,
 .quick-menu-toggle .quick-toggle:checked:active,
 .quick-menu-toggle .quick-toggle-arrow:checked:active {
-  background-color: #2c2211;
+  background-color: #292014;
   background-gradient-direction: horizontal;
-  background-gradient-start: #241c0d;
-  background-gradient-end: #3f3016;
+  background-gradient-start: #1f180e;
+  background-gradient-end: #3a2c19;
   color: #f6e7c2;
 }
 
 /* --- Quick Settings Header Action Buttons (zero box-shadow blur) --- */
 .quick-settings .icon-button,
 .quick-settings .button {
-  background-color: rgba(14, 16, 22, 0.84);
+  background-color: rgba(13, 13, 14, 0.84);
   color: #eceae4;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: none;
@@ -235,26 +235,26 @@ GNOME_SHELL_OVERRIDES = r"""
 
 .quick-settings .icon-button:hover,
 .quick-settings .button:hover {
-  background-color: rgba(28, 31, 40, 0.92);
-  border-color: rgba(226, 188, 102, 0.36);
+  background-color: rgba(26, 26, 27, 0.92);
+  border-color: rgba(200, 162, 104, 0.36);
   color: #faf3df;
 }
 
 .quick-settings .icon-button:active,
 .quick-settings .button:active {
-  background-color: rgba(212, 174, 86, 0.20);
-  border-color: rgba(234, 198, 114, 0.50);
+  background-color: rgba(186, 149, 92, 0.20);
+  border-color: rgba(208, 170, 112, 0.50);
 }
 
 .quick-settings .background-apps-quick-toggle {
-  background-color: rgba(13, 15, 20, 0.72);
+  background-color: rgba(12, 12, 13, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.07);
   box-shadow: none;
 }
 
 .quick-settings .background-apps-quick-toggle:hover {
-  background-color: rgba(26, 29, 37, 0.86);
-  border-color: rgba(218, 180, 96, 0.26);
+  background-color: rgba(25, 25, 26, 0.86);
+  border-color: rgba(190, 154, 98, 0.26);
 }
 
 /* --- Sub-menus inside Quick Settings (Wi-Fi, Bluetooth, Power Mode) — ALL states obsidian! --- */
@@ -266,8 +266,8 @@ GNOME_SHELL_OVERRIDES = r"""
 .quick-toggle-menu:active:hover,
 .quick-toggle-menu:active:focus,
 .quick-toggle-menu:insensitive {
-  background-color: rgba(10, 11, 16, 0.96);
-  border: 1px solid rgba(218, 180, 96, 0.28);
+  background-color: rgba(10, 10, 11, 0.96);
+  border: 1px solid rgba(190, 154, 98, 0.28);
   border-radius: 14px;
   box-shadow: none !important;
   color: #f2efe8;
@@ -278,13 +278,13 @@ GNOME_SHELL_OVERRIDES = r"""
 }
 
 .quick-toggle-menu .header .icon {
-  background-color: rgba(218, 180, 96, 0.16);
-  color: #ecd084;
+  background-color: rgba(190, 154, 98, 0.16);
+  color: #dfbe88;
 }
 
 .quick-toggle-menu .header .icon.active {
-  background-color: #c9a24b;
-  color: #0b0c10;
+  background-color: #b89257;
+  color: #0b0c0c;
 }
 
 .quick-toggle-menu .popup-menu-item {
@@ -294,12 +294,12 @@ GNOME_SHELL_OVERRIDES = r"""
 
 .quick-toggle-menu .popup-menu-item:hover,
 .quick-toggle-menu .popup-menu-item:focus {
-  background-color: rgba(216, 178, 92, 0.16);
+  background-color: rgba(190, 153, 96, 0.16);
   color: #fff8e6;
 }
 
 .quick-toggle-menu .popup-menu-item:active {
-  background-color: rgba(216, 178, 92, 0.26);
+  background-color: rgba(190, 153, 96, 0.26);
   color: #fff8e6;
 }
 
@@ -308,19 +308,19 @@ GNOME_SHELL_OVERRIDES = r"""
   -barlevel-height: 5px;
   -barlevel-background-color: rgba(235, 224, 196, 0.16);
   -barlevel-border-width: 1px;
-  -barlevel-border-color: rgba(218, 180, 96, 0.15);
-  -barlevel-active-background-color: #d6b058;
+  -barlevel-border-color: rgba(190, 154, 98, 0.15);
+  -barlevel-active-background-color: #c49e62;
   -barlevel-active-border-color: rgba(255, 240, 192, 0.35);
   -barlevel-overdrive-color: #c95842;
   -slider-handle-radius: 0.62em;
   -slider-handle-border-width: 1.5px;
-  -slider-handle-border-color: rgba(12, 13, 17, 0.85);
-  color: #f6e2ab;
+  -slider-handle-border-color: rgba(12, 12, 13, 0.85);
+  color: #ecd4a8;
 }
 
 .quick-slider .slider-bin:focus {
-  box-shadow: inset 0 0 0 1.5px rgba(232, 198, 118, 0.55) !important;
-  background-color: rgba(216, 178, 92, 0.10);
+  box-shadow: inset 0 0 0 1.5px rgba(208, 170, 112, 0.55) !important;
+  background-color: rgba(190, 153, 96, 0.10);
 }
 
 /* --- Popup Menu Items --- */
@@ -330,16 +330,16 @@ GNOME_SHELL_OVERRIDES = r"""
 
 .popup-menu-item:hover,
 .popup-menu-item:focus {
-  background-color: rgba(216, 178, 92, 0.15);
+  background-color: rgba(190, 153, 96, 0.15);
   color: #faf4e4;
 }
 
 .popup-menu-item:active {
-  background-color: rgba(216, 178, 92, 0.24);
+  background-color: rgba(190, 153, 96, 0.24);
 }
 
 .popup-separator-menu-item .popup-separator-menu-item-separator {
-  background-color: rgba(218, 180, 96, 0.16);
+  background-color: rgba(190, 154, 98, 0.16);
 }
 
 /* --- Calendar, Date Menu & Notifications (lock all states to obsidian) --- */
@@ -353,8 +353,8 @@ GNOME_SHELL_OVERRIDES = r"""
 .events-button:focus,
 .world-clocks-button:focus,
 .weather-button:focus {
-  background-color: rgba(13, 15, 20, 0.88);
-  border: 1px solid rgba(218, 180, 96, 0.16);
+  background-color: rgba(12, 12, 13, 0.88);
+  border: 1px solid rgba(190, 154, 98, 0.16);
   border-radius: 12px;
   box-shadow: none;
   color: #efede8;
@@ -369,20 +369,20 @@ GNOME_SHELL_OVERRIDES = r"""
 .events-button:active,
 .world-clocks-button:active,
 .weather-button:active {
-  background-color: rgba(24, 27, 35, 0.92);
-  border-color: rgba(218, 180, 96, 0.30);
+  background-color: rgba(23, 23, 24, 0.92);
+  border-color: rgba(190, 154, 98, 0.30);
   box-shadow: none;
 }
 
 .calendar .calendar-day.calendar-today {
-  background-color: #c9a24b;
-  color: #0b0c10;
+  background-color: #b89257;
+  color: #0b0c0c;
   font-weight: bold;
 }
 
 .calendar .calendar-day.calendar-today:hover {
-  background-color: #ddb862;
-  color: #0b0c10;
+  background-color: #cca66b;
+  color: #0b0c0c;
 }
 
 /* --- Local Gold-Tinted Switches & Checkboxes --- */
@@ -412,26 +412,26 @@ GNOME_SHELL_OVERRIDES = r"""
 
 /* --- Overview Search & Dash Polish --- */
 .search-entry {
-  background-color: rgba(14, 16, 22, 0.88);
-  border: 1px solid rgba(218, 180, 96, 0.22);
+  background-color: rgba(13, 13, 14, 0.88);
+  border: 1px solid rgba(190, 154, 98, 0.22);
   color: #f2f0ea;
 }
 
 .search-entry:focus {
-  border-color: rgba(232, 198, 118, 0.65);
-  box-shadow: inset 0 0 0 1px rgba(232, 198, 118, 0.45);
+  border-color: rgba(208, 170, 112, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(208, 170, 112, 0.45);
 }
 
 #dash .dash-background {
-  background-color: rgba(11, 12, 16, 0.86);
-  border: 1px solid rgba(218, 180, 96, 0.20);
+  background-color: rgba(11, 11, 12, 0.86);
+  border: 1px solid rgba(190, 154, 98, 0.20);
 }
 
 .osd-window,
 .switcher-list,
 .resize-popup {
-  background-color: rgba(10, 11, 15, 0.94);
-  border: 1px solid rgba(218, 180, 96, 0.28);
+  background-color: rgba(10, 10, 11, 0.94);
+  border: 1px solid rgba(190, 154, 98, 0.28);
   border-radius: 16px;
 }
 """
@@ -442,39 +442,39 @@ GTK4_CSS = r"""/* ==============================================================
    ========================================================================== */
 
 /* --- Core Libadwaita / GTK4 Named Palette --- */
-@define-color accent_bg_color #c49b42;
-@define-color accent_fg_color #0b0c10;
-@define-color accent_color #e3c16d;
+@define-color accent_bg_color #ad8850;
+@define-color accent_fg_color #0b0c0c;
+@define-color accent_color #d4b076;
 
-@define-color window_bg_color #0d0e12;
+@define-color window_bg_color #0b0c0c;
 @define-color window_fg_color #eeece7;
 
-@define-color view_bg_color #0a0b0f;
+@define-color view_bg_color #080909;
 @define-color view_fg_color #f1efe9;
 
-@define-color headerbar_bg_color #101218;
+@define-color headerbar_bg_color #0e0f0f;
 @define-color headerbar_fg_color #f0ede6;
-@define-color headerbar_border_color rgba(218, 180, 96, 0.20);
-@define-color headerbar_backdrop_color #0c0d11;
+@define-color headerbar_border_color rgba(190, 154, 98, 0.20);
+@define-color headerbar_backdrop_color #0b0c0c;
 @define-color headerbar_shade_color rgba(0, 0, 0, 0.55);
 
-@define-color sidebar_bg_color #0f1116;
+@define-color sidebar_bg_color #0d0e0e;
 @define-color sidebar_fg_color #e8e5de;
-@define-color sidebar_backdrop_color #0c0d12;
+@define-color sidebar_backdrop_color #0b0c0c;
 @define-color sidebar_shade_color rgba(0, 0, 0, 0.45);
-@define-color sidebar_border_color rgba(218, 180, 96, 0.20);
+@define-color sidebar_border_color rgba(190, 154, 98, 0.20);
 
-@define-color secondary_sidebar_bg_color #12141a;
+@define-color secondary_sidebar_bg_color #111112;
 @define-color secondary_sidebar_fg_color #e6e3dc;
 
-@define-color card_bg_color #14161d;
+@define-color card_bg_color #131314;
 @define-color card_fg_color #f0ede6;
 @define-color card_shade_color rgba(0, 0, 0, 0.45);
 
-@define-color dialog_bg_color #101218;
+@define-color dialog_bg_color #0e0f0f;
 @define-color dialog_fg_color #f0ede6;
 
-@define-color popover_bg_color #111319;
+@define-color popover_bg_color #0f1010;
 @define-color popover_fg_color #f0ede6;
 @define-color popover_shade_color rgba(0, 0, 0, 0.55);
 
@@ -484,7 +484,7 @@ GTK4_CSS = r"""/* ==============================================================
 /* --- Core Solid Obsidian Surfaces (prevents transparency in pure non-Libadwaita GTK4 apps like Transmission) --- */
 window.background,
 dialog.background {
-  background-color: #0d0e12;
+  background-color: #0b0c0c;
   color: #eeece7;
 }
 
@@ -492,17 +492,17 @@ dialog.background {
 treeview.view,
 listview,
 gridview {
-  background-color: #0a0b0f;
+  background-color: #080909;
   color: #f1efe9;
 }
 
 /* --- Window & Crisp Subtle Gold Rim --- */
 window.csd {
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(218, 180, 96, 0.16);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(190, 154, 98, 0.16);
 }
 
 window.csd:backdrop {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(218, 180, 96, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(190, 154, 98, 0.08);
 }
 
 window.csd.maximized,
@@ -521,19 +521,19 @@ window.csd.tiled headerbar {
 /* --- Headerbar with Whisper-Subtle Obsidian Gold Marbling (pixel-exact + origin across split panes!) --- */
 headerbar {
   min-height: 46px;
-  background-color: #0e1015;
+  background-color: #0d0e0e;
   background-image: url("assets/header-marble.png");
   background-repeat: repeat-x;
   background-position: top right;
   border: none;
-  box-shadow: inset 0 -1px 0 rgba(218, 180, 96, 0.20);
+  box-shadow: inset 0 -1px 0 rgba(190, 154, 98, 0.20);
 }
 
 headerbar:backdrop {
-  background-color: #0b0c10;
+  background-color: #0b0c0c;
   background-image: none;
   border: none;
-  box-shadow: inset 0 -1px 0 rgba(218, 180, 96, 0.10);
+  box-shadow: inset 0 -1px 0 rgba(190, 154, 98, 0.10);
 }
 
 /* Remove extra top-bar shadow & collapse-spacing 3px vertical offset so 4-quadrant + intersection is pixel-exact! */
@@ -556,7 +556,7 @@ toolbarview > .top-bar box.collapse-spacing > headerbar {
 .sidebar-pane,
 overlay-split-view > .sidebar-pane,
 navigation-split-view > .sidebar-pane {
-  background-color: #0e1015;
+  background-color: #0d0e0e;
   background-image: url("assets/sidebar-marble.png");
   background-repeat: repeat-y;
   background-position: top left;
@@ -568,14 +568,14 @@ navigation-split-view > .sidebar-pane {
   background-color: transparent;
   background-image: none;
   border: none;
-  box-shadow: inset 0 -1px 0 rgba(218, 180, 96, 0.20);
+  box-shadow: inset 0 -1px 0 rgba(190, 154, 98, 0.20);
 }
 
 .sidebar-pane headerbar:backdrop {
-  background-color: rgba(11, 12, 16, 0.72);
+  background-color: rgba(11, 11, 12, 0.72);
   background-image: none;
   border: none;
-  box-shadow: inset 0 -1px 0 rgba(218, 180, 96, 0.10);
+  box-shadow: inset 0 -1px 0 rgba(190, 154, 98, 0.10);
 }
 
 .navigation-sidebar,
@@ -592,19 +592,19 @@ placessidebar row {
 
 .navigation-sidebar row:hover,
 placessidebar row:hover {
-  background-color: rgba(218, 180, 96, 0.10);
+  background-color: rgba(190, 154, 98, 0.10);
 }
 
 .navigation-sidebar row:selected,
 placessidebar row:selected {
-  background-color: rgba(212, 174, 86, 0.18);
-  box-shadow: inset 0 0 0 1px rgba(226, 190, 104, 0.34);
+  background-color: rgba(186, 149, 92, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(200, 162, 104, 0.34);
   color: #faf2dc;
 }
 
 .navigation-sidebar row:selected image,
 placessidebar row:selected image {
-  color: #e6c470;
+  color: #d6b37a;
 }
 
 /* Use Libadwaita's single native separator (no duplicate border on .sidebar-pane!) */
@@ -613,14 +613,14 @@ flap > separator,
 paned > separator,
 navigation-split-view > separator,
 overlay-split-view > separator {
-  background-color: rgba(218, 180, 96, 0.20);
+  background-color: rgba(190, 154, 98, 0.20);
 }
 
 /* --- Nautilus / Files Path Bar & Selection Polish --- */
 .nautilus-window .path-bar-box,
 #NautilusPathBar {
-  background-color: rgba(15, 17, 23, 0.84);
-  border: 1px solid rgba(218, 180, 96, 0.18);
+  background-color: rgba(14, 14, 15, 0.84);
+  border: 1px solid rgba(190, 154, 98, 0.18);
   border-radius: 9px;
 }
 
@@ -632,40 +632,40 @@ flowboxchild {
 
 .nautilus-window gridview > child:hover,
 .nautilus-window listview > row:hover {
-  background-color: rgba(218, 180, 96, 0.09);
-  box-shadow: inset 0 0 0 1px rgba(218, 180, 96, 0.16);
+  background-color: rgba(190, 154, 98, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(190, 154, 98, 0.16);
 }
 
 .nautilus-window gridview > child:selected,
 .nautilus-window listview > row:selected,
 flowboxchild:selected {
-  background-color: rgba(212, 174, 86, 0.19);
-  box-shadow: inset 0 0 0 1px rgba(232, 198, 114, 0.48);
+  background-color: rgba(186, 149, 92, 0.19);
+  box-shadow: inset 0 0 0 1px rgba(206, 168, 110, 0.48);
   color: #fcf5e3;
 }
 
 /* --- Popovers, Menus, Cards & Switches --- */
 popover.background > contents {
-  background-color: #101218;
-  border: 1px solid rgba(218, 180, 96, 0.24);
+  background-color: #0e0f0f;
+  border: 1px solid rgba(190, 154, 98, 0.24);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72);
   border-radius: 13px;
 }
 
 popover.menu modelbutton:hover {
-  background-color: rgba(216, 178, 92, 0.16);
+  background-color: rgba(190, 153, 96, 0.16);
   color: #faf4e4;
 }
 
 .card,
 list.boxed-list {
-  background-color: #13151c;
-  border: 1px solid rgba(218, 180, 96, 0.12);
+  background-color: #121213;
+  border: 1px solid rgba(190, 154, 98, 0.12);
 }
 
 switch:checked {
-  background-color: #c79e45;
-  background-image: linear-gradient(90deg, #aa8332, #d4ae56);
+  background-color: #b38d53;
+  background-image: linear-gradient(90deg, #927242, #c29c60);
 }
 
 switch:checked > slider {
@@ -673,17 +673,17 @@ switch:checked > slider {
 }
 
 button.suggested-action {
-  background-image: linear-gradient(135deg, #b38b37, #d6b058);
-  color: #0b0c10;
+  background-image: linear-gradient(135deg, #9e7c49, #c49e62);
+  color: #0b0c0c;
   font-weight: 600;
 }
 
 button.suggested-action:hover {
-  background-image: linear-gradient(135deg, #c69d44, #e3be68);
+  background-image: linear-gradient(135deg, #b58f55, #d1ac71);
 }
 
 entry:focus-within {
-  outline-color: rgba(226, 190, 104, 0.55);
+  outline-color: rgba(200, 162, 104, 0.55);
 }
 
 /* --- Mutter X11/SSD Frames (Terminator, Transmission, XWayland apps via mutter-x11-frames GTK4) --- */
@@ -752,7 +752,7 @@ headerbar.default-decoration windowcontrols button > image,
   min-height: 24px;
   padding: 0;
   border-radius: 9999px;
-  background-color: rgba(16, 18, 25, 0.86);
+  background-color: rgba(15, 15, 16, 0.86);
   background-image: none;
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #e4e1d9;
@@ -762,16 +762,16 @@ headerbar.default-decoration windowcontrols button > image,
 windowcontrols > button:hover > image,
 windowcontrols button:hover > image,
 headerbar.default-decoration windowcontrols button:hover > image {
-  background-color: rgba(64, 50, 24, 0.94);
-  border-color: rgba(232, 194, 106, 0.78);
+  background-color: rgba(56, 44, 26, 0.94);
+  border-color: rgba(206, 168, 110, 0.78);
   color: #fcf2d4;
 }
 
 windowcontrols > button:active > image,
 windowcontrols button:active > image,
 headerbar.default-decoration windowcontrols button:active > image {
-  background-color: rgba(46, 36, 17, 0.96);
-  border-color: rgba(242, 208, 124, 0.90);
+  background-color: rgba(40, 31, 18, 0.96);
+  border-color: rgba(218, 182, 126, 0.90);
   color: #fff8e4;
 }
 
@@ -794,22 +794,22 @@ headerbar.default-decoration windowcontrols button.close:active > image {
 windowcontrols > button:backdrop > image,
 windowcontrols button:backdrop > image,
 headerbar.default-decoration windowcontrols button:backdrop > image {
-  background-color: rgba(14, 16, 22, 0.58);
+  background-color: rgba(13, 13, 14, 0.58);
   border-color: rgba(255, 255, 255, 0.06);
   color: rgba(224, 221, 214, 0.52);
 }
 
 /* --- Scrollbars --- */
 scrollbar slider {
-  background-color: rgba(218, 180, 96, 0.24);
+  background-color: rgba(190, 154, 98, 0.24);
 }
 
 scrollbar slider:hover {
-  background-color: rgba(226, 190, 104, 0.48);
+  background-color: rgba(200, 162, 104, 0.48);
 }
 
 scrollbar slider:active {
-  background-color: rgba(236, 204, 124, 0.72);
+  background-color: rgba(212, 176, 118, 0.72);
 }
 """
 
@@ -820,18 +820,18 @@ GTK3_CSS = r"""/* ==============================================================
    ========================================================================== */
 @import url("yaru-base.css");
 
-@define-color theme_bg_color #0e0f14;
+@define-color theme_bg_color #0c0d0d;
 @define-color theme_fg_color #eeece7;
-@define-color theme_base_color #0a0b0f;
+@define-color theme_base_color #080909;
 @define-color theme_text_color #f1efe9;
-@define-color theme_selected_bg_color #c49b42;
-@define-color theme_selected_fg_color #0b0c10;
-@define-color borders rgba(218, 180, 96, 0.18);
-@define-color unfocused_borders rgba(218, 180, 96, 0.10);
+@define-color theme_selected_bg_color #ad8850;
+@define-color theme_selected_fg_color #0b0c0c;
+@define-color borders rgba(190, 154, 98, 0.18);
+@define-color unfocused_borders rgba(190, 154, 98, 0.10);
 
 window,
 .background {
-  background-color: #0d0e12;
+  background-color: #0b0c0c;
   color: #eeece7;
 }
 
@@ -842,12 +842,12 @@ headerbar,
 .ssd .titlebar {
   min-height: 40px;
   padding: 0 8px;
-  background-color: #0e1015;
+  background-color: #0d0e0e;
   background-image: url("assets/header-marble.png");
   background-repeat: repeat-x;
   background-position: top left;
   border-top: 0px solid transparent;
-  border-bottom: 1px solid rgba(218, 180, 96, 0.18);
+  border-bottom: 1px solid rgba(190, 154, 98, 0.18);
   box-shadow: none;
   color: #f0ede6;
 }
@@ -856,10 +856,10 @@ headerbar:backdrop,
 .titlebar:backdrop,
 .titlebar:backdrop:not(headerbar),
 .ssd .titlebar:backdrop {
-  background-color: #0b0c10;
+  background-color: #0b0c0c;
   background-image: none;
   border-top: 0px solid transparent;
-  border-bottom: 1px solid rgba(218, 180, 96, 0.10);
+  border-bottom: 1px solid rgba(190, 154, 98, 0.10);
   box-shadow: none;
   color: rgba(240, 237, 230, 0.65);
 }
@@ -897,39 +897,39 @@ window.tiled .titlebar {
 
 /* --- GTK3 Terminal / Notebook Tabs (obsidian + brushed-gold active indicator) --- */
 notebook > header {
-  background-color: #0b0c10;
-  border-color: rgba(218, 180, 96, 0.16);
+  background-color: #0b0c0c;
+  border-color: rgba(190, 154, 98, 0.16);
 }
 
 notebook > header.top > tabs > tab {
-  background-color: #0e1015;
+  background-color: #0d0e0e;
   color: rgba(235, 232, 224, 0.72);
-  border-color: rgba(218, 180, 96, 0.12);
+  border-color: rgba(190, 154, 98, 0.12);
   padding: 6px 14px;
 }
 
 notebook > header.top > tabs > tab:hover {
-  background-color: #161820;
+  background-color: #161617;
   color: #f5f1e6;
 }
 
 notebook > header.top > tabs > tab:checked {
-  background-color: #14161e;
+  background-color: #141415;
   color: #faf3df;
-  box-shadow: inset 0 -2px 0 #d4ae56;
+  box-shadow: inset 0 -2px 0 #c29c60;
 }
 
 .sidebar,
 placessidebar,
 stacksidebar {
-  background-color: #0e1015;
-  border-right: 1px solid rgba(218, 180, 96, 0.14);
+  background-color: #0d0e0e;
+  border-right: 1px solid rgba(190, 154, 98, 0.14);
 }
 
 .view,
 iconview,
 treeview.view {
-  background-color: #0a0b0f;
+  background-color: #080909;
   color: #f0eee8;
 }
 
@@ -937,37 +937,37 @@ treeview.view {
 iconview:selected,
 treeview.view:selected,
 row:selected {
-  background-color: rgba(212, 174, 86, 0.24);
+  background-color: rgba(186, 149, 92, 0.24);
   color: #fcf5e3;
 }
 
 menu,
 .menu,
 popover.background {
-  background-color: #101218;
-  border: 1px solid rgba(218, 180, 96, 0.24);
+  background-color: #0e0f0f;
+  border: 1px solid rgba(190, 154, 98, 0.24);
   color: #f0ede6;
 }
 
 menuitem:hover {
-  background-color: rgba(216, 178, 92, 0.18);
+  background-color: rgba(190, 153, 96, 0.18);
   color: #faf4e4;
 }
 
 switch:checked {
-  background-color: #c79e45;
-  border-color: #d6b058;
+  background-color: #b38d53;
+  border-color: #c49e62;
 }
 
 button.suggested-action {
-  background-image: linear-gradient(135deg, #b38b37, #d6b058);
-  border-color: #c9a24b;
-  color: #0b0c10;
+  background-image: linear-gradient(135deg, #9e7c49, #c49e62);
+  border-color: #b89257;
+  color: #0b0c0c;
 }
 
 entry:focus {
-  border-color: #d6b058;
-  box-shadow: inset 0 0 0 1px rgba(214, 176, 88, 0.45);
+  border-color: #c49e62;
+  box-shadow: inset 0 0 0 1px rgba(188, 151, 94, 0.45);
 }
 
 /* --- Window Controls: Option 1 Smoked Obsidian Medallions (GTK3 CSD & Mutter SSD) --- */
@@ -988,7 +988,7 @@ button.titlebutton:not(.appmenu).close {
   padding: 0;
   margin: 0 3px;
   border-radius: 9999px;
-  background-color: rgba(16, 18, 25, 0.84);
+  background-color: rgba(15, 15, 16, 0.84);
   background-image: none;
   border: 1px solid rgba(255, 255, 255, 0.13);
   color: #e4e1d9;
@@ -1004,9 +1004,9 @@ headerbar button.titlebutton:not(.appmenu).maximize:hover,
 .ssd .titlebar button.titlebutton.maximize:hover,
 button.titlebutton:not(.appmenu).minimize:hover,
 button.titlebutton:not(.appmenu).maximize:hover {
-  background-color: rgba(64, 50, 24, 0.92);
+  background-color: rgba(56, 44, 26, 0.92);
   background-image: none;
-  border-color: rgba(232, 194, 106, 0.76);
+  border-color: rgba(206, 168, 110, 0.76);
   color: #fcf2d4;
 }
 
@@ -1018,9 +1018,9 @@ headerbar button.titlebutton:not(.appmenu).maximize:active,
 .ssd .titlebar button.titlebutton.maximize:active,
 button.titlebutton:not(.appmenu).minimize:active,
 button.titlebutton:not(.appmenu).maximize:active {
-  background-color: rgba(46, 36, 17, 0.96);
+  background-color: rgba(40, 31, 18, 0.96);
   background-image: none;
-  border-color: rgba(242, 208, 124, 0.90);
+  border-color: rgba(218, 182, 126, 0.90);
   color: #fff8e4;
 }
 
@@ -1056,18 +1056,18 @@ headerbar button.titlebutton:not(.appmenu).close:backdrop,
 button.titlebutton:not(.appmenu).minimize:backdrop,
 button.titlebutton:not(.appmenu).maximize:backdrop,
 button.titlebutton:not(.appmenu).close:backdrop {
-  background-color: rgba(14, 16, 22, 0.55);
+  background-color: rgba(13, 13, 14, 0.55);
   background-image: none;
   border-color: rgba(255, 255, 255, 0.06);
   color: rgba(224, 221, 214, 0.52);
 }
 
 scrollbar slider {
-  background-color: rgba(218, 180, 96, 0.26);
+  background-color: rgba(190, 154, 98, 0.26);
 }
 
 scrollbar slider:hover {
-  background-color: rgba(226, 190, 104, 0.50);
+  background-color: rgba(200, 162, 104, 0.50);
 }
 """
 
@@ -1094,7 +1094,7 @@ def build_gnome_shell():
             data = recolor_text(data)
             # Make calendar-today dot brushed gold too
             if fname == "calendar-today.svg":
-                data = data.replace("#bbb", "#e2be68")
+                data = data.replace("#bbb", "#d1ac71")
             with open(dst, "w", encoding="utf-8") as f:
                 f.write(data)
         elif os.path.isfile(src):

@@ -49,7 +49,7 @@ def alpha_gradient_pill(canvas, box, radius, start_rgba, end_rgba, outline_rgba=
 
 def main():
     W, H = 560, 620
-    canvas = Image.new("RGBA", (W, H), (11, 12, 16, 255))
+    canvas = Image.new("RGBA", (W, H), (8, 9, 9, 255))
 
     pad = 24
     card = (pad, pad, W - pad, H - pad)
@@ -61,20 +61,20 @@ def main():
     canvas.paste(marble, (card[0], card[1]), card_mask)
 
     # Subtle brushed-gold outer rim
-    canvas = alpha_rounded_rect(canvas, card, 20, (0, 0, 0, 0), (218, 180, 96, 82), width=1)
+    canvas = alpha_rounded_rect(canvas, card, 20, (0, 0, 0, 0), (190, 154, 98, 86), width=1)
 
     f_bold = load_font(15, bold=True)
     f_reg = load_font(14, bold=False)
     f_sub = load_font(12, bold=False)
 
     tx, ty = card[0] + 22, card[1] + 22
-    canvas = alpha_rounded_rect(canvas, [tx, ty, tx + 96, ty + 38], 19, (14, 16, 22, 214), (255, 255, 255, 22))
+    canvas = alpha_rounded_rect(canvas, [tx, ty, tx + 96, ty + 38], 19, (12, 12, 13, 222), (255, 255, 255, 22))
     draw = ImageDraw.Draw(canvas)
     draw.text((tx + 26, ty + 10), "68%", font=f_bold, fill=(238, 236, 230, 255))
 
     for i in range(4):
         bx = card[2] - 22 - (4 - i) * 46 + 8
-        canvas = alpha_rounded_rect(canvas, [bx, ty, bx + 38, ty + 38], 19, (14, 16, 22, 214), (255, 255, 255, 22))
+        canvas = alpha_rounded_rect(canvas, [bx, ty, bx + 38, ty + 38], 19, (12, 12, 13, 222), (255, 255, 255, 22))
         draw = ImageDraw.Draw(canvas)
         draw.ellipse([bx + 14, ty + 14, bx + 24, ty + 24], outline=(232, 228, 218, 215), width=2)
 
@@ -82,12 +82,12 @@ def main():
     for idx, frac in enumerate([0.62, 0.70]):
         sy = ty + 62 + idx * 44
         sx0, sx1 = tx + 28, card[2] - 46
-        canvas = alpha_rounded_rect(canvas, [sx0, sy - 2, sx1, sy + 4], 3, (235, 224, 196, 40))
+        canvas = alpha_rounded_rect(canvas, [sx0, sy - 2, sx1, sy + 4], 3, (235, 224, 196, 38))
         fill_x = int(sx0 + (sx1 - sx0) * frac)
-        canvas = alpha_rounded_rect(canvas, [sx0, sy - 2, fill_x, sy + 4], 3, (206, 168, 80, 255))
+        canvas = alpha_rounded_rect(canvas, [sx0, sy - 2, fill_x, sy + 4], 3, (196, 158, 98, 255))
         draw = ImageDraw.Draw(canvas)
         draw.ellipse([tx + 2, sy - 6, tx + 16, sy + 8], outline=(228, 224, 214, 215), width=2)
-        draw.ellipse([fill_x - 10, sy - 9, fill_x + 10, sy + 11], fill=(242, 220, 158, 255), outline=(12, 13, 17, 230), width=2)
+        draw.ellipse([fill_x - 10, sy - 9, fill_x + 10, sy + 11], fill=(236, 212, 168, 255), outline=(10, 10, 11, 230), width=2)
 
     toggles = [
         ("Wi-Fi", "ICT", True, True),
@@ -118,16 +118,16 @@ def main():
                 canvas,
                 [px0, py0, px1, py1],
                 28,
-                (44, 34, 17, 244),
-                (76, 59, 28, 244),
-                (226, 188, 102, 150),
+                (41, 32, 20, 244),
+                (71, 55, 32, 244),
+                (200, 162, 104, 155),
             )
-            fg = (251, 243, 222, 255)
-            icon_fg = (240, 207, 126, 255)
-            sub_fg = (244, 224, 174, 198)
-            sep_col = (226, 188, 102, 85)
+            fg = (250, 242, 226, 255)
+            icon_fg = (224, 190, 134, 255)
+            sub_fg = (232, 212, 178, 198)
+            sep_col = (200, 162, 104, 88)
         else:
-            canvas = alpha_rounded_rect(canvas, [px0, py0, px1, py1], 28, (13, 15, 20, 216), (255, 255, 255, 20))
+            canvas = alpha_rounded_rect(canvas, [px0, py0, px1, py1], 28, (12, 12, 13, 224), (255, 255, 255, 20))
             fg = (233, 231, 226, 255)
             icon_fg = (218, 216, 210, 220)
             sub_fg = (182, 180, 174, 190)

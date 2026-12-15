@@ -4,39 +4,39 @@
    ========================================================================== */
 
 /* --- Core Libadwaita / GTK4 Named Palette --- */
-@define-color accent_bg_color #c49b42;
-@define-color accent_fg_color #0b0c10;
-@define-color accent_color #e3c16d;
+@define-color accent_bg_color #ad8850;
+@define-color accent_fg_color #0b0c0c;
+@define-color accent_color #d4b076;
 
-@define-color window_bg_color #0d0e12;
+@define-color window_bg_color #0b0c0c;
 @define-color window_fg_color #eeece7;
 
-@define-color view_bg_color #0a0b0f;
+@define-color view_bg_color #080909;
 @define-color view_fg_color #f1efe9;
 
-@define-color headerbar_bg_color #101218;
+@define-color headerbar_bg_color #0e0f0f;
 @define-color headerbar_fg_color #f0ede6;
-@define-color headerbar_border_color rgba(218, 180, 96, 0.20);
-@define-color headerbar_backdrop_color #0c0d11;
+@define-color headerbar_border_color rgba(190, 154, 98, 0.20);
+@define-color headerbar_backdrop_color #0b0c0c;
 @define-color headerbar_shade_color rgba(0, 0, 0, 0.55);
 
-@define-color sidebar_bg_color #0f1116;
+@define-color sidebar_bg_color #0d0e0e;
 @define-color sidebar_fg_color #e8e5de;
-@define-color sidebar_backdrop_color #0c0d12;
+@define-color sidebar_backdrop_color #0b0c0c;
 @define-color sidebar_shade_color rgba(0, 0, 0, 0.45);
-@define-color sidebar_border_color rgba(218, 180, 96, 0.20);
+@define-color sidebar_border_color rgba(190, 154, 98, 0.20);
 
-@define-color secondary_sidebar_bg_color #12141a;
+@define-color secondary_sidebar_bg_color #111112;
 @define-color secondary_sidebar_fg_color #e6e3dc;
 
-@define-color card_bg_color #14161d;
+@define-color card_bg_color #131314;
 @define-color card_fg_color #f0ede6;
 @define-color card_shade_color rgba(0, 0, 0, 0.45);
 
-@define-color dialog_bg_color #101218;
+@define-color dialog_bg_color #0e0f0f;
 @define-color dialog_fg_color #f0ede6;
 
-@define-color popover_bg_color #111319;
+@define-color popover_bg_color #0f1010;
 @define-color popover_fg_color #f0ede6;
 @define-color popover_shade_color rgba(0, 0, 0, 0.55);
 
@@ -46,7 +46,7 @@
 /* --- Core Solid Obsidian Surfaces (prevents transparency in pure non-Libadwaita GTK4 apps like Transmission) --- */
 window.background,
 dialog.background {
-  background-color: #0d0e12;
+  background-color: #0b0c0c;
   color: #eeece7;
 }
 
@@ -54,17 +54,17 @@ dialog.background {
 treeview.view,
 listview,
 gridview {
-  background-color: #0a0b0f;
+  background-color: #080909;
   color: #f1efe9;
 }
 
 /* --- Window & Crisp Subtle Gold Rim --- */
 window.csd {
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(218, 180, 96, 0.16);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(190, 154, 98, 0.16);
 }
 
 window.csd:backdrop {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(218, 180, 96, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(190, 154, 98, 0.08);
 }
 
 window.csd.maximized,
@@ -83,19 +83,19 @@ window.csd.tiled headerbar {
 /* --- Headerbar with Whisper-Subtle Obsidian Gold Marbling (pixel-exact + origin across split panes!) --- */
 headerbar {
   min-height: 46px;
-  background-color: #0e1015;
+  background-color: #0d0e0e;
   background-image: url("assets/header-marble.png");
   background-repeat: repeat-x;
   background-position: top right;
   border: none;
-  box-shadow: inset 0 -1px 0 rgba(218, 180, 96, 0.20);
+  box-shadow: inset 0 -1px 0 rgba(190, 154, 98, 0.20);
 }
 
 headerbar:backdrop {
-  background-color: #0b0c10;
+  background-color: #0b0c0c;
   background-image: none;
   border: none;
-  box-shadow: inset 0 -1px 0 rgba(218, 180, 96, 0.10);
+  box-shadow: inset 0 -1px 0 rgba(190, 154, 98, 0.10);
 }
 
 /* Remove extra top-bar shadow & collapse-spacing 3px vertical offset so 4-quadrant + intersection is pixel-exact! */
@@ -118,7 +118,7 @@ toolbarview > .top-bar box.collapse-spacing > headerbar {
 .sidebar-pane,
 overlay-split-view > .sidebar-pane,
 navigation-split-view > .sidebar-pane {
-  background-color: #0e1015;
+  background-color: #0d0e0e;
   background-image: url("assets/sidebar-marble.png");
   background-repeat: repeat-y;
   background-position: top left;
@@ -130,14 +130,14 @@ navigation-split-view > .sidebar-pane {
   background-color: transparent;
   background-image: none;
   border: none;
-  box-shadow: inset 0 -1px 0 rgba(218, 180, 96, 0.20);
+  box-shadow: inset 0 -1px 0 rgba(190, 154, 98, 0.20);
 }
 
 .sidebar-pane headerbar:backdrop {
-  background-color: rgba(11, 12, 16, 0.72);
+  background-color: rgba(11, 11, 12, 0.72);
   background-image: none;
   border: none;
-  box-shadow: inset 0 -1px 0 rgba(218, 180, 96, 0.10);
+  box-shadow: inset 0 -1px 0 rgba(190, 154, 98, 0.10);
 }
 
 .navigation-sidebar,
@@ -154,19 +154,19 @@ placessidebar row {
 
 .navigation-sidebar row:hover,
 placessidebar row:hover {
-  background-color: rgba(218, 180, 96, 0.10);
+  background-color: rgba(190, 154, 98, 0.10);
 }
 
 .navigation-sidebar row:selected,
 placessidebar row:selected {
-  background-color: rgba(212, 174, 86, 0.18);
-  box-shadow: inset 0 0 0 1px rgba(226, 190, 104, 0.34);
+  background-color: rgba(186, 149, 92, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(200, 162, 104, 0.34);
   color: #faf2dc;
 }
 
 .navigation-sidebar row:selected image,
 placessidebar row:selected image {
-  color: #e6c470;
+  color: #d6b37a;
 }
 
 /* Use Libadwaita's single native separator (no duplicate border on .sidebar-pane!) */
@@ -175,14 +175,14 @@ flap > separator,
 paned > separator,
 navigation-split-view > separator,
 overlay-split-view > separator {
-  background-color: rgba(218, 180, 96, 0.20);
+  background-color: rgba(190, 154, 98, 0.20);
 }
 
 /* --- Nautilus / Files Path Bar & Selection Polish --- */
 .nautilus-window .path-bar-box,
 #NautilusPathBar {
-  background-color: rgba(15, 17, 23, 0.84);
-  border: 1px solid rgba(218, 180, 96, 0.18);
+  background-color: rgba(14, 14, 15, 0.84);
+  border: 1px solid rgba(190, 154, 98, 0.18);
   border-radius: 9px;
 }
 
@@ -194,40 +194,40 @@ flowboxchild {
 
 .nautilus-window gridview > child:hover,
 .nautilus-window listview > row:hover {
-  background-color: rgba(218, 180, 96, 0.09);
-  box-shadow: inset 0 0 0 1px rgba(218, 180, 96, 0.16);
+  background-color: rgba(190, 154, 98, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(190, 154, 98, 0.16);
 }
 
 .nautilus-window gridview > child:selected,
 .nautilus-window listview > row:selected,
 flowboxchild:selected {
-  background-color: rgba(212, 174, 86, 0.19);
-  box-shadow: inset 0 0 0 1px rgba(232, 198, 114, 0.48);
+  background-color: rgba(186, 149, 92, 0.19);
+  box-shadow: inset 0 0 0 1px rgba(206, 168, 110, 0.48);
   color: #fcf5e3;
 }
 
 /* --- Popovers, Menus, Cards & Switches --- */
 popover.background > contents {
-  background-color: #101218;
-  border: 1px solid rgba(218, 180, 96, 0.24);
+  background-color: #0e0f0f;
+  border: 1px solid rgba(190, 154, 98, 0.24);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72);
   border-radius: 13px;
 }
 
 popover.menu modelbutton:hover {
-  background-color: rgba(216, 178, 92, 0.16);
+  background-color: rgba(190, 153, 96, 0.16);
   color: #faf4e4;
 }
 
 .card,
 list.boxed-list {
-  background-color: #13151c;
-  border: 1px solid rgba(218, 180, 96, 0.12);
+  background-color: #121213;
+  border: 1px solid rgba(190, 154, 98, 0.12);
 }
 
 switch:checked {
-  background-color: #c79e45;
-  background-image: linear-gradient(90deg, #aa8332, #d4ae56);
+  background-color: #b38d53;
+  background-image: linear-gradient(90deg, #927242, #c29c60);
 }
 
 switch:checked > slider {
@@ -235,17 +235,17 @@ switch:checked > slider {
 }
 
 button.suggested-action {
-  background-image: linear-gradient(135deg, #b38b37, #d6b058);
-  color: #0b0c10;
+  background-image: linear-gradient(135deg, #9e7c49, #c49e62);
+  color: #0b0c0c;
   font-weight: 600;
 }
 
 button.suggested-action:hover {
-  background-image: linear-gradient(135deg, #c69d44, #e3be68);
+  background-image: linear-gradient(135deg, #b58f55, #d1ac71);
 }
 
 entry:focus-within {
-  outline-color: rgba(226, 190, 104, 0.55);
+  outline-color: rgba(200, 162, 104, 0.55);
 }
 
 /* --- Mutter X11/SSD Frames (Terminator, Transmission, XWayland apps via mutter-x11-frames GTK4) --- */
@@ -314,7 +314,7 @@ headerbar.default-decoration windowcontrols button > image,
   min-height: 24px;
   padding: 0;
   border-radius: 9999px;
-  background-color: rgba(16, 18, 25, 0.86);
+  background-color: rgba(15, 15, 16, 0.86);
   background-image: none;
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #e4e1d9;
@@ -324,16 +324,16 @@ headerbar.default-decoration windowcontrols button > image,
 windowcontrols > button:hover > image,
 windowcontrols button:hover > image,
 headerbar.default-decoration windowcontrols button:hover > image {
-  background-color: rgba(64, 50, 24, 0.94);
-  border-color: rgba(232, 194, 106, 0.78);
+  background-color: rgba(56, 44, 26, 0.94);
+  border-color: rgba(206, 168, 110, 0.78);
   color: #fcf2d4;
 }
 
 windowcontrols > button:active > image,
 windowcontrols button:active > image,
 headerbar.default-decoration windowcontrols button:active > image {
-  background-color: rgba(46, 36, 17, 0.96);
-  border-color: rgba(242, 208, 124, 0.90);
+  background-color: rgba(40, 31, 18, 0.96);
+  border-color: rgba(218, 182, 126, 0.90);
   color: #fff8e4;
 }
 
@@ -356,20 +356,20 @@ headerbar.default-decoration windowcontrols button.close:active > image {
 windowcontrols > button:backdrop > image,
 windowcontrols button:backdrop > image,
 headerbar.default-decoration windowcontrols button:backdrop > image {
-  background-color: rgba(14, 16, 22, 0.58);
+  background-color: rgba(13, 13, 14, 0.58);
   border-color: rgba(255, 255, 255, 0.06);
   color: rgba(224, 221, 214, 0.52);
 }
 
 /* --- Scrollbars --- */
 scrollbar slider {
-  background-color: rgba(218, 180, 96, 0.24);
+  background-color: rgba(190, 154, 98, 0.24);
 }
 
 scrollbar slider:hover {
-  background-color: rgba(226, 190, 104, 0.48);
+  background-color: rgba(200, 162, 104, 0.48);
 }
 
 scrollbar slider:active {
-  background-color: rgba(236, 204, 124, 0.72);
+  background-color: rgba(212, 176, 118, 0.72);
 }
