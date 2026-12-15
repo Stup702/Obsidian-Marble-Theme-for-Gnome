@@ -208,36 +208,49 @@ VIDEO_SVG = """<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
     <filter id="vidShadow" x="-12%" y="-10%" width="124%" height="126%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.58"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.62"/>
     </filter>
-    <linearGradient id="vidBg" x1="0" y1="0" x2="0.2" y2="1">
-      <stop offset="0%" stop-color="#272432"/>
-      <stop offset="55%" stop-color="#1b1a25"/>
-      <stop offset="100%" stop-color="#13131b"/>
+    <linearGradient id="vidBg" x1="0" y1="0" x2="0.18" y2="1">
+      <stop offset="0%" stop-color="#312e42"/>
+      <stop offset="55%" stop-color="#222030"/>
+      <stop offset="100%" stop-color="#171622"/>
     </linearGradient>
-    <linearGradient id="vidAccent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#9e7fb8" stop-opacity="0.35"/>
-      <stop offset="50%" stop-color="#d8b56c" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#9e7fb8" stop-opacity="0.35"/>
+    <linearGradient id="vidTopRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b6b2d" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#ebd084" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#8b6b2d" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="vidBottomBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9e82bd" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#e3c06c" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#9e82bd" stop-opacity="0.35"/>
     </linearGradient>
   </defs>
   <g filter="url(#vidShadow)">
-    <rect x="8" y="12" width="48" height="40" rx="5" fill="url(#vidBg)" stroke="#3b364c" stroke-width="1.0"/>
-    <!-- Subtle film sprocket holes left & right -->
-    <g fill="#0c0d12" stroke="#3a364a" stroke-width="0.6">
-      <rect x="11" y="16" width="4" height="4.2" rx="1"/>
-      <rect x="11" y="24" width="4" height="4.2" rx="1"/>
-      <rect x="11" y="32" width="4" height="4.2" rx="1"/>
-      <rect x="11" y="40" width="4" height="4.2" rx="1"/>
-      <rect x="49" y="16" width="4" height="4.2" rx="1"/>
-      <rect x="49" y="24" width="4" height="4.2" rx="1"/>
-      <rect x="49" y="32" width="4" height="4.2" rx="1"/>
-      <rect x="49" y="40" width="4" height="4.2" rx="1"/>
+    <!-- Raised slate-obsidian cinema frame with crisp border -->
+    <rect x="6" y="11" width="52" height="42" rx="5.5" fill="url(#vidBg)" stroke="#5b5474" stroke-width="1.15"/>
+    <!-- Delicate brushed-gold top rim matching folders -->
+    <line x1="11" y1="12.1" x2="53" y2="12.1" stroke="url(#vidTopRim)" stroke-width="1.0" stroke-linecap="round"/>
+    <!-- Dark filmstrip side tracks -->
+    <rect x="8.5" y="14" width="7" height="36" rx="1.8" fill="#12111a" opacity="0.88"/>
+    <rect x="48.5" y="14" width="7" height="36" rx="1.8" fill="#12111a" opacity="0.88"/>
+    <!-- High-visibility light-catching sprocket perforations -->
+    <g fill="#9389b0" opacity="0.82">
+      <rect x="10" y="16.5" width="4" height="4.4" rx="1"/>
+      <rect x="10" y="24.5" width="4" height="4.4" rx="1"/>
+      <rect x="10" y="32.5" width="4" height="4.4" rx="1"/>
+      <rect x="10" y="40.5" width="4" height="4.4" rx="1"/>
+      <rect x="50" y="16.5" width="4" height="4.4" rx="1"/>
+      <rect x="50" y="24.5" width="4" height="4.4" rx="1"/>
+      <rect x="50" y="32.5" width="4" height="4.4" rx="1"/>
+      <rect x="50" y="40.5" width="4" height="4.4" rx="1"/>
     </g>
-    <line x1="17" y1="49.5" x2="47" y2="49.5" stroke="url(#vidAccent)" stroke-width="1.5" stroke-linecap="round"/>
-    <!-- Clean circular gold-rimmed play emblem -->
-    <circle cx="32" cy="31" r="9.5" fill="#12131a" fill-opacity="0.72" stroke="#c8a45a" stroke-width="1.25"/>
-    <polygon points="29.5,26.6 29.5,35.4 36.8,31" fill="#e6c474"/>
+    <!-- Subtle inner screen bezel -->
+    <rect x="17.5" y="15.5" width="29" height="33" rx="2.5" fill="#15141f" stroke="#443e59" stroke-width="0.8"/>
+    <line x1="19" y1="50.5" x2="45" y2="50.5" stroke="url(#vidBottomBar)" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Luminous brushed-gold play emblem -->
+    <circle cx="32" cy="32" r="10.2" fill="#1b1926" stroke="#e3bf6a" stroke-width="1.45"/>
+    <polygon points="29.3,27.1 29.3,36.9 37.4,32" fill="#f3d88c"/>
   </g>
 </svg>
 """
@@ -296,14 +309,14 @@ MIME_SPECS = {
     "application-json": ("#d9a854", """
   <text x="32" y="41.5" text-anchor="middle" font-family="Ubuntu Mono, DejaVu Sans Mono, monospace" font-weight="700" font-size="22" fill="#e2b462">{ }</text>"""),
 
-    # 6. Python (muted steel-blue + champagne-gold PY badge + accent dots)
+    # 6. Python (authentic interlocking dual-snake Python emblem in muted steel-blue + brushed gold)
     "text-x-python": ("#7aa7d6", """
-  <g opacity="0.9">
-    <rect x="20" y="18.5" width="11" height="5" rx="2.5" fill="#7aa7d6"/>
-    <rect x="33" y="18.5" width="11" height="5" rx="2.5" fill="#dfb962"/>
-  </g>
-  <rect x="17.5" y="30" width="29" height="17" rx="4" fill="#7aa7d6" fill-opacity="0.14" stroke="#7aa7d6" stroke-opacity="0.55" stroke-width="1"/>
-  <text x="32" y="42.6" text-anchor="middle" font-family="Ubuntu, DejaVu Sans, sans-serif" font-weight="700" font-size="13" fill="#e3c06c" letter-spacing="0.6">PY</text>"""),
+  <g transform="translate(18.5, 20.5) scale(0.245)">
+    <!-- Upper blue python -->
+    <path fill="#7caad9" d="M54.9 0 C26.8 0 28.5 12.2 28.5 12.2 L28.5 24.8 H55.4 V28.6 H17.9 C17.9 28.6 0 26.6 0 54.9 C0 83.2 15.6 82.2 15.6 82.2 H25 V69 C25 69 24.5 53.4 40.4 53.4 H67 C67 53.4 81.9 53.6 81.9 38.9 V14.6 C81.9 14.6 84.2 0 54.9 0 Z M40.1 8.4 A4.8 4.8 0 1 1 35.3 13.2 A4.8 4.8 0 0 1 40.1 8.4 Z"/>
+    <!-- Lower brushed-gold python -->
+    <path fill="#e3be68" d="M55.6 110.5 C83.7 110.5 82 98.3 82 98.3 L82 85.7 H55.1 V81.9 H92.6 C92.6 81.9 110.5 83.9 110.5 55.6 C110.5 27.3 94.9 28.3 94.9 28.3 H85.5 V41.5 C85.5 41.5 86 57.1 70.1 57.1 H43.5 C43.5 57.1 28.6 56.9 28.6 71.6 V95.9 C28.6 95.9 26.3 110.5 55.6 110.5 Z M70.4 102.1 A4.8 4.8 0 1 1 75.2 97.3 A4.8 4.8 0 0 1 70.4 102.1 Z"/>
+  </g>"""),
 
     # 7. C source / header (muted steel-blue C)
     "text-x-csrc": ("#7aa6d4", badge_body("C", "#8ab6e3", font_size=14)),
