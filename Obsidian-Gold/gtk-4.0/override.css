@@ -205,6 +205,58 @@ entry:focus-within {
   outline-color: rgba(226, 190, 104, 0.55);
 }
 
+/* --- Window Controls: Option 1 Smoked Obsidian Medallions (Libadwaita & GTK4) --- */
+windowcontrols > button {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  padding: 2px;
+  margin: 0 2px;
+}
+
+windowcontrols > button > image {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-radius: 9999px;
+  background-color: rgba(16, 18, 25, 0.84);
+  background-image: none;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: #e4e1d9;
+  box-shadow: none;
+}
+
+windowcontrols > button:hover > image {
+  background-color: rgba(64, 50, 24, 0.92);
+  border-color: rgba(232, 194, 106, 0.76);
+  color: #fcf2d4;
+}
+
+windowcontrols > button:active > image {
+  background-color: rgba(46, 36, 17, 0.96);
+  border-color: rgba(242, 208, 124, 0.90);
+  color: #fff8e4;
+}
+
+windowcontrols > button.close:hover > image {
+  background-color: rgba(94, 36, 34, 0.92);
+  border-color: rgba(224, 128, 120, 0.78);
+  color: #ffecea;
+}
+
+windowcontrols > button.close:active > image {
+  background-color: rgba(74, 26, 25, 0.96);
+  border-color: rgba(236, 146, 138, 0.90);
+  color: #ffffff;
+}
+
+windowcontrols > button:backdrop > image {
+  background-color: rgba(14, 16, 22, 0.55);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: rgba(224, 221, 214, 0.52);
+}
+
 /* --- Scrollbars --- */
 scrollbar slider {
   background-color: rgba(218, 180, 96, 0.24);
