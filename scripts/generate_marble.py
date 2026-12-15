@@ -78,11 +78,13 @@ def generate_seamless_obsidian_gold(
     u = xx / float(width)
     v = yy / float(height)
 
-    # Diagonal shear using integer periods keeps strict X and Y seamlessness!
-    du = (u + v) % 1.0
-    dv = (v - u * 0.0 + u) % 1.0  # keep orthogonal basis via shear below
-    su = (u + v) % 1.0
-    sv = (v - u) % 1.0
+    # Use isotropic periodic space (only apply 45-deg shear when width == height to prevent aspect skew!)
+    if width == height:
+        su = (u + v) % 1.0
+        sv = (v - u) % 1.0
+    else:
+        su = u
+        sv = v
 
     # Double domain warp in periodic space
     w1x = periodic_fbm(su, sv, base_px, base_py, octaves=5, seed=seed + 10)
@@ -204,40 +206,39 @@ def main():
     )
     qs_img.save(os.path.join(shell_assets, "quick-settings-marble.png"), optimize=True)
 
-    print("Generating isotropic seamless 1024x48 Top Bar obsidian-gold marble tile...")
-    # Generate at 1024x256 with base_px=4, base_py=1 (exact 256x256 square cells -> zero horizontal stretching!)
-    # Then crop a 48px band (taller than the ~32px panel, strictly seamless horizontally across X!)
+    print("Generating unstretched full-width 1920x48 Top Bar obsidian-gold marble...")
+    # 1920x240 with base_px=8, base_py=1 -> exact 240x240 isotropic cells, zero skew, zero repetition on 1080p!
     panel_full = generate_seamless_obsidian_gold(
-        width=1024,
-        height=256,
-        seed=239,
-        base_px=4,
+        width=1920,
+        height=240,
+        seed=247,
+        base_px=8,
         base_py=1,
-        gold_intensity=0.72,
-        vein_sharpness=25.0,
-        sparsity=0.50,
-        speck_density=0.55,
+        gold_intensity=0.48,
+        vein_sharpness=28.0,
+        sparsity=0.56,
+        speck_density=0.35,
         dark_floor=(7, 8, 11),
-        stone_hi=(15, 17, 22),
+        stone_hi=(14, 16, 21),
     )
-    panel_img = panel_full.crop((0, 96, 1024, 144))
+    panel_img = panel_full.crop((0, 96, 1920, 144))
     panel_img.save(os.path.join(shell_assets, "panel-marble.png"), optimize=True)
 
-    print("Generating isotropic seamless GTK4/GTK3 headerbar & sidebar marble tiles...")
+    print("Generating unstretched full-width GTK4/GTK3 headerbar & sidebar marble...")
     header_full = generate_seamless_obsidian_gold(
-        width=1024,
-        height=256,
-        seed=337,
-        base_px=4,
+        width=1920,
+        height=240,
+        seed=353,
+        base_px=8,
         base_py=1,
-        gold_intensity=0.58,
-        vein_sharpness=26.0,
-        sparsity=0.52,
-        speck_density=0.45,
+        gold_intensity=0.45,
+        vein_sharpness=28.0,
+        sparsity=0.56,
+        speck_density=0.35,
         dark_floor=(11, 12, 16),
-        stone_hi=(19, 21, 27),
+        stone_hi=(18, 20, 26),
     )
-    header_img = header_full.crop((0, 88, 1024, 160))
+    header_img = header_full.crop((0, 84, 1920, 156))
     header_img.save(os.path.join(gtk4_assets, "header-marble.png"), optimize=True)
     header_img.save(os.path.join(gtk3_assets, "header-marble.png"), optimize=True)
 
