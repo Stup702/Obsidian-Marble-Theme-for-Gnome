@@ -1,0 +1,874 @@
+#!/usr/bin/env python3
+"""
+Build the complete Obsidian-Gold GNOME 46 theme (GNOME Shell + GTK4/libadwaita + GTK3)
+from Ubuntu 24.04's Yaru-dark base with Obsidian-Gold styling and marble assets.
+"""
+
+import os
+import shutil
+import subprocess
+
+ROOT = "/home/stup/Themes for gnome/Obsidian-Gold"
+YARU_SHELL_SRC = "/usr/share/gnome-shell/theme/Yaru-dark"
+YARU_GTK3_DIR = "/usr/share/themes/Yaru-dark/gtk-3.0"
+YARU_META_DIR = "/usr/share/themes/Yaru-dark/metacity-1"
+
+INDEX_THEME = """[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Obsidian-Gold
+Comment=Subdued deep obsidian black theme with delicate shiny gold marbling
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Obsidian-Gold
+MetacityTheme=Obsidian-Gold
+IconTheme=Obsidian-Gold-Icons
+CursorTheme=Yaru
+ButtonLayout=close,minimize,maximize:appmenu
+"""
+
+# Replace Yaru orange accents in the base GNOME Shell CSS & SVGs with burnished champagne gold
+YARU_COLOR_MAP = {
+    "#E95420": "#cfa64d",
+    "#e95420": "#cfa64d",
+    "#d34615": "#b8903b",
+    "#d14515": "#b8903b",
+    "#c54113": "#9e7a2e",
+    "#e54c17": "#cfa64d",
+    "#e64c17": "#d4ad55",
+    "#ea5d2c": "#ddb862",
+    "#ec6b3e": "#e5c474",
+    "#e95c2a": "#d9b35b",
+    "#ef8661": "#e8c878",
+    "#ef845f": "#e2be68",
+    "#f1916f": "#f0d48a",
+    "#f4a88d": "#f5df9f",
+    "#481807": "#261c0a",
+}
+
+GNOME_SHELL_OVERRIDES = r"""
+/* ==========================================================================
+   OBSIDIAN-GOLD GNOME 46 SHELL OVERRIDES
+   Subdued deep obsidian black with sparse shiny gold marbling
+   ========================================================================== */
+
+/* --- Top Panel (GPU-fast, zero CPU box-shadow blur, no cover rescaling) --- */
+#panel {
+  height: 2.35em;
+  background-color: #08090c;
+  background-image: url("assets/panel-marble.png");
+  background-repeat: repeat-x;
+  background-position: center;
+  border: 0px;
+  box-shadow: none;
+  color: #f0eee9;
+  font-weight: 600;
+}
+
+#panel .panel-button {
+  color: #eceae4;
+}
+
+#panel .panel-button:hover,
+#panel .panel-button:focus {
+  box-shadow: inset 0 0 0 100px rgba(216, 178, 92, 0.14);
+  color: #faf4e4;
+}
+
+#panel .panel-button:active,
+#panel .panel-button:checked {
+  box-shadow: inset 0 0 0 100px rgba(216, 178, 92, 0.24);
+  color: #f6df9e;
+}
+
+#panel .panel-button:active:hover,
+#panel .panel-button:checked:hover {
+  box-shadow: inset 0 0 0 100px rgba(216, 178, 92, 0.30);
+}
+
+#panel .panel-button.clock-display:hover .clock,
+#panel .panel-button.clock-display:focus .clock {
+  box-shadow: inset 0 0 0 100px rgba(216, 178, 92, 0.14);
+}
+
+#panel .panel-button.clock-display:active .clock,
+#panel .panel-button.clock-display:checked .clock {
+  box-shadow: inset 0 0 0 100px rgba(216, 178, 92, 0.24);
+}
+
+#panel .panel-button#panelActivities .workspace-dot {
+  background-color: #e2be68;
+}
+
+/* --- Popovers (clean fast solid obsidian) & Quick Settings (1:1 marble, zero CPU blur) --- */
+.popup-menu-content,
+.candidate-popup-content {
+  background-color: #0b0c10;
+  border-radius: 16px;
+  border: 1px solid rgba(218, 180, 96, 0.28);
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.25);
+  color: #f2f0ea;
+}
+
+.quick-settings {
+  padding: 18px;
+  border-radius: 16px;
+  background-color: #090a0d;
+  background-image: url("assets/quick-settings-marble.png");
+  background-repeat: repeat;
+}
+
+.quick-settings-grid {
+  spacing-rows: 12px;
+  spacing-columns: 12px;
+}
+
+/* --- Smoked Obsidian Pills (zero box-shadow blur -> silky 60/120fps animations!) --- */
+.quick-menu-toggle {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.quick-toggle,
+.quick-menu-toggle .quick-toggle,
+.quick-menu-toggle .quick-toggle-arrow {
+  background-color: rgba(13, 15, 20, 0.86);
+  color: #e9e7e2;
+  box-shadow: none;
+}
+
+.quick-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.quick-menu-toggle .quick-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-right-width: 0px;
+}
+
+.quick-menu-toggle .quick-toggle:ltr:last-child,
+.quick-menu-toggle .quick-toggle:rtl:last-child {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.quick-menu-toggle .quick-toggle-arrow {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left-color: rgba(255, 255, 255, 0.12);
+}
+
+.quick-toggle:hover,
+.quick-menu-toggle .quick-toggle:hover,
+.quick-menu-toggle .quick-toggle-arrow:hover {
+  background-color: rgba(24, 27, 35, 0.92);
+  border-color: rgba(218, 180, 96, 0.28);
+  color: #faf6eb;
+}
+
+/* --- Active Quick Toggles: Subdued Smoked Antique-Gold with Crisp Gold Rim --- */
+.quick-toggle:checked,
+.quick-menu-toggle .quick-toggle:checked,
+.quick-menu-toggle .quick-toggle-arrow:checked {
+  background-color: #3c2f16;
+  background-gradient-direction: horizontal;
+  background-gradient-start: #2c2211;
+  background-gradient-end: #4c3b1c;
+  color: #fbf3de;
+  border: 1px solid rgba(226, 188, 102, 0.58);
+  box-shadow: none;
+}
+
+.quick-menu-toggle .quick-toggle:checked {
+  border-right-width: 0px;
+}
+
+.quick-menu-toggle .quick-toggle:checked:ltr:last-child,
+.quick-menu-toggle .quick-toggle:checked:rtl:last-child {
+  border-right-width: 1px;
+}
+
+.quick-toggle:checked .quick-toggle-icon,
+.quick-menu-toggle .quick-toggle:checked .quick-toggle-icon {
+  color: #f0cf7e;
+}
+
+.quick-toggle:checked .quick-toggle-subtitle,
+.quick-menu-toggle .quick-toggle:checked .quick-toggle-subtitle {
+  color: rgba(244, 224, 174, 0.78);
+}
+
+.quick-menu-toggle .quick-toggle-arrow:checked {
+  border: 1px solid rgba(226, 188, 102, 0.58);
+  border-left-color: rgba(226, 188, 102, 0.34);
+}
+
+.quick-toggle:checked:hover,
+.quick-menu-toggle .quick-toggle:checked:hover,
+.quick-menu-toggle .quick-toggle-arrow:checked:hover {
+  background-color: #4d3c1d;
+  background-gradient-direction: horizontal;
+  background-gradient-start: #392c16;
+  background-gradient-end: #5d4822;
+  border-color: rgba(236, 200, 114, 0.72);
+  color: #fff9e8;
+}
+
+.quick-toggle:checked:active,
+.quick-menu-toggle .quick-toggle:checked:active,
+.quick-menu-toggle .quick-toggle-arrow:checked:active {
+  background-color: #2c2211;
+  background-gradient-direction: horizontal;
+  background-gradient-start: #241c0d;
+  background-gradient-end: #3f3016;
+  color: #f6e7c2;
+}
+
+/* --- Quick Settings Header Action Buttons (zero box-shadow blur) --- */
+.quick-settings .icon-button,
+.quick-settings .button {
+  background-color: rgba(14, 16, 22, 0.84);
+  color: #eceae4;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.quick-settings .icon-button:hover,
+.quick-settings .button:hover {
+  background-color: rgba(28, 31, 40, 0.92);
+  border-color: rgba(226, 188, 102, 0.36);
+  color: #faf3df;
+}
+
+.quick-settings .icon-button:active,
+.quick-settings .button:active {
+  background-color: rgba(212, 174, 86, 0.20);
+  border-color: rgba(234, 198, 114, 0.50);
+}
+
+.quick-settings .background-apps-quick-toggle {
+  background-color: rgba(13, 15, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: none;
+}
+
+.quick-settings .background-apps-quick-toggle:hover {
+  background-color: rgba(26, 29, 37, 0.86);
+  border-color: rgba(218, 180, 96, 0.26);
+}
+
+/* --- Sub-menus inside Quick Settings (Wi-Fi, Bluetooth, Power Mode) — ALL states obsidian! --- */
+.quick-toggle-menu,
+.quick-toggle-menu:hover,
+.quick-toggle-menu:focus,
+.quick-toggle-menu:focus:hover,
+.quick-toggle-menu:active,
+.quick-toggle-menu:active:hover,
+.quick-toggle-menu:active:focus,
+.quick-toggle-menu:insensitive {
+  background-color: rgba(10, 11, 16, 0.96);
+  border: 1px solid rgba(218, 180, 96, 0.28);
+  border-radius: 14px;
+  box-shadow: none !important;
+  color: #f2efe8;
+}
+
+.quick-toggle-menu .header .title {
+  color: #faf4e4;
+}
+
+.quick-toggle-menu .header .icon {
+  background-color: rgba(218, 180, 96, 0.16);
+  color: #ecd084;
+}
+
+.quick-toggle-menu .header .icon.active {
+  background-color: #c9a24b;
+  color: #0b0c10;
+}
+
+.quick-toggle-menu .popup-menu-item {
+  color: #eceae3;
+  background-color: transparent;
+}
+
+.quick-toggle-menu .popup-menu-item:hover,
+.quick-toggle-menu .popup-menu-item:focus {
+  background-color: rgba(216, 178, 92, 0.16);
+  color: #fff8e6;
+}
+
+.quick-toggle-menu .popup-menu-item:active {
+  background-color: rgba(216, 178, 92, 0.26);
+  color: #fff8e6;
+}
+
+/* --- Metallic Champagne-Gold Sliders (Volume & Brightness) --- */
+.slider {
+  -barlevel-height: 5px;
+  -barlevel-background-color: rgba(235, 224, 196, 0.16);
+  -barlevel-border-width: 1px;
+  -barlevel-border-color: rgba(218, 180, 96, 0.15);
+  -barlevel-active-background-color: #d6b058;
+  -barlevel-active-border-color: rgba(255, 240, 192, 0.35);
+  -barlevel-overdrive-color: #c95842;
+  -slider-handle-radius: 0.62em;
+  -slider-handle-border-width: 1.5px;
+  -slider-handle-border-color: rgba(12, 13, 17, 0.85);
+  color: #f6e2ab;
+}
+
+.quick-slider .slider-bin:focus {
+  box-shadow: inset 0 0 0 1.5px rgba(232, 198, 118, 0.55) !important;
+  background-color: rgba(216, 178, 92, 0.10);
+}
+
+/* --- Popup Menu Items --- */
+.popup-menu-item {
+  border-radius: 10px;
+}
+
+.popup-menu-item:hover,
+.popup-menu-item:focus {
+  background-color: rgba(216, 178, 92, 0.15);
+  color: #faf4e4;
+}
+
+.popup-menu-item:active {
+  background-color: rgba(216, 178, 92, 0.24);
+}
+
+.popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: rgba(218, 180, 96, 0.16);
+}
+
+/* --- Calendar, Date Menu & Notifications --- */
+.calendar,
+.datemenu-today-button,
+.message,
+.events-button,
+.world-clocks-button,
+.weather-button {
+  background-color: rgba(13, 15, 20, 0.82);
+  border: 1px solid rgba(218, 180, 96, 0.16);
+  border-radius: 12px;
+  color: #efede8;
+}
+
+.datemenu-today-button:hover,
+.message:hover,
+.events-button:hover,
+.world-clocks-button:hover,
+.weather-button:hover {
+  background-color: rgba(24, 27, 35, 0.88);
+  border-color: rgba(218, 180, 96, 0.30);
+}
+
+.calendar .calendar-day.calendar-today {
+  background-color: #c9a24b;
+  color: #0b0c10;
+  font-weight: bold;
+}
+
+.calendar .calendar-day.calendar-today:hover {
+  background-color: #ddb862;
+  color: #0b0c10;
+}
+
+/* --- Local Gold-Tinted Switches & Checkboxes --- */
+.toggle-switch {
+  background-image: url("toggle-off-dark.svg");
+}
+
+.toggle-switch:checked {
+  background-image: url("toggle-on-dark.svg");
+}
+
+.check-box StBin {
+  background-image: url("checkbox-off-dark.svg");
+}
+
+.check-box:focus StBin {
+  background-image: url("checkbox-off-focused-dark.svg");
+}
+
+.check-box:checked StBin {
+  background-image: url("checkbox-dark.svg");
+}
+
+.check-box:focus:checked StBin {
+  background-image: url("checkbox-focused-dark.svg");
+}
+
+/* --- Overview Search & Dash Polish --- */
+.search-entry {
+  background-color: rgba(14, 16, 22, 0.88);
+  border: 1px solid rgba(218, 180, 96, 0.22);
+  color: #f2f0ea;
+}
+
+.search-entry:focus {
+  border-color: rgba(232, 198, 118, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(232, 198, 118, 0.45);
+}
+
+#dash .dash-background {
+  background-color: rgba(11, 12, 16, 0.86);
+  border: 1px solid rgba(218, 180, 96, 0.20);
+}
+
+.osd-window,
+.switcher-list,
+.resize-popup {
+  background-color: rgba(10, 11, 15, 0.94);
+  border: 1px solid rgba(218, 180, 96, 0.28);
+  border-radius: 16px;
+}
+"""
+
+GTK4_CSS = r"""/* ==========================================================================
+   OBSIDIAN-GOLD GTK4 / LIBADWAITA THEME (GNOME 46)
+   Replaces muddy dark charcoal with pure deep obsidian + brushed gold accents
+   ========================================================================== */
+
+/* --- Core Libadwaita / GTK4 Named Palette --- */
+@define-color accent_bg_color #c49b42;
+@define-color accent_fg_color #0b0c10;
+@define-color accent_color #e3c16d;
+
+@define-color window_bg_color #0d0e12;
+@define-color window_fg_color #eeece7;
+
+@define-color view_bg_color #0a0b0f;
+@define-color view_fg_color #f1efe9;
+
+@define-color headerbar_bg_color #101218;
+@define-color headerbar_fg_color #f0ede6;
+@define-color headerbar_border_color rgba(218, 180, 96, 0.20);
+@define-color headerbar_backdrop_color #0c0d11;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.55);
+
+@define-color sidebar_bg_color #0f1116;
+@define-color sidebar_fg_color #e8e5de;
+@define-color sidebar_backdrop_color #0c0d12;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.45);
+@define-color sidebar_border_color rgba(218, 180, 96, 0.16);
+
+@define-color secondary_sidebar_bg_color #12141a;
+@define-color secondary_sidebar_fg_color #e6e3dc;
+
+@define-color card_bg_color #14161d;
+@define-color card_fg_color #f0ede6;
+@define-color card_shade_color rgba(0, 0, 0, 0.45);
+
+@define-color dialog_bg_color #101218;
+@define-color dialog_fg_color #f0ede6;
+
+@define-color popover_bg_color #111319;
+@define-color popover_fg_color #f0ede6;
+@define-color popover_shade_color rgba(0, 0, 0, 0.55);
+
+@define-color shade_color rgba(0, 0, 0, 0.45);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.6);
+
+/* --- Window & Crisp Subtle Gold Rim --- */
+window.csd {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(218, 180, 96, 0.16);
+}
+
+window.csd:backdrop {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(218, 180, 96, 0.08);
+}
+
+window.csd.maximized,
+window.csd.tiled,
+window.csd.fullscreen {
+  box-shadow: none;
+  border-radius: 0;
+}
+
+window.csd.maximized headerbar,
+window.csd.tiled headerbar {
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* --- Headerbar with Whisper-Subtle Obsidian Gold Marbling (1:1 non-scaled) --- */
+headerbar {
+  background-color: #0e1015;
+  background-image: url("assets/header-marble.png");
+  background-repeat: repeat-x;
+  background-position: top left;
+  border-bottom: 1px solid rgba(218, 180, 96, 0.18);
+}
+
+headerbar:backdrop {
+  background-color: #0b0c10;
+  background-image: none;
+  border-bottom-color: rgba(218, 180, 96, 0.10);
+}
+
+/* --- Sidebar with Clean Hairline & Subtle Depth (1:1 non-scaled) --- */
+.navigation-sidebar,
+placessidebar {
+  background-color: #0e1015;
+  background-image: url("assets/sidebar-marble.png");
+  background-repeat: no-repeat;
+  background-position: top left;
+}
+
+.navigation-sidebar row,
+placessidebar row {
+  border-radius: 9px;
+  margin: 1px 6px;
+}
+
+.navigation-sidebar row:hover,
+placessidebar row:hover {
+  background-color: rgba(218, 180, 96, 0.10);
+}
+
+.navigation-sidebar row:selected,
+placessidebar row:selected {
+  background-color: rgba(212, 174, 86, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(226, 190, 104, 0.34);
+  color: #faf2dc;
+}
+
+.navigation-sidebar row:selected image,
+placessidebar row:selected image {
+  color: #e6c470;
+}
+
+/* Clean vertical hairline between sidebar and main view */
+leaflet > separator,
+flap > separator,
+paned > separator,
+.sidebar-pane {
+  border-right: 1px solid rgba(218, 180, 96, 0.14);
+}
+
+/* --- Nautilus / Files Path Bar & Selection Polish --- */
+.nautilus-window .path-bar-box,
+#NautilusPathBar {
+  background-color: rgba(15, 17, 23, 0.84);
+  border: 1px solid rgba(218, 180, 96, 0.18);
+  border-radius: 9px;
+}
+
+.nautilus-window gridview > child,
+.nautilus-window listview > row,
+flowboxchild {
+  border-radius: 10px;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.nautilus-window gridview > child:hover,
+.nautilus-window listview > row:hover {
+  background-color: rgba(218, 180, 96, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(218, 180, 96, 0.16);
+}
+
+.nautilus-window gridview > child:selected,
+.nautilus-window listview > row:selected,
+flowboxchild:selected {
+  background-color: rgba(212, 174, 86, 0.19);
+  box-shadow: inset 0 0 0 1px rgba(232, 198, 114, 0.48);
+  color: #fcf5e3;
+}
+
+/* --- Popovers, Menus, Cards & Switches --- */
+popover.background > contents {
+  background-color: #101218;
+  border: 1px solid rgba(218, 180, 96, 0.24);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72);
+  border-radius: 13px;
+}
+
+popover.menu modelbutton:hover {
+  background-color: rgba(216, 178, 92, 0.16);
+  color: #faf4e4;
+}
+
+.card,
+list.boxed-list {
+  background-color: #13151c;
+  border: 1px solid rgba(218, 180, 96, 0.12);
+}
+
+switch:checked {
+  background-color: #c79e45;
+  background-image: linear-gradient(90deg, #aa8332, #d4ae56);
+}
+
+switch:checked > slider {
+  background-color: #fff8e6;
+}
+
+button.suggested-action {
+  background-image: linear-gradient(135deg, #b38b37, #d6b058);
+  color: #0b0c10;
+  font-weight: 600;
+}
+
+button.suggested-action:hover {
+  background-image: linear-gradient(135deg, #c69d44, #e3be68);
+}
+
+entry:focus-within {
+  outline-color: rgba(226, 190, 104, 0.55);
+}
+
+/* --- Scrollbars --- */
+scrollbar slider {
+  background-color: rgba(218, 180, 96, 0.24);
+}
+
+scrollbar slider:hover {
+  background-color: rgba(226, 190, 104, 0.48);
+}
+
+scrollbar slider:active {
+  background-color: rgba(236, 204, 124, 0.72);
+}
+"""
+
+GTK3_CSS = r"""/* ==========================================================================
+   OBSIDIAN-GOLD GTK3 THEME
+   Extends full extracted Yaru-dark GTK3 base + gresource with deep obsidian
+   surfaces, flush maximized borders, proper titlebar height, and gold accents
+   ========================================================================== */
+@import url("yaru-base.css");
+
+@define-color theme_bg_color #0e0f14;
+@define-color theme_fg_color #eeece7;
+@define-color theme_base_color #0a0b0f;
+@define-color theme_text_color #f1efe9;
+@define-color theme_selected_bg_color #c49b42;
+@define-color theme_selected_fg_color #0b0c10;
+@define-color borders rgba(218, 180, 96, 0.18);
+@define-color unfocused_borders rgba(218, 180, 96, 0.10);
+
+window,
+.background {
+  background-color: #0d0e12;
+  color: #eeece7;
+}
+
+/* --- Proper spacious titlebar / headerbar (never squished) & zero top seam --- */
+headerbar,
+.titlebar,
+.titlebar:not(headerbar),
+.ssd .titlebar {
+  min-height: 40px;
+  padding: 0 8px;
+  background-color: #0e1015;
+  background-image: url("assets/header-marble.png");
+  background-repeat: repeat-x;
+  background-position: top left;
+  border-top: 0px solid transparent;
+  border-bottom: 1px solid rgba(218, 180, 96, 0.18);
+  box-shadow: none;
+  color: #f0ede6;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop,
+.titlebar:backdrop:not(headerbar),
+.ssd .titlebar:backdrop {
+  background-color: #0b0c10;
+  background-image: none;
+  border-top: 0px solid transparent;
+  border-bottom: 1px solid rgba(218, 180, 96, 0.10);
+  box-shadow: none;
+  color: rgba(240, 237, 230, 0.65);
+}
+
+/* Flush maximized / tiled windows directly against the GNOME top bar (no gap!) */
+window.maximized decoration,
+window.maximized decoration:backdrop,
+.ssd.maximized decoration,
+.ssd.maximized decoration:backdrop,
+window.tiled decoration,
+.ssd.tiled decoration {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+window.maximized headerbar,
+window.maximized .titlebar,
+.ssd.maximized .titlebar,
+window.tiled headerbar,
+window.tiled .titlebar {
+  border-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* --- GTK3 Terminal / Notebook Tabs (obsidian + brushed-gold active indicator) --- */
+notebook > header {
+  background-color: #0b0c10;
+  border-color: rgba(218, 180, 96, 0.16);
+}
+
+notebook > header.top > tabs > tab {
+  background-color: #0e1015;
+  color: rgba(235, 232, 224, 0.72);
+  border-color: rgba(218, 180, 96, 0.12);
+  padding: 6px 14px;
+}
+
+notebook > header.top > tabs > tab:hover {
+  background-color: #161820;
+  color: #f5f1e6;
+}
+
+notebook > header.top > tabs > tab:checked {
+  background-color: #14161e;
+  color: #faf3df;
+  box-shadow: inset 0 -2px 0 #d4ae56;
+}
+
+.sidebar,
+placessidebar,
+stacksidebar {
+  background-color: #0e1015;
+  border-right: 1px solid rgba(218, 180, 96, 0.14);
+}
+
+.view,
+iconview,
+treeview.view {
+  background-color: #0a0b0f;
+  color: #f0eee8;
+}
+
+.view:selected,
+iconview:selected,
+treeview.view:selected,
+row:selected {
+  background-color: rgba(212, 174, 86, 0.24);
+  color: #fcf5e3;
+}
+
+menu,
+.menu,
+popover.background {
+  background-color: #101218;
+  border: 1px solid rgba(218, 180, 96, 0.24);
+  color: #f0ede6;
+}
+
+menuitem:hover {
+  background-color: rgba(216, 178, 92, 0.18);
+  color: #faf4e4;
+}
+
+switch:checked {
+  background-color: #c79e45;
+  border-color: #d6b058;
+}
+
+button.suggested-action {
+  background-image: linear-gradient(135deg, #b38b37, #d6b058);
+  border-color: #c9a24b;
+  color: #0b0c10;
+}
+
+entry:focus {
+  border-color: #d6b058;
+  box-shadow: inset 0 0 0 1px rgba(214, 176, 88, 0.45);
+}
+
+scrollbar slider {
+  background-color: rgba(218, 180, 96, 0.26);
+}
+
+scrollbar slider:hover {
+  background-color: rgba(226, 190, 104, 0.50);
+}
+"""
+
+
+def recolor_text(text):
+    for old, new in YARU_COLOR_MAP.items():
+        text = text.replace(old, new)
+    return text
+
+
+def build_gnome_shell():
+    shell_dir = os.path.join(ROOT, "gnome-shell")
+    os.makedirs(shell_dir, exist_ok=True)
+
+    # Copy SVGs and pad-osd.css from Yaru-dark, recoloring orange accents to gold
+    for fname in os.listdir(YARU_SHELL_SRC):
+        src = os.path.join(YARU_SHELL_SRC, fname)
+        dst = os.path.join(shell_dir, fname)
+        if fname == "gnome-shell.css":
+            continue
+        if fname.endswith(".svg") or fname.endswith(".css"):
+            with open(src, "r", encoding="utf-8") as f:
+                data = f.read()
+            data = recolor_text(data)
+            # Make calendar-today dot brushed gold too
+            if fname == "calendar-today.svg":
+                data = data.replace("#bbb", "#e2be68")
+            with open(dst, "w", encoding="utf-8") as f:
+                f.write(data)
+        elif os.path.isfile(src):
+            shutil.copy2(src, dst)
+
+    # Build complete gnome-shell.css from Yaru-dark base + Obsidian-Gold overrides
+    with open(os.path.join(YARU_SHELL_SRC, "gnome-shell.css"), "r", encoding="utf-8") as f:
+        base_css = f.read()
+
+    base_css = recolor_text(base_css)
+    full_css = base_css + "\n" + GNOME_SHELL_OVERRIDES
+    with open(os.path.join(shell_dir, "gnome-shell.css"), "w", encoding="utf-8") as f:
+        f.write(full_css)
+    print(f"Built GNOME Shell theme in {shell_dir}")
+
+
+def build_gtk():
+    gtk4_dir = os.path.join(ROOT, "gtk-4.0")
+    gtk3_dir = os.path.join(ROOT, "gtk-3.0")
+    meta_dir = os.path.join(ROOT, "metacity-1")
+    os.makedirs(gtk4_dir, exist_ok=True)
+    os.makedirs(gtk3_dir, exist_ok=True)
+
+    # Copy Yaru-dark gtk.gresource & extract base CSS into gtk-3.0 so GTK3 widgets/titlebars/tabs never lose styling
+    yaru_gres = os.path.join(YARU_GTK3_DIR, "gtk.gresource")
+    shutil.copy2(yaru_gres, os.path.join(gtk3_dir, "gtk.gresource"))
+    base_gtk3 = subprocess.check_output(
+        ["gresource", "extract", yaru_gres, "/com/ubuntu/themes/Yaru-dark/3.0/gtk.css"],
+        text=True,
+    )
+    base_gtk3 = recolor_text(base_gtk3)
+    with open(os.path.join(gtk3_dir, "yaru-base.css"), "w", encoding="utf-8") as f:
+        f.write(base_gtk3)
+
+    # Copy metacity-1 decorations for legacy SSD apps
+    if os.path.isdir(YARU_META_DIR):
+        if os.path.exists(meta_dir):
+            shutil.rmtree(meta_dir)
+        shutil.copytree(YARU_META_DIR, meta_dir)
+
+    for fname in ("gtk.css", "gtk-dark.css"):
+        with open(os.path.join(gtk4_dir, fname), "w", encoding="utf-8") as f:
+            f.write(GTK4_CSS)
+        with open(os.path.join(gtk3_dir, fname), "w", encoding="utf-8") as f:
+            f.write(GTK3_CSS)
+
+    with open(os.path.join(ROOT, "index.theme"), "w", encoding="utf-8") as f:
+        f.write(INDEX_THEME)
+    print(f"Built GTK4/GTK3 theme (with full Yaru-dark GTK3 base + gresource) and index.theme in {ROOT}")
+
+
+def main():
+    build_gnome_shell()
+    build_gtk()
+
+
+if __name__ == "__main__":
+    main()

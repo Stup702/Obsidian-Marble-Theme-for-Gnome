@@ -1,0 +1,14 @@
+[Icon Theme]
+Name=Obsidian-Gold-Icons
+Comment=Subdued matte obsidian folders with delicate brushed-gold trim
+Inherits=Yaru-dark,Yaru,Adwaita,hicolor
+Example=folder
+
+Directories=scalable/places
+
+[scalable/places]
+Context=Places
+Size=64
+MinSize=16
+MaxSize=512
+Type=Scalable

@@ -1,0 +1,156 @@
+/* ==========================================================================
+   OBSIDIAN-GOLD GTK3 THEME
+   Extends full extracted Yaru-dark GTK3 base + gresource with deep obsidian
+   surfaces, flush maximized borders, proper titlebar height, and gold accents
+   ========================================================================== */
+@import url("yaru-base.css");
+
+@define-color theme_bg_color #0e0f14;
+@define-color theme_fg_color #eeece7;
+@define-color theme_base_color #0a0b0f;
+@define-color theme_text_color #f1efe9;
+@define-color theme_selected_bg_color #c49b42;
+@define-color theme_selected_fg_color #0b0c10;
+@define-color borders rgba(218, 180, 96, 0.18);
+@define-color unfocused_borders rgba(218, 180, 96, 0.10);
+
+window,
+.background {
+  background-color: #0d0e12;
+  color: #eeece7;
+}
+
+/* --- Proper spacious titlebar / headerbar (never squished) & zero top seam --- */
+headerbar,
+.titlebar,
+.titlebar:not(headerbar),
+.ssd .titlebar {
+  min-height: 40px;
+  padding: 0 8px;
+  background-color: #0e1015;
+  background-image: url("assets/header-marble.png");
+  background-repeat: repeat-x;
+  background-position: top left;
+  border-top: 0px solid transparent;
+  border-bottom: 1px solid rgba(218, 180, 96, 0.18);
+  box-shadow: none;
+  color: #f0ede6;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop,
+.titlebar:backdrop:not(headerbar),
+.ssd .titlebar:backdrop {
+  background-color: #0b0c10;
+  background-image: none;
+  border-top: 0px solid transparent;
+  border-bottom: 1px solid rgba(218, 180, 96, 0.10);
+  box-shadow: none;
+  color: rgba(240, 237, 230, 0.65);
+}
+
+/* Flush maximized / tiled windows directly against the GNOME top bar (no gap!) */
+window.maximized decoration,
+window.maximized decoration:backdrop,
+.ssd.maximized decoration,
+.ssd.maximized decoration:backdrop,
+window.tiled decoration,
+.ssd.tiled decoration {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+window.maximized headerbar,
+window.maximized .titlebar,
+.ssd.maximized .titlebar,
+window.tiled headerbar,
+window.tiled .titlebar {
+  border-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* --- GTK3 Terminal / Notebook Tabs (obsidian + brushed-gold active indicator) --- */
+notebook > header {
+  background-color: #0b0c10;
+  border-color: rgba(218, 180, 96, 0.16);
+}
+
+notebook > header.top > tabs > tab {
+  background-color: #0e1015;
+  color: rgba(235, 232, 224, 0.72);
+  border-color: rgba(218, 180, 96, 0.12);
+  padding: 6px 14px;
+}
+
+notebook > header.top > tabs > tab:hover {
+  background-color: #161820;
+  color: #f5f1e6;
+}
+
+notebook > header.top > tabs > tab:checked {
+  background-color: #14161e;
+  color: #faf3df;
+  box-shadow: inset 0 -2px 0 #d4ae56;
+}
+
+.sidebar,
+placessidebar,
+stacksidebar {
+  background-color: #0e1015;
+  border-right: 1px solid rgba(218, 180, 96, 0.14);
+}
+
+.view,
+iconview,
+treeview.view {
+  background-color: #0a0b0f;
+  color: #f0eee8;
+}
+
+.view:selected,
+iconview:selected,
+treeview.view:selected,
+row:selected {
+  background-color: rgba(212, 174, 86, 0.24);
+  color: #fcf5e3;
+}
+
+menu,
+.menu,
+popover.background {
+  background-color: #101218;
+  border: 1px solid rgba(218, 180, 96, 0.24);
+  color: #f0ede6;
+}
+
+menuitem:hover {
+  background-color: rgba(216, 178, 92, 0.18);
+  color: #faf4e4;
+}
+
+switch:checked {
+  background-color: #c79e45;
+  border-color: #d6b058;
+}
+
+button.suggested-action {
+  background-image: linear-gradient(135deg, #b38b37, #d6b058);
+  border-color: #c9a24b;
+  color: #0b0c10;
+}
+
+entry:focus {
+  border-color: #d6b058;
+  box-shadow: inset 0 0 0 1px rgba(214, 176, 88, 0.45);
+}
+
+scrollbar slider {
+  background-color: rgba(218, 180, 96, 0.26);
+}
+
+scrollbar slider:hover {
+  background-color: rgba(226, 190, 104, 0.50);
+}

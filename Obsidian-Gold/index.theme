@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Obsidian-Gold
+Comment=Subdued deep obsidian black theme with delicate shiny gold marbling
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Obsidian-Gold
+MetacityTheme=Obsidian-Gold
+IconTheme=Obsidian-Gold-Icons
+CursorTheme=Yaru
+ButtonLayout=close,minimize,maximize:appmenu
