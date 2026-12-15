@@ -152,22 +152,29 @@ def run_child():
     flow.set_selection_mode(Gtk.SelectionMode.SINGLE)
 
     places_dir = os.path.join(ROOT, "Obsidian-Gold-Icons", "scalable", "places")
-    folders = [
-        ("Desktop", "user-desktop.svg", True),
-        ("Documents", "folder-documents.svg", False),
-        ("Downloads", "folder-download.svg", False),
-        ("Music", "folder-music.svg", False),
-        ("Pictures", "folder-pictures.svg", False),
-        ("Videos", "folder-videos.svg", False),
-        ("Projects", "folder.svg", False),
-        ("Public", "folder-publicshare.svg", False),
-        ("Templates", "folder-templates.svg", False),
-        ("Avalon", "folder.svg", False),
-        ("Remote", "folder-remote.svg", False),
-        ("Themes", "folder.svg", False),
+    mime_dir = os.path.join(ROOT, "Obsidian-Gold-Icons", "scalable", "mimetypes")
+    items = [
+        ("Desktop", places_dir, "user-desktop.svg", True),
+        ("Documents", places_dir, "folder-documents.svg", False),
+        ("Downloads", places_dir, "folder-download.svg", False),
+        ("auto_power.sh", mime_dir, "application-x-shellscript.svg", False),
+        ("charge.py", mime_dir, "text-x-python.svg", False),
+        ("gpu_bench.json", mime_dir, "application-json.svg", False),
+        ("cpu_bench.txt", mime_dir, "text-plain.svg", False),
+        ("install.log", mime_dir, "text-x-log.svg", False),
+        ("tmp.c", mime_dir, "text-x-csrc.svg", False),
+        ("sphotik.tar.gz", mime_dir, "application-x-archive.svg", False),
+        ("cat_bounce.mp4", mime_dir, "video-x-generic.svg", False),
+        ("photorec.se2", mime_dir, "application-octet-stream.svg", False),
+        ("notes.pdf", mime_dir, "application-pdf.svg", False),
+        ("track.mp3", mime_dir, "audio-x-generic.svg", False),
+        ("README.md", mime_dir, "text-markdown.svg", False),
+        ("index.html", mime_dir, "text-html.svg", False),
+        ("Music", places_dir, "folder-music.svg", False),
+        ("Pictures", places_dir, "folder-pictures.svg", False),
     ]
     selected_child = None
-    for name, svg_file, is_sel in folders:
+    for name, base_dir, svg_file, is_sel in items:
         vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         vbox.set_margin_top(10)
         vbox.set_margin_bottom(10)
@@ -175,7 +182,7 @@ def run_child():
         vbox.set_margin_end(12)
         vbox.set_halign(Gtk.Align.CENTER)
 
-        svg_path = os.path.join(places_dir, svg_file)
+        svg_path = os.path.join(base_dir, svg_file)
         img = Gtk.Image.new_from_file(svg_path)
         img.set_pixel_size(64)
         vbox.append(img)

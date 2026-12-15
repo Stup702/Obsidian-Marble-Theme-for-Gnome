@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <filter id="docShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.1" flood-color="#000000" flood-opacity="0.58"/>
+    </filter>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#252934"/>
+      <stop offset="55%" stop-color="#1a1d26"/>
+      <stop offset="100%" stop-color="#13151c"/>
+    </linearGradient>
+    <linearGradient id="foldBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#323747"/>
+      <stop offset="100%" stop-color="#1d202a"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cfa54c" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#cfa54c" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#cfa54c" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#docShadow)">
+    <!-- Smoked obsidian document card with cut top-right corner -->
+    <path d="M13 7.5 C13 6.1 14.1 5 15.5 5 H40.5 L51 15.5 V56.5 C51 57.9 49.9 59 48.5 59 H15.5 C14.1 59 13 57.9 13 56.5 Z"
+          fill="url(#cardBg)" stroke="#333848" stroke-width="0.95"/>
+    <!-- Subtle folded dog-ear corner -->
+    <path d="M40.5 5 V13.2 C40.5 14.5 41.5 15.5 42.8 15.5 H51 Z"
+          fill="url(#foldBg)" stroke="#3c4254" stroke-width="0.7" stroke-linejoin="round"/>
+    <!-- Whisper-thin accent crease along fold -->
+    <path d="M40.5 5.4 L50.6 15.5" fill="none" stroke="#cfa54c" stroke-width="1.0" opacity="0.68"/>
+    <!-- Subtle muted type-color hairline along bottom rim -->
+    <line x1="17" y1="56.5" x2="47" y2="56.5" stroke="url(#accentBar)" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <g fill="none" stroke="#d9b25c" stroke-width="1.6" stroke-linecap="round">
+    <line x1="32" y1="12" x2="32" y2="33" stroke-dasharray="2.4 2.4"/>
+    <rect x="27.5" y="33.5" width="9" height="11.5" rx="2.2" fill="#cfa54c" fill-opacity="0.18" stroke="#e2bd69" stroke-width="1.4"/>
+    <circle cx="32" cy="40.5" r="1.5" fill="#ecd084" stroke="none"/>
+  </g>
+</svg>
