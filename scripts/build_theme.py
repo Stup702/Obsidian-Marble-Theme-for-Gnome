@@ -10,6 +10,7 @@ import subprocess
 
 ROOT = "/home/stup/Themes for gnome/Obsidian-Gold"
 YARU_SHELL_SRC = "/usr/share/gnome-shell/theme/Yaru-dark"
+YARU_GTK4_DIR = "/usr/share/themes/Yaru-dark/gtk-4.0"
 YARU_GTK3_DIR = "/usr/share/themes/Yaru-dark/gtk-3.0"
 YARU_META_DIR = "/usr/share/themes/Yaru-dark/metacity-1"
 
@@ -480,6 +481,21 @@ GTK4_CSS = r"""/* ==============================================================
 @define-color shade_color rgba(0, 0, 0, 0.45);
 @define-color scrollbar_outline_color rgba(0, 0, 0, 0.6);
 
+/* --- Core Solid Obsidian Surfaces (prevents transparency in pure non-Libadwaita GTK4 apps like Transmission) --- */
+window.background,
+dialog.background {
+  background-color: #0d0e12;
+  color: #eeece7;
+}
+
+.view,
+treeview.view,
+listview,
+gridview {
+  background-color: #0a0b0f;
+  color: #f1efe9;
+}
+
 /* --- Window & Crisp Subtle Gold Rim --- */
 window.csd {
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(218, 180, 96, 0.16);
@@ -846,6 +862,22 @@ def build_gtk():
     os.makedirs(gtk4_dir, exist_ok=True)
     os.makedirs(gtk3_dir, exist_ok=True)
 
+    # Copy Yaru-dark gtk.gresource & extract base CSS into gtk-4.0 so pure non-Libadwaita GTK4 apps (e.g. Transmission)
+    # get full base styling, while ~/.config/gtk-4.0/gtk.css symlinks to override.css for Libadwaita apps!
+    yaru_gtk4_gres = os.path.join(YARU_GTK4_DIR, "gtk.gresource")
+    shutil.copy2(yaru_gtk4_gres, os.path.join(gtk4_dir, "gtk.gresource"))
+    base_gtk4 = subprocess.check_output(
+        ["gresource", "extract", yaru_gtk4_gres, "/com/ubuntu/themes/Yaru-dark/4.0/gtk.css"],
+        text=True,
+    )
+    base_gtk4 = recolor_text(base_gtk4)
+    with open(os.path.join(gtk4_dir, "yaru-base.css"), "w", encoding="utf-8") as f:
+        f.write(base_gtk4)
+    with open(os.path.join(gtk4_dir, "override.css"), "w", encoding="utf-8") as f:
+        f.write(GTK4_CSS)
+
+    gtk4_full_wrapper = '@import url("yaru-base.css");\n@import url("override.css");\n'
+
     # Copy Yaru-dark gtk.gresource & extract base CSS into gtk-3.0 so GTK3 widgets/titlebars/tabs never lose styling
     yaru_gres = os.path.join(YARU_GTK3_DIR, "gtk.gresource")
     shutil.copy2(yaru_gres, os.path.join(gtk3_dir, "gtk.gresource"))
@@ -865,13 +897,13 @@ def build_gtk():
 
     for fname in ("gtk.css", "gtk-dark.css"):
         with open(os.path.join(gtk4_dir, fname), "w", encoding="utf-8") as f:
-            f.write(GTK4_CSS)
+            f.write(gtk4_full_wrapper)
         with open(os.path.join(gtk3_dir, fname), "w", encoding="utf-8") as f:
             f.write(GTK3_CSS)
 
     with open(os.path.join(ROOT, "index.theme"), "w", encoding="utf-8") as f:
         f.write(INDEX_THEME)
-    print(f"Built GTK4/GTK3 theme (with full Yaru-dark GTK3 base + gresource) and index.theme in {ROOT}")
+    print(f"Built GTK4 (full Yaru-dark base + override.css) / GTK3 theme and index.theme in {ROOT}")
 
 
 def main():

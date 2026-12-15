@@ -36,8 +36,8 @@ def run_child():
     sm = Adw.StyleManager.get_default()
     sm.set_color_scheme(Adw.ColorScheme.FORCE_DARK)
 
-    # Explicitly load our real Obsidian-Gold gtk-4.0/gtk.css and capture any parse errors
-    css_path = os.path.join(ROOT, "Obsidian-Gold", "gtk-4.0", "gtk.css")
+    # Explicitly load our real Obsidian-Gold gtk-4.0/override.css (what Libadwaita loads via ~/.config/gtk-4.0/gtk.css)
+    css_path = os.path.join(ROOT, "Obsidian-Gold", "gtk-4.0", "override.css")
     provider = Gtk.CssProvider()
     provider.connect("parsing-error", on_css_error)
     provider.load_from_path(css_path)

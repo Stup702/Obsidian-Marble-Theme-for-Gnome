@@ -40,8 +40,10 @@ if [ ! -d "$BACKUP_DIR" ]; then
   gsettings get org.gnome.shell.extensions.user-theme name > "$BACKUP_DIR/prev-shell-theme.txt" 2>/dev/null || true
 fi
 
-ln -sfn "$THEMES_DIR/$THEME_NAME/gtk-4.0/gtk.css" "$GTK4_CONFIG/gtk.css"
-ln -sfn "$THEMES_DIR/$THEME_NAME/gtk-4.0/gtk-dark.css" "$GTK4_CONFIG/gtk-dark.css"
+# Link lightweight override.css into ~/.config/gtk-4.0 for Libadwaita apps
+# (Pure non-Libadwaita GTK4 apps like Transmission load full gtk.css from ~/.local/share/themes/Obsidian-Gold/gtk-4.0/)
+ln -sfn "$THEMES_DIR/$THEME_NAME/gtk-4.0/override.css" "$GTK4_CONFIG/gtk.css"
+ln -sfn "$THEMES_DIR/$THEME_NAME/gtk-4.0/override.css" "$GTK4_CONFIG/gtk-dark.css"
 ln -sfn "$THEMES_DIR/$THEME_NAME/gtk-4.0/assets" "$GTK4_CONFIG/assets"
 
 # 4. Apply GTK & Icon settings
