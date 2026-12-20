@@ -11,6 +11,11 @@ Started out trying to replace Ubuntu's dusty grey with something darker and calm
 - **Smoky Kintsugi (`--mode smoky`):** Procedural smoky gold-veined dark variant, kept as an alternate mode.
 - **Obsidian-Gold-Icons:** Matte-obsidian folders with brushed-gold rims and 26 vertical dark MIME/file icons.
 
+### Compatibility
+
+- **Desktops:** Designed for **GNOME 46** (shell, Quick Settings, GDM login screen, and auto-sync are GNOME-only). The **GTK3 / GTK4 / Libadwaita** app themes work on other GTK desktops/WMs (XFCE, Cinnamon, MATE, Sway/Hyprland), and **Obsidian-Gold-Icons** works on any Linux desktop (no KDE/Qt theme included).
+- **Later GNOME versions (47+):** Icons and GTK3 work indefinitely, and GTK4/Libadwaita & GNOME Shell mostly carry over (you can re-run [`build_theme.py`](scripts/build_theme.py) / [`build_light_theme.py`](scripts/build_light_theme.py) on a newer release to refresh the base CSS). **Do not** install the prebuilt GNOME 46 GDM `.gresource` on GNOME 47+ — rebuild it on that system with [`build_gdm.py`](scripts/build_gdm.py) / [`build_light_theme.py`](scripts/build_light_theme.py) first.
+
 ---
 
 ## Screenshots
