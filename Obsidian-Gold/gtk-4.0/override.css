@@ -50,6 +50,13 @@ dialog.background {
   color: #eeece7;
 }
 
+window.background:backdrop,
+dialog.background:backdrop,
+.background:backdrop {
+  background-color: #0e0f0f;
+  color: rgba(238, 236, 231, 0.72);
+}
+
 .view,
 treeview.view,
 listview,

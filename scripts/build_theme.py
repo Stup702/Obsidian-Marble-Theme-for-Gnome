@@ -45,6 +45,10 @@ YARU_COLOR_MAP = {
     "#f1916f": "#e4c590",
     "#f4a88d": "#ebd0a0",
     "#481807": "#21190e",
+    "rgba(239, 134, 97,": "rgba(206, 168, 110,",
+    "rgba(233, 84, 32,": "rgba(188, 150, 91,",
+    "rgba(211, 70, 21,": "rgba(163, 128, 76,",
+    "rgba(226, 156, 131,": "rgba(200, 162, 104,",
 }
 
 GNOME_SHELL_OVERRIDES = r"""
@@ -488,6 +492,13 @@ dialog.background {
   color: #eeece7;
 }
 
+window.background:backdrop,
+dialog.background:backdrop,
+.background:backdrop {
+  background-color: #0e0f0f;
+  color: rgba(238, 236, 231, 0.72);
+}
+
 .view,
 treeview.view,
 listview,
@@ -830,9 +841,63 @@ GTK3_CSS = r"""/* ==============================================================
 @define-color unfocused_borders rgba(190, 154, 98, 0.10);
 
 window,
-.background {
+.background,
+dialog,
+messagedialog {
   background-color: #0b0c0c;
   color: #eeece7;
+}
+
+window:backdrop,
+.background:backdrop,
+dialog:backdrop,
+messagedialog:backdrop {
+  background-color: #0e0f0f;
+  color: rgba(238, 236, 231, 0.72);
+}
+
+/* Smoked obsidian buttons & checkboxes in GTK3 dialogs (focused + unfocused!) */
+dialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action),
+messagedialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action) {
+  background-color: #161617;
+  background-image: none;
+  border-color: rgba(190, 154, 98, 0.22);
+  color: #eeece7;
+  box-shadow: none;
+}
+
+dialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action):hover,
+messagedialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action):hover {
+  background-color: #212123;
+  border-color: rgba(206, 168, 110, 0.45);
+}
+
+dialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action):backdrop,
+messagedialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action):backdrop {
+  background-color: #131314;
+  background-image: none;
+  border-color: rgba(190, 154, 98, 0.14);
+  color: rgba(238, 236, 231, 0.68);
+}
+
+dialog button:focus,
+messagedialog button:focus {
+  border-color: rgba(206, 168, 110, 0.72);
+  outline-color: rgba(206, 168, 110, 0.55);
+}
+
+check,
+radio {
+  background-color: #151516;
+  background-image: none;
+  border-color: rgba(190, 154, 98, 0.30);
+}
+
+check:backdrop,
+radio:backdrop {
+  background-color: #121213;
+  background-image: none;
+  border-color: rgba(190, 154, 98, 0.18);
 }
 
 /* --- Proper spacious titlebar / headerbar (never squished) & zero top seam --- */

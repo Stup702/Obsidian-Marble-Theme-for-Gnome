@@ -44,7 +44,7 @@ textview > text {
   textview > text > selection {
     background-color: rgba(133, 133, 133, 0.5); }
     textview > text > selection:focus-within {
-      background-color: rgba(233, 84, 32, 0.8); }
+      background-color: rgba(188, 150, 91, 0.8); }
 
 textview:drop(active) {
   caret-color: #109b26; }
@@ -60,7 +60,7 @@ iconview {
     outline: 0 solid transparent;
     outline-offset: 4px; }
   iconview:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
   iconview:drop(active) {
@@ -85,7 +85,7 @@ flowbox > flowboxchild {
     outline: 0 solid transparent;
     outline-offset: 4px; }
   flowbox > flowboxchild:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
   flowbox > flowboxchild:selected {
@@ -101,7 +101,7 @@ gridview > child {
     outline: 0 solid transparent;
     outline-offset: 4px; }
   gridview > child:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
   gridview > child:selected {
@@ -123,14 +123,14 @@ label {
     outline: 0 solid transparent;
     outline-offset: 4px; }
   label:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
   label > selection {
     background-color: rgba(133, 133, 133, 0.5);
     color: transparent; }
     label > selection:focus-within {
-      background-color: rgba(233, 84, 32, 0.8); }
+      background-color: rgba(188, 150, 91, 0.8); }
   label:disabled {
     color: #929292; }
     button label:disabled {
@@ -254,7 +254,7 @@ entry {
     outline-offset: 4px; }
   spinbutton.vertical > text:focus-within, spinbutton:focus-within:not(.vertical),
   entry:focus-within {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
   spinbutton.vertical > text > image.left, spinbutton:not(.vertical) > image.left,
@@ -292,7 +292,7 @@ entry {
     color: transparent; }
     spinbutton.vertical > text > text > selection:focus-within, spinbutton:not(.vertical) > text > selection:focus-within,
     entry > text > selection:focus-within {
-      background-color: rgba(233, 84, 32, 0.8);
+      background-color: rgba(188, 150, 91, 0.8);
       color: #F7F7F7; }
   spinbutton.vertical > text.error, spinbutton.error:not(.vertical),
   entry.error {
@@ -451,7 +451,7 @@ editablelabel > stack > text {
     background-color: rgba(133, 133, 133, 0.5);
     color: transparent; }
     editablelabel > stack > text > selection:focus-within {
-      background-color: rgba(233, 84, 32, 0.8);
+      background-color: rgba(188, 150, 91, 0.8);
       color: #F7F7F7; }
 
 /***********
@@ -472,7 +472,7 @@ button {
   border-radius: 6px;
   transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
   color: #F7F7F7;
-  outline-color: rgba(239, 134, 97, 0.7);
+  outline-color: rgba(206, 168, 110, 0.7);
   border-color: #131313;
   background-image: image(#3c3c3c);
   transition-property: outline, outline-width, outline-offset, outline-color;
@@ -484,7 +484,7 @@ button {
     outline-offset: 4px; }
   notebook > header > tabs > arrow:focus:focus-visible,
   button:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
   notebook > header > tabs > arrow:hover,
@@ -699,7 +699,7 @@ button.osd {
   color: #eeeeec;
   border-radius: 5px;
   color: #eeeeec;
-  outline-color: rgba(239, 134, 97, 0.7);
+  outline-color: rgba(206, 168, 110, 0.7);
   border-color: rgba(0, 0, 0, 0.7);
   background-color: transparent;
   background-image: image(rgba(52, 52, 52, 0.975));
@@ -737,7 +737,7 @@ button.osd {
 
 .app-notification button, popover.background.touch-selection button, popover.background.magnifier button, .osd button {
   color: #eeeeec;
-  outline-color: rgba(239, 134, 97, 0.7);
+  outline-color: rgba(206, 168, 110, 0.7);
   border-color: rgba(0, 0, 0, 0.7);
   background-color: transparent;
   background-image: image(rgba(52, 52, 52, 0.975));
@@ -1240,7 +1240,7 @@ link {
     outline: 0 solid transparent;
     outline-offset: 4px; }
   link:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
 
@@ -1359,7 +1359,7 @@ spinbutton {
       background-color: rgba(133, 133, 133, 0.5);
       color: transparent; }
       spinbutton.vertical > text > selection:focus-within {
-        background-color: rgba(233, 84, 32, 0.8);
+        background-color: rgba(188, 150, 91, 0.8);
         color: #F7F7F7; }
     spinbutton.vertical > text > block-cursor {
       color: #272727;
@@ -1378,7 +1378,7 @@ spinbutton {
     border-top-right-radius: 0; }
   .osd spinbutton.vertical > button:first-child {
     color: #eeeeec;
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     border-color: rgba(0, 0, 0, 0.7);
     background-color: transparent;
     background-image: image(rgba(52, 52, 52, 0.975));
@@ -1664,7 +1664,7 @@ window.csd > .titlebar:not(headerbar) {
   background-color: #131313; }
 
 window.devel headerbar.titlebar {
-  background: #2c2c2c cross-fade(10% -gtk-icontheme("system-run-symbolic"), image(transparent)) 90% 0/256px 256px no-repeat, linear-gradient(to right, transparent 65%, rgba(233, 84, 32, 0.1)), linear-gradient(to top, #1b1b1b 3px, #202020); }
+  background: #2c2c2c cross-fade(10% -gtk-icontheme("system-run-symbolic"), image(transparent)) 90% 0/256px 256px no-repeat, linear-gradient(to right, transparent 65%, rgba(188, 150, 91, 0.1)), linear-gradient(to top, #1b1b1b 3px, #202020); }
   window.devel headerbar.titlebar:backdrop {
     background: #2c2c2c cross-fade(10% -gtk-icontheme("system-run-symbolic"), image(transparent)) 90% 0/256px 256px no-repeat, image(#2c2c2c);
     /* background-color would flash */ }
@@ -1716,7 +1716,7 @@ treeview.view {
     outline-offset: 4px; }
   columnview.view:focus:focus-visible,
   treeview.view:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
   columnview.view:selected:focus, columnview.view:selected,
@@ -2026,7 +2026,7 @@ notebook {
     outline: 0 solid transparent;
     outline-offset: 4px; }
   notebook:focus:focus-visible > header > tabs > tab:checked {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
   notebook > header {
@@ -2267,7 +2267,7 @@ switch {
     outline: 0 solid transparent;
     outline-offset: 4px; }
   switch:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: 0; }
   headerbar switch {
@@ -2283,7 +2283,7 @@ switch {
     text-shadow: none; }
   switch > slider {
     color: #F7F7F7;
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     border-color: #131313;
     background-image: image(#3c3c3c);
     margin: -1px;
@@ -2443,7 +2443,7 @@ checkbutton {
     outline: 0 solid transparent;
     outline-offset: 4px; }
   checkbutton:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
   checkbutton.text-button {
@@ -2523,14 +2523,14 @@ radio {
     background-image: image(#2a2a2a); }
   .osd check, .osd radio {
     color: #eeeeec;
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     border-color: rgba(0, 0, 0, 0.7);
     background-color: transparent;
     background-image: image(rgba(52, 52, 52, 0.975));
     background-clip: padding-box; }
     .osd check:hover, .osd radio:hover {
       color: #eeeeec;
-      outline-color: rgba(239, 134, 97, 0.7);
+      outline-color: rgba(206, 168, 110, 0.7);
       border-color: rgba(0, 0, 0, 0.7);
       background-color: transparent;
       background-image: image(rgba(52, 52, 52, 0.975));
@@ -2622,7 +2622,7 @@ scale {
     outline: 0 solid transparent;
     outline-offset: 16px; }
   scale:focus:focus-visible > trough {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: 10px; }
   scale > trough {
@@ -2658,7 +2658,7 @@ scale {
       background-color: transparent; }
   scale > trough > slider {
     color: #F7F7F7;
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     border-color: #131313;
     background-image: image(#3c3c3c);
     border-width: 1px;
@@ -2683,7 +2683,7 @@ scale {
       border-color: #66220a; }
     .osd scale > trough > slider {
       color: #eeeeec;
-      outline-color: rgba(239, 134, 97, 0.7);
+      outline-color: rgba(206, 168, 110, 0.7);
       border-color: rgba(0, 0, 0, 0.7);
       background-color: transparent;
       background-image: image(rgba(52, 52, 52, 0.975));
@@ -3239,7 +3239,7 @@ row {
     outline: 0 solid transparent;
     outline-offset: 4px; }
   row:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
   row.activatable.has-open-popup, row.activatable:hover {
@@ -3278,7 +3278,7 @@ treeexpander {
  * https://gitlab.gnome.org/GNOME/gtk/-/issues/2929     *
  ********************************************************/
 columnview row:not(:selected) cell editablelabel:not(.editing):focus-within {
-  outline: 2px solid rgba(239, 134, 97, 0.7); }
+  outline: 2px solid rgba(206, 168, 110, 0.7); }
 
 columnview row:not(:selected) cell editablelabel.editing:focus-within {
   outline: 2px solid #bc965b; }
@@ -3287,7 +3287,7 @@ columnview row:not(:selected) cell editablelabel.editing text selection {
   background-color: rgba(133, 133, 133, 0.5);
   color: transparent; }
   columnview row:not(:selected) cell editablelabel.editing text selection:focus-within {
-    background-color: rgba(233, 84, 32, 0.8);
+    background-color: rgba(188, 150, 91, 0.8);
     color: #F7F7F7; }
 
 /*******************************************************
@@ -3341,7 +3341,7 @@ columnview.complex.data-table > listview > row > cell {
       outline: 0 solid transparent;
       outline-offset: 5px; }
     .boxed-list > row:focus:focus-visible {
-      outline-color: rgba(239, 134, 97, 0.7);
+      outline-color: rgba(206, 168, 110, 0.7);
       outline-width: 2px;
       outline-offset: -1px; }
     .boxed-list > row:backdrop {
@@ -3389,7 +3389,7 @@ expander-widget {
     outline: 0 solid transparent;
     outline-offset: 4px; }
   expander-widget:focus:focus-visible > box > title {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
   expander-widget > box > title {
@@ -3428,7 +3428,7 @@ calendar {
     calendar > grid > label.today:selected {
       box-shadow: none; }
   calendar > grid > label:focus {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-offset: -2px;
     outline-width: 2px;
     outline-style: solid; }
@@ -3534,7 +3534,7 @@ stacksidebar row {
     outline: 0 solid transparent;
     outline-offset: 4px; }
   stacksidebar row:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
   stacksidebar row > label {
@@ -3573,7 +3573,7 @@ separator.sidebar {
       outline: 0 solid transparent;
       outline-offset: 4px; }
     .navigation-sidebar > row:focus-visible:focus-within {
-      outline-color: rgba(239, 134, 97, 0.7);
+      outline-color: rgba(206, 168, 110, 0.7);
       outline-width: 2px;
       outline-offset: -2px; }
     .navigation-sidebar > row:hover {
@@ -3726,7 +3726,7 @@ colorswatch {
     outline: 0 solid transparent;
     outline-offset: 6px; }
   colorswatch:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 4px;
     outline-offset: -2px; }
   colorswatch:drop(active), colorswatch {
@@ -3781,7 +3781,7 @@ colorswatch {
       border-radius: 5px; }
     colorswatch#add-color-button > overlay {
       color: #F7F7F7;
-      outline-color: rgba(239, 134, 97, 0.7);
+      outline-color: rgba(206, 168, 110, 0.7);
       border-color: #131313;
       background-image: image(#3c3c3c); }
     colorswatch#add-color-button.activatable:hover > overlay {
@@ -3812,7 +3812,7 @@ plane {
     outline: 0 solid transparent;
     outline-offset: 6px; }
   plane:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: 2px; }
 
@@ -3958,7 +3958,7 @@ shortcut {
     outline: 0 solid transparent;
     outline-offset: 4px; }
   shortcut:focus:focus-visible {
-    outline-color: rgba(239, 134, 97, 0.7);
+    outline-color: rgba(206, 168, 110, 0.7);
     outline-width: 2px;
     outline-offset: -2px; }
 

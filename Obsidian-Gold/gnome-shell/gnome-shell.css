@@ -561,7 +561,7 @@ StEntry {
   .unlock-dialog .login-dialog-button.web-login-intro-button:focus {
     color: #f2f2f2;
     box-shadow: inset 0 0 0 2px #d9b67e !important;
-    background-color: rgba(226, 156, 131, 0.145); }
+    background-color: rgba(200, 162, 104, 0.145); }
     .unlock-dialog .button:focus:hover,
     .unlock-dialog .icon-button:focus:hover,
     .unlock-dialog .calendar .calendar-month-header .pager-button:focus:hover,
@@ -710,7 +710,7 @@ StEntry {
     color: #f2f2f2; }
   .unlock-dialog .login-dialog-prompt-entry:focus {
     box-shadow: inset 0 0 0 2px #d9b67e !important;
-    background-color: rgba(226, 156, 131, 0.145);
+    background-color: rgba(200, 162, 104, 0.145);
     color: #f2f2f2;
     box-shadow: inset 0 0 0 2px rgba(242, 242, 242, 0.4) !important;
     background-color: rgba(242, 242, 242, 0.115); }
@@ -1528,8 +1528,8 @@ StScrollBar {
       color: rgba(238, 238, 236, 0.5);
       background-color: rgba(29, 29, 29, 0.975); }
     .switcher-list .item-box:drop {
-      background-color: rgba(211, 70, 21, 0.2);
-      box-shadow: inset 0 0 0 2px rgba(211, 70, 21, 0.8); }
+      background-color: rgba(163, 128, 76, 0.2);
+      box-shadow: inset 0 0 0 2px rgba(163, 128, 76, 0.8); }
     .switcher-list .item-box:hover {
       background: none; }
     .switcher-list .item-box:selected {
@@ -1685,7 +1685,7 @@ StScrollBar {
 
 .screenshot-ui-window-selector-window:checked .screenshot-ui-window-selector-window-border {
   border-color: #a3804c;
-  background-color: rgba(211, 70, 21, 0.2); }
+  background-color: rgba(163, 128, 76, 0.2); }
 
 .screenshot-ui-window-selector-window:checked .screenshot-ui-window-selector-check {
   color: #FFFFFF;
@@ -2224,8 +2224,8 @@ StScrollBar {
     color: rgba(242, 242, 242, 0.5);
     background-color: #1d1d1d; }
   .list-search-result:drop, .search-provider-icon:drop {
-    background-color: rgba(211, 70, 21, 0.2);
-    box-shadow: inset 0 0 0 2px rgba(211, 70, 21, 0.8); }
+    background-color: rgba(163, 128, 76, 0.2);
+    box-shadow: inset 0 0 0 2px rgba(163, 128, 76, 0.8); }
 
 .search-statustext {
   color: rgba(242, 242, 242, 0.8); }
@@ -2386,8 +2386,8 @@ StScrollBar {
     color: rgba(242, 242, 242, 0.5);
     background-color: #222222; }
   .overview-tile:drop, .grid-search-result:drop {
-    background-color: rgba(211, 70, 21, 0.2);
-    box-shadow: inset 0 0 0 2px rgba(211, 70, 21, 0.8); }
+    background-color: rgba(163, 128, 76, 0.2);
+    box-shadow: inset 0 0 0 2px rgba(163, 128, 76, 0.8); }
   .overview-tile .overview-icon.overview-icon-with-label > StBoxLayout, .grid-search-result .overview-icon.overview-icon-with-label > StBoxLayout {
     spacing: 6px; }
 
@@ -2421,8 +2421,8 @@ StScrollBar {
     color: rgba(242, 242, 242, 0.5);
     background-color: #2d2d2d; }
   .app-folder:drop {
-    background-color: rgba(211, 70, 21, 0.2);
-    box-shadow: inset 0 0 0 2px rgba(211, 70, 21, 0.8); }
+    background-color: rgba(163, 128, 76, 0.2);
+    box-shadow: inset 0 0 0 2px rgba(163, 128, 76, 0.8); }
 
 .app-grid-running-dot {
   height: 5px;
@@ -2514,8 +2514,8 @@ StScrollBar {
       color: rgba(242, 242, 242, 0.5);
       background-color: #1d1d1d; }
     .app-folder-dialog .overview-tile:drop, .app-folder-dialog .grid-search-result:drop {
-      background-color: rgba(211, 70, 21, 0.2);
-      box-shadow: inset 0 0 0 2px rgba(211, 70, 21, 0.8); }
+      background-color: rgba(163, 128, 76, 0.2);
+      box-shadow: inset 0 0 0 2px rgba(163, 128, 76, 0.8); }
 
 .rename-folder-popup .rename-folder-popup-item {
   spacing: 6px; }
@@ -2655,7 +2655,7 @@ StScrollBar {
 
 /* Tiled window previews */
 .tile-preview {
-  background-color: rgba(211, 70, 21, 0.5);
+  background-color: rgba(163, 128, 76, 0.5);
   border: 1px solid #a3804c; }
 
 /* On-screen Keyboard */
@@ -3101,7 +3101,7 @@ StScrollBar {
       .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:logged-in .user-icon {
         border-color: #a3804c; }
         .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:logged-in .user-icon StIcon {
-          background-color: rgba(211, 70, 21, 0.3); }
+          background-color: rgba(163, 128, 76, 0.3); }
 
 .login-dialog-prompt-layout {
   spacing: 12px;
@@ -3189,7 +3189,7 @@ StScrollBar {
   #unlockDialogNotifications StButton#vhandle:hover, #unlockDialogNotifications StButton#vhandle:focus, #unlockDialogNotifications StButton#hhandle:hover, #unlockDialogNotifications StButton#hhandle:focus {
     background-color: rgba(29, 29, 29, 0.5); }
   #unlockDialogNotifications StButton#vhandle:active, #unlockDialogNotifications StButton#hhandle:active {
-    background-color: rgba(211, 70, 21, 0.5); }
+    background-color: rgba(163, 128, 76, 0.5); }
 
 .unlock-dialog-notifications-container {
   margin: 12px;
@@ -4740,7 +4740,7 @@ login-dialog StEntry {
   #dashtodockContainer.bottom .dash-item-container .grid-search-result:focus .overview-icon {
     color: #f2f2f2;
     box-shadow: inset 0 0 0 2px #d9b67e !important;
-    background-color: rgba(211, 70, 21, 0.05); }
+    background-color: rgba(163, 128, 76, 0.05); }
     #dashtodockContainer.bottom .dash-item-container .show-apps:focus .overview-icon:hover,
     #dashtodockContainer.bottom .dash-item-container .overview-tile:focus .overview-icon:hover,
     #dashtodockContainer.bottom .dash-item-container .grid-search-result:focus .overview-icon:hover {
@@ -4835,7 +4835,7 @@ login-dialog StEntry {
   #dashtodockContainer.top .dash-item-container .grid-search-result:focus .overview-icon {
     color: #f2f2f2;
     box-shadow: inset 0 0 0 2px #d9b67e !important;
-    background-color: rgba(211, 70, 21, 0.05); }
+    background-color: rgba(163, 128, 76, 0.05); }
     #dashtodockContainer.top .dash-item-container .show-apps:focus .overview-icon:hover,
     #dashtodockContainer.top .dash-item-container .overview-tile:focus .overview-icon:hover,
     #dashtodockContainer.top .dash-item-container .grid-search-result:focus .overview-icon:hover {
@@ -4930,7 +4930,7 @@ login-dialog StEntry {
   #dashtodockContainer.left .dash-item-container .grid-search-result:focus .overview-icon {
     color: #f2f2f2;
     box-shadow: inset 0 0 0 2px #d9b67e !important;
-    background-color: rgba(211, 70, 21, 0.05); }
+    background-color: rgba(163, 128, 76, 0.05); }
     #dashtodockContainer.left .dash-item-container .show-apps:focus .overview-icon:hover,
     #dashtodockContainer.left .dash-item-container .overview-tile:focus .overview-icon:hover,
     #dashtodockContainer.left .dash-item-container .grid-search-result:focus .overview-icon:hover {
@@ -5025,7 +5025,7 @@ login-dialog StEntry {
   #dashtodockContainer.right .dash-item-container .grid-search-result:focus .overview-icon {
     color: #f2f2f2;
     box-shadow: inset 0 0 0 2px #d9b67e !important;
-    background-color: rgba(211, 70, 21, 0.05); }
+    background-color: rgba(163, 128, 76, 0.05); }
     #dashtodockContainer.right .dash-item-container .show-apps:focus .overview-icon:hover,
     #dashtodockContainer.right .dash-item-container .overview-tile:focus .overview-icon:hover,
     #dashtodockContainer.right .dash-item-container .grid-search-result:focus .overview-icon:hover {
