@@ -121,12 +121,15 @@ def main():
     hdr_img.save(os.path.join(gtk4_assets, "header-marble.png"), optimize=True)
     hdr_img.save(os.path.join(gtk3_assets, "header-marble.png"), optimize=True)
 
-    # 5. GTK4 & GTK3 Sidebar pure real marble strip (400x1080 — wider than Settings & Files sidebars, zero seam!)
-    sb_slab = crop_to_aspect(rot.crop((0, 0, int(rot.size[0] * 0.65), rot.size[1])), 400, 1080)
+    # 5. GTK4 & GTK3 Sidebar pure real marble strip (400x1344 — full 1:1 native height of rotated slab, zero repeat seam on 16:10!)
+    sb_slab = rot.crop((50, 0, 450, rot.size[1]))
     sb_slab = calibrate_obsidian(sb_slab, black_lift=0.025, gamma=1.30, sat=1.08, contrast=1.10, brightness=0.76)
     sb_slab.save(os.path.join(gtk4_assets, "sidebar-marble.png"), optimize=True)
     sb_slab.save(os.path.join(gtk3_assets, "sidebar-marble.png"), optimize=True)
-    print("Saved GTK4/GTK3 real marble headerbar & 400px sidebar assets.")
+    real_variant_dir = os.path.join(ROOT, "Obsidian-Gold", "variants", "real")
+    if os.path.isdir(real_variant_dir):
+        sb_slab.save(os.path.join(real_variant_dir, "sidebar-marble.png"), optimize=True)
+    print("Saved GTK4/GTK3 real marble headerbar & 400x1344 sidebar assets.")
 
     # Render updated 16:10 Lock Screen preview
     sys.path.insert(0, os.path.join(ROOT, "scripts"))

@@ -1,0 +1,281 @@
+/* ==========================================================================
+   OBSIDIAN-GOLD-LIGHT (CALACATTA GOLD MARBLE) GTK3 THEME
+   Extends full extracted Yaru light base + gresource with warm alabaster
+   surfaces, clean :backdrop lock, antique-gold accents & Alabaster Medallions
+   ========================================================================== */
+@import url("yaru-base.css");
+
+@define-color theme_bg_color #e9e6dc;
+@define-color theme_fg_color #1a1916;
+@define-color theme_base_color #eeebe2;
+@define-color theme_text_color #181715;
+@define-color theme_selected_bg_color #262018;
+@define-color theme_selected_fg_color #faf4e6;
+@define-color borders rgba(152, 118, 62, 0.26);
+@define-color unfocused_borders rgba(152, 118, 62, 0.16);
+
+window,
+.background,
+dialog,
+messagedialog {
+  background-color: #e9e6dc;
+  color: #1a1916;
+}
+
+window:backdrop,
+.background:backdrop,
+dialog:backdrop,
+messagedialog:backdrop {
+  background-color: #e4e0d7;
+  color: rgba(26, 25, 22, 0.72);
+}
+
+dialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action),
+messagedialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action) {
+  background-color: #f4f1ea;
+  background-image: none;
+  border-color: rgba(152, 118, 62, 0.30);
+  color: #1a1916;
+  box-shadow: none;
+}
+
+dialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action):hover,
+messagedialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action):hover {
+  background-color: #faf7f0;
+  border-color: rgba(158, 122, 62, 0.52);
+}
+
+dialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action):backdrop,
+messagedialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action):backdrop {
+  background-color: #edeae1;
+  background-image: none;
+  border-color: rgba(152, 118, 62, 0.18);
+  color: rgba(26, 25, 22, 0.65);
+}
+
+dialog button:focus,
+messagedialog button:focus {
+  border-color: rgba(156, 118, 52, 0.75);
+  outline-color: rgba(156, 118, 52, 0.55);
+}
+
+check,
+radio {
+  background-color: #f5f2eb;
+  background-image: none;
+  border-color: rgba(138, 108, 56, 0.42);
+}
+
+check:backdrop,
+radio:backdrop {
+  background-color: #ece9e0;
+  background-image: none;
+  border-color: rgba(138, 108, 56, 0.24);
+}
+
+headerbar,
+.titlebar,
+.titlebar:not(headerbar),
+.ssd .titlebar {
+  min-height: 40px;
+  padding: 0 8px;
+  background-color: #e7e4db;
+  background-image: url("assets/header-marble.png");
+  background-repeat: repeat-x;
+  background-position: top right;
+  border-top: 0px solid transparent;
+  border-bottom: 1px solid rgba(152, 118, 62, 0.26);
+  box-shadow: none;
+  color: #191815;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop,
+.titlebar:backdrop:not(headerbar),
+.ssd .titlebar:backdrop {
+  background-color: #e2ded5;
+  background-image: none;
+  border-top: 0px solid transparent;
+  border-bottom: 1px solid rgba(152, 118, 62, 0.16);
+  box-shadow: none;
+  color: rgba(25, 24, 21, 0.62);
+}
+
+.ssd:not(.maximized):not(.tiled) decoration,
+.ssd:not(.maximized):not(.tiled) .titlebar,
+window.csd:not(.maximized):not(.tiled) > headerbar,
+window.csd:not(.maximized):not(.tiled) > .titlebar {
+  border-radius: 12px 12px 0 0;
+}
+
+window.maximized decoration,
+window.maximized decoration:backdrop,
+.ssd.maximized decoration,
+.ssd.maximized decoration:backdrop,
+window.tiled decoration,
+.ssd.tiled decoration {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+window.maximized headerbar,
+window.maximized .titlebar,
+.ssd.maximized .titlebar,
+window.tiled headerbar,
+window.tiled .titlebar {
+  border-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+notebook > header {
+  background-color: #e2ded5;
+  border-color: rgba(152, 118, 62, 0.24);
+}
+
+notebook > header.top > tabs > tab {
+  background-color: #e8e5dc;
+  color: rgba(26, 25, 22, 0.72);
+  border-color: rgba(152, 118, 62, 0.18);
+  padding: 6px 14px;
+}
+
+notebook > header.top > tabs > tab:hover {
+  background-color: #f1eee7;
+  color: #141310;
+}
+
+notebook > header.top > tabs > tab:checked {
+  background-color: #f4f1ea;
+  color: #141310;
+  box-shadow: inset 0 -2px 0 #9e7838;
+}
+
+.sidebar,
+placessidebar,
+stacksidebar {
+  background-color: #e6e2d9;
+  border-right: 1px solid rgba(152, 118, 62, 0.22);
+}
+
+.view,
+iconview,
+treeview.view {
+  background-color: #eeebe2;
+  color: #181715;
+}
+
+.view:selected,
+iconview:selected,
+treeview.view:selected,
+row:selected {
+  background-color: rgba(176, 138, 70, 0.22);
+  color: #14120f;
+}
+
+menu,
+.menu,
+popover.background {
+  background-color: #f3f0e9;
+  border: 1px solid rgba(152, 118, 62, 0.30);
+  color: #191815;
+}
+
+menuitem:hover {
+  background-color: rgba(166, 127, 60, 0.16);
+  color: #100f0d;
+}
+
+switch:checked {
+  background-color: #262018;
+  border-color: #9e7838;
+}
+
+button.suggested-action {
+  background-image: linear-gradient(135deg, #241e16, #3d3122);
+  border-color: #9e7838;
+  color: #faf4e6;
+}
+
+entry:focus {
+  border-color: #a67f3c;
+  box-shadow: inset 0 0 0 1px rgba(166, 127, 60, 0.45);
+}
+
+/* --- Window Controls: Alabaster Medallions (GTK3 CSD & SSD) --- */
+headerbar button.titlebutton:not(.appmenu).minimize,
+headerbar button.titlebutton:not(.appmenu).maximize,
+headerbar button.titlebutton:not(.appmenu).close,
+.titlebar button.titlebutton:not(.appmenu).minimize,
+.titlebar button.titlebutton:not(.appmenu).maximize,
+.titlebar button.titlebutton:not(.appmenu).close,
+.ssd .titlebar button.titlebutton.minimize,
+.ssd .titlebar button.titlebutton.maximize,
+.ssd .titlebar button.titlebutton.close,
+button.titlebutton:not(.appmenu).minimize,
+button.titlebutton:not(.appmenu).maximize,
+button.titlebutton:not(.appmenu).close {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  margin: 0 3px;
+  border-radius: 9999px;
+  background-color: rgba(246, 243, 236, 0.88);
+  background-image: none;
+  border: 1px solid rgba(108, 98, 82, 0.26);
+  color: #1f1d19;
+  box-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+headerbar button.titlebutton:not(.appmenu).minimize:hover,
+headerbar button.titlebutton:not(.appmenu).maximize:hover,
+.titlebar button.titlebutton:not(.appmenu).minimize:hover,
+.titlebar button.titlebutton:not(.appmenu).maximize:hover,
+.ssd .titlebar button.titlebutton.minimize:hover,
+.ssd .titlebar button.titlebutton.maximize:hover,
+button.titlebutton:not(.appmenu).minimize:hover,
+button.titlebutton:not(.appmenu).maximize:hover {
+  background-color: rgba(38, 32, 24, 0.90);
+  background-image: none;
+  border-color: rgba(182, 144, 82, 0.82);
+  color: #f6e7c6;
+}
+
+headerbar button.titlebutton:not(.appmenu).close:hover,
+.titlebar button.titlebutton:not(.appmenu).close:hover,
+.ssd .titlebar button.titlebutton.close:hover,
+button.titlebutton:not(.appmenu).close:hover {
+  background-color: rgba(164, 64, 58, 0.92);
+  background-image: none;
+  border-color: rgba(132, 42, 38, 0.85);
+  color: #fff6f5;
+}
+
+headerbar button.titlebutton:not(.appmenu).minimize:backdrop,
+headerbar button.titlebutton:not(.appmenu).maximize:backdrop,
+headerbar button.titlebutton:not(.appmenu).close:backdrop,
+.titlebar button.titlebutton:not(.appmenu).minimize:backdrop,
+.titlebar button.titlebutton:not(.appmenu).maximize:backdrop,
+.titlebar button.titlebutton:not(.appmenu).close:backdrop,
+.ssd .titlebar button.titlebutton.minimize:backdrop,
+.ssd .titlebar button.titlebutton.maximize:backdrop,
+.ssd .titlebar button.titlebutton.close:backdrop,
+button.titlebutton:not(.appmenu).minimize:backdrop,
+button.titlebutton:not(.appmenu).maximize:backdrop,
+button.titlebutton:not(.appmenu).close:backdrop {
+  background-color: rgba(236, 233, 225, 0.65);
+  background-image: none;
+  border-color: rgba(108, 98, 82, 0.14);
+  color: rgba(31, 29, 25, 0.48);
+}
+
+scrollbar slider {
+  background-color: rgba(138, 108, 56, 0.32);
+}
+
+scrollbar slider:hover {
+  background-color: rgba(138, 108, 56, 0.56);
+}

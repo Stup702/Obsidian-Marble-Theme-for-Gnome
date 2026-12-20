@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Obsidian-Gold-Light
+Comment=Subdued warm Italian Calacatta Gold white marble theme paired with Obsidian-Gold dark icons
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Obsidian-Gold-Light
+MetacityTheme=Obsidian-Gold-Light
+IconTheme=Obsidian-Gold-Icons
+CursorTheme=Yaru
+ButtonLayout=close,minimize,maximize:appmenu

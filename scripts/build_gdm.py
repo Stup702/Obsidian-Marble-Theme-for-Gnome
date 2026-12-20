@@ -47,9 +47,9 @@ def generate_lockscreen_marble_16x10(width=1920, height=1200, seed=515):
     fx = (wx + (w2x - 0.5) * 0.14) % 1.0
     fy = (wy + (w2y - 0.5) * 0.18) % 1.0
 
-    # Deep pure obsidian base
-    dark_floor = (6.0, 7.0, 10.0)
-    stone_hi = (17.0, 19.0, 26.0)
+    # Deep pure volcanic obsidian base (neutral black, zero blue cast)
+    dark_floor = (6.0, 6.0, 7.0)
+    stone_hi = (16.0, 16.0, 17.0)
     stone_grain = periodic_fbm(fx, fy, base_px, base_py, octaves=5, seed=seed + 50)
     smoke = np.clip((stone_grain - 0.43) * 1.75, 0.0, 1.0)
 
@@ -57,12 +57,12 @@ def generate_lockscreen_marble_16x10(width=1920, height=1200, seed=515):
     for c in range(3):
         base[..., c] = dark_floor[c] + smoke * (stone_hi[c] - dark_floor[c])
 
-    # Subtle cool graphite mineral depth
+    # Subtle neutral charcoal mineral depth
     slate_ridge = 1.0 - np.abs(2.0 * periodic_fbm(fx, fy, base_px, base_py, octaves=5, seed=seed + 70) - 1.0)
-    slate_vein = np.power(np.clip(slate_ridge, 0.0, 1.0), 16.0) * 0.18
-    base[..., 0] += slate_vein * 34.0
-    base[..., 1] += slate_vein * 38.0
-    base[..., 2] += slate_vein * 48.0
+    slate_vein = np.power(np.clip(slate_ridge, 0.0, 1.0), 16.0) * 0.16
+    base[..., 0] += slate_vein * 32.0
+    base[..., 1] += slate_vein * 32.0
+    base[..., 2] += slate_vein * 33.0
 
     # Soft radial calm-zone mask: keeps the center 35% quieter so the clock & prompt shine,
     # while letting luminous gold marble veins sweep gracefully around the frame & diagonals!

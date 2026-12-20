@@ -44,5 +44,16 @@ else
   gsettings set org.gnome.shell.extensions.user-theme name '' 2>/dev/null || true
 fi
 
-rm -rf "$HOME/.local/share/themes/$THEME_NAME" "$HOME/.themes/$THEME_NAME" "$HOME/.local/share/icons/$ICON_NAME"
+# Disable & remove Quick Settings live theme sync service if present
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl --user disable --now obsidian-gold-theme-sync.service 2>/dev/null || true
+fi
+rm -f "$HOME/.config/systemd/user/obsidian-gold-theme-sync.service" "$HOME/.local/bin/obsidian-gold-sync.sh"
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl --user daemon-reload 2>/dev/null || true
+fi
+
+rm -rf "$HOME/.local/share/themes/$THEME_NAME" "$HOME/.themes/$THEME_NAME" \
+       "$HOME/.local/share/themes/Obsidian-Gold-Light" "$HOME/.themes/Obsidian-Gold-Light" \
+       "$HOME/.local/share/icons/$ICON_NAME"
 echo "==> Reverted cleanly! Reopen Files (nautilus -q) to refresh."

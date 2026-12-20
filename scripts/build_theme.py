@@ -118,9 +118,11 @@ GNOME_SHELL_OVERRIDES = r"""
 .quick-settings {
   padding: 18px;
   border-radius: 16px;
+  border: 1px solid rgba(190, 154, 98, 0.34);
   background-color: #090a0a;
   background-image: url("assets/quick-settings-marble.png");
   background-repeat: repeat;
+  box-shadow: none;
 }
 
 .quick-settings-grid {

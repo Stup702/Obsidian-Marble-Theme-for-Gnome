@@ -70,8 +70,8 @@ def generate_seamless_obsidian_gold(
     vein_sharpness=26.0,
     sparsity=0.48,
     speck_density=1.0,
-    dark_floor=(7, 8, 11),
-    stone_hi=(17, 19, 25),
+    dark_floor=(7, 7, 8),
+    stone_hi=(17, 17, 18),
 ):
     """Synthesize a strictly tileable obsidian-and-shiny-gold marble texture."""
     yy, xx = np.mgrid[0:height, 0:width].astype(np.float32)
@@ -108,12 +108,12 @@ def generate_seamless_obsidian_gold(
     for c in range(3):
         base[..., c] = dark_floor[c] + smoke * (stone_hi[c] - dark_floor[c])
 
-    # Subtle cool graphite mineral wisps inside obsidian
+    # Subtle neutral charcoal mineral wisps inside volcanic obsidian (zero blue cast)
     slate_ridge = 1.0 - np.abs(2.0 * periodic_fbm(fx, fy, base_px * 2, base_py * 2, octaves=5, seed=seed + 70) - 1.0)
-    slate_vein = np.power(np.clip(slate_ridge, 0.0, 1.0), 16.0) * 0.18
-    base[..., 0] += slate_vein * 34.0
-    base[..., 1] += slate_vein * 38.0
-    base[..., 2] += slate_vein * 48.0
+    slate_vein = np.power(np.clip(slate_ridge, 0.0, 1.0), 16.0) * 0.16
+    base[..., 0] += slate_vein * 32.0
+    base[..., 1] += slate_vein * 32.0
+    base[..., 2] += slate_vein * 33.0
 
     # --- 2. Sparse, crisp shiny gold veins ---
     field1 = periodic_fbm(fx, fy, base_px, base_py, octaves=6, seed=seed + 100)
@@ -184,13 +184,10 @@ def generate_seamless_obsidian_gold(
 
 def main():
     root = "/home/stup/Themes for gnome/Obsidian-Gold"
-    shell_assets = os.path.join(root, "gnome-shell", "assets")
-    gtk4_assets = os.path.join(root, "gtk-4.0", "assets")
-    gtk3_assets = os.path.join(root, "gtk-3.0", "assets")
-    for d in (shell_assets, gtk4_assets, gtk3_assets):
-        os.makedirs(d, exist_ok=True)
+    smoky_dir = os.path.join(root, "variants", "smoky")
+    os.makedirs(smoky_dir, exist_ok=True)
 
-    print("Generating seamless 512x512 Quick Settings obsidian-gold marble tile...")
+    print("Generating seamless 512x512 Quick Settings neutral obsidian-gold marble tile...")
     qs_img = generate_seamless_obsidian_gold(
         width=512,
         height=512,
@@ -201,12 +198,12 @@ def main():
         vein_sharpness=25.0,
         sparsity=0.49,
         speck_density=0.95,
-        dark_floor=(7, 8, 11),
-        stone_hi=(16, 18, 24),
+        dark_floor=(7, 7, 8),
+        stone_hi=(16, 16, 17),
     )
-    qs_img.save(os.path.join(shell_assets, "quick-settings-marble.png"), optimize=True)
+    qs_img.save(os.path.join(smoky_dir, "quick-settings-marble.png"), optimize=True)
 
-    print("Generating unstretched full-width 1920x48 Top Bar obsidian-gold marble...")
+    print("Generating unstretched full-width 1920x48 Top Bar neutral obsidian-gold marble...")
     # 1920x240 with base_px=8, base_py=1 -> exact 240x240 isotropic cells, zero skew, zero repetition on 1080p!
     panel_full = generate_seamless_obsidian_gold(
         width=1920,
@@ -218,13 +215,13 @@ def main():
         vein_sharpness=28.0,
         sparsity=0.56,
         speck_density=0.35,
-        dark_floor=(7, 8, 11),
-        stone_hi=(14, 16, 21),
+        dark_floor=(7, 7, 8),
+        stone_hi=(14, 14, 15),
     )
     panel_img = panel_full.crop((0, 96, 1920, 144))
-    panel_img.save(os.path.join(shell_assets, "panel-marble.png"), optimize=True)
+    panel_img.save(os.path.join(smoky_dir, "panel-marble.png"), optimize=True)
 
-    print("Generating unstretched full-width GTK4/GTK3 headerbar & sidebar marble...")
+    print("Generating unstretched full-width GTK4/GTK3 headerbar & sidebar neutral obsidian marble...")
     header_full = generate_seamless_obsidian_gold(
         width=1920,
         height=240,
@@ -235,12 +232,11 @@ def main():
         vein_sharpness=28.0,
         sparsity=0.56,
         speck_density=0.35,
-        dark_floor=(11, 12, 16),
-        stone_hi=(18, 20, 26),
+        dark_floor=(8, 8, 9),
+        stone_hi=(16, 16, 17),
     )
     header_img = header_full.crop((0, 84, 1920, 156))
-    header_img.save(os.path.join(gtk4_assets, "header-marble.png"), optimize=True)
-    header_img.save(os.path.join(gtk3_assets, "header-marble.png"), optimize=True)
+    header_img.save(os.path.join(smoky_dir, "header-marble.png"), optimize=True)
 
     sidebar_img = generate_seamless_obsidian_gold(
         width=400,
@@ -252,13 +248,12 @@ def main():
         vein_sharpness=26.0,
         sparsity=0.53,
         speck_density=0.4,
-        dark_floor=(10, 11, 15),
-        stone_hi=(17, 19, 25),
+        dark_floor=(8, 8, 9),
+        stone_hi=(16, 16, 17),
     )
-    sidebar_img.save(os.path.join(gtk4_assets, "sidebar-marble.png"), optimize=True)
-    sidebar_img.save(os.path.join(gtk3_assets, "sidebar-marble.png"), optimize=True)
+    sidebar_img.save(os.path.join(smoky_dir, "sidebar-marble.png"), optimize=True)
 
-    print("Done! All seamless tileable marble assets saved.")
+    print(f"Done! All neutral volcanic-black Smoky Kintsugi assets saved to {smoky_dir}")
 
 
 if __name__ == "__main__":
