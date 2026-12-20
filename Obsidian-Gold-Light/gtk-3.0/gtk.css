@@ -5,11 +5,11 @@
    ========================================================================== */
 @import url("yaru-base.css");
 
-@define-color theme_bg_color #e9e6dc;
+@define-color theme_bg_color #eef0f3;
 @define-color theme_fg_color #1a1916;
-@define-color theme_base_color #eeebe2;
+@define-color theme_base_color #f4f5f7;
 @define-color theme_text_color #181715;
-@define-color theme_selected_bg_color #262018;
+@define-color theme_selected_bg_color #16171a;
 @define-color theme_selected_fg_color #faf4e6;
 @define-color borders rgba(152, 118, 62, 0.26);
 @define-color unfocused_borders rgba(152, 118, 62, 0.16);
@@ -18,7 +18,7 @@ window,
 .background,
 dialog,
 messagedialog {
-  background-color: #e9e6dc;
+  background-color: #eef0f3;
   color: #1a1916;
 }
 
@@ -26,13 +26,13 @@ window:backdrop,
 .background:backdrop,
 dialog:backdrop,
 messagedialog:backdrop {
-  background-color: #e4e0d7;
+  background-color: #e6e9ee;
   color: rgba(26, 25, 22, 0.72);
 }
 
 dialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action),
 messagedialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action) {
-  background-color: #f4f1ea;
+  background-color: #f8f9fb;
   background-image: none;
   border-color: rgba(152, 118, 62, 0.30);
   color: #1a1916;
@@ -47,7 +47,7 @@ messagedialog button:not(.titlebutton):not(.suggested-action):not(.destructive-a
 
 dialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action):backdrop,
 messagedialog button:not(.titlebutton):not(.suggested-action):not(.destructive-action):backdrop {
-  background-color: #edeae1;
+  background-color: #eef0f3;
   background-image: none;
   border-color: rgba(152, 118, 62, 0.18);
   color: rgba(26, 25, 22, 0.65);
@@ -61,14 +61,14 @@ messagedialog button:focus {
 
 check,
 radio {
-  background-color: #f5f2eb;
+  background-color: #f8f9fb;
   background-image: none;
   border-color: rgba(138, 108, 56, 0.42);
 }
 
 check:backdrop,
 radio:backdrop {
-  background-color: #ece9e0;
+  background-color: #f1f3f6;
   background-image: none;
   border-color: rgba(138, 108, 56, 0.24);
 }
@@ -79,7 +79,7 @@ headerbar,
 .ssd .titlebar {
   min-height: 40px;
   padding: 0 8px;
-  background-color: #e7e4db;
+  background-color: #ebedf1;
   background-image: url("assets/header-marble.png");
   background-repeat: repeat-x;
   background-position: top right;
@@ -93,7 +93,7 @@ headerbar:backdrop,
 .titlebar:backdrop,
 .titlebar:backdrop:not(headerbar),
 .ssd .titlebar:backdrop {
-  background-color: #e2ded5;
+  background-color: #e5e8ed;
   background-image: none;
   border-top: 0px solid transparent;
   border-bottom: 1px solid rgba(152, 118, 62, 0.16);
@@ -131,7 +131,7 @@ window.tiled .titlebar {
 }
 
 notebook > header {
-  background-color: #e2ded5;
+  background-color: #e5e8ed;
   border-color: rgba(152, 118, 62, 0.24);
 }
 
@@ -148,7 +148,7 @@ notebook > header.top > tabs > tab:hover {
 }
 
 notebook > header.top > tabs > tab:checked {
-  background-color: #f4f1ea;
+  background-color: #f8f9fb;
   color: #141310;
   box-shadow: inset 0 -2px 0 #9e7838;
 }
@@ -156,14 +156,14 @@ notebook > header.top > tabs > tab:checked {
 .sidebar,
 placessidebar,
 stacksidebar {
-  background-color: #e6e2d9;
+  background-color: #ebedf1;
   border-right: 1px solid rgba(152, 118, 62, 0.22);
 }
 
 .view,
 iconview,
 treeview.view {
-  background-color: #eeebe2;
+  background-color: #f4f5f7;
   color: #181715;
 }
 
@@ -172,13 +172,13 @@ iconview:selected,
 treeview.view:selected,
 row:selected {
   background-color: rgba(176, 138, 70, 0.22);
-  color: #14120f;
+  color: #0d0e10;
 }
 
 menu,
 .menu,
 popover.background {
-  background-color: #f3f0e9;
+  background-color: #f6f7fa;
   border: 1px solid rgba(152, 118, 62, 0.30);
   color: #191815;
 }
@@ -189,7 +189,7 @@ menuitem:hover {
 }
 
 switch:checked {
-  background-color: #262018;
+  background-color: #16171a;
   border-color: #9e7838;
 }
 
@@ -222,7 +222,7 @@ button.titlebutton:not(.appmenu).close {
   padding: 0;
   margin: 0 3px;
   border-radius: 9999px;
-  background-color: rgba(246, 243, 236, 0.88);
+  background-color: rgba(248, 249, 251, 0.88);
   background-image: none;
   border: 1px solid rgba(108, 98, 82, 0.26);
   color: #1f1d19;

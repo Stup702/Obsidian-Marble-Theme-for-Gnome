@@ -1345,47 +1345,47 @@ button:link > label,
 button:visited > label, button:link,
 button:visited,
 *:link {
-  color: #f08762; }
+  color: #ff7e43; }
   button:link > label:visited,
   button:visited > label:visited,
   button:visited,
   *:link:visited {
-    color: #ec6d40; }
+    color: #f96228; }
     *:selected button:link > label:visited,
     *:selected button:visited > label:visited,
     *:selected button:visited, *:selected *:link:visited {
-      color: #f7c4b3; }
+      color: #fdc0a9; }
   button:link > label:hover,
   button:visited > label:hover, button:hover:link,
   button:hover:visited,
   *:link:hover {
-    color: #f4aa91; }
+    color: #ffa176; }
     *:selected button:link > label:hover,
     *:selected button:visited > label:hover, *:selected button:hover:link,
     *:selected button:hover:visited, *:selected *:link:hover {
-      color: #fef7f4; }
+      color: #fff6f1; }
   button:link > label:active,
   button:visited > label:active, button:active:link,
   button:active:visited,
   *:link:active {
-    color: #f08762; }
+    color: #ff7e43; }
     *:selected button:link > label:active,
     *:selected button:visited > label:active, *:selected button:active:link,
     *:selected button:active:visited, *:selected *:link:active {
-      color: #fce7e0; }
+      color: #ffe5d9; }
   button:link > label:disabled,
   button:visited > label:disabled, button:disabled:link,
   button:disabled:visited,
   *:link:disabled,
   *:link:disabled:backdrop {
-    color: rgba(169, 169, 169, 0.8); }
+    color: rgba(161, 161, 161, 0.8); }
   button:link > label:backdrop,
   button:visited > label:backdrop, button:backdrop:link,
   button:backdrop:visited,
   *:link:backdrop:backdrop:hover,
   *:link:backdrop:backdrop:hover:selected,
   *:link:backdrop {
-    color: rgba(240, 135, 98, 0.9); }
+    color: rgba(255, 126, 67, 0.9); }
   .selection-mode .titlebar:not(headerbar) .subtitle:link, .selection-mode.titlebar:not(headerbar) .subtitle:link, .selection-mode headerbar .subtitle:link,
   headerbar.selection-mode .subtitle:link, button:link > label:selected,
   button:visited > label:selected, button:selected:link,
@@ -1393,7 +1393,7 @@ button:visited,
   *:selected button:visited > label, *:selected button:link,
   *:selected button:visited,
   *:link:selected, *:selected *:link {
-    color: #fce7e0; }
+    color: #ffe5d9; }
 
 button:link,
 button:visited {
@@ -1936,8 +1936,8 @@ headerbar.titlebar headerbar:not(.titlebar) {
   box-shadow: none; }
 
 .background .titlebar:backdrop, .background .titlebar {
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px; }
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px; }
 
 .background.tiled .titlebar:backdrop, .background.tiled .titlebar,
 .background.tiled-top .titlebar:backdrop,
@@ -1956,14 +1956,14 @@ headerbar.titlebar headerbar:not(.titlebar) {
   border-top-right-radius: 0; }
 
 window separator:first-child + headerbar:backdrop, window separator:first-child + headerbar, window headerbar:first-child:backdrop, window headerbar:first-child {
-  border-top-left-radius: 13px; }
+  border-top-left-radius: 16px; }
 
 window headerbar:last-child:backdrop, window headerbar:last-child {
-  border-top-right-radius: 13px; }
+  border-top-right-radius: 16px; }
 
 window stack headerbar:first-child:backdrop, window stack headerbar:first-child, window stack headerbar:last-child:backdrop, window stack headerbar:last-child {
-  border-top-left-radius: 13px;
-  border-top-right-radius: 13px; }
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px; }
 
 window.tiled headerbar, window.tiled headerbar:first-child, window.tiled headerbar:last-child, window.tiled headerbar:only-child, window.tiled headerbar:backdrop, window.tiled headerbar:backdrop:first-child, window.tiled headerbar:backdrop:last-child, window.tiled headerbar:backdrop:only-child, window.tiled-top headerbar, window.tiled-top headerbar:first-child, window.tiled-top headerbar:last-child, window.tiled-top headerbar:only-child, window.tiled-top headerbar:backdrop, window.tiled-top headerbar:backdrop:first-child, window.tiled-top headerbar:backdrop:last-child, window.tiled-top headerbar:backdrop:only-child, window.tiled-right headerbar, window.tiled-right headerbar:first-child, window.tiled-right headerbar:last-child, window.tiled-right headerbar:only-child, window.tiled-right headerbar:backdrop, window.tiled-right headerbar:backdrop:first-child, window.tiled-right headerbar:backdrop:last-child, window.tiled-right headerbar:backdrop:only-child, window.tiled-bottom headerbar, window.tiled-bottom headerbar:first-child, window.tiled-bottom headerbar:last-child, window.tiled-bottom headerbar:only-child, window.tiled-bottom headerbar:backdrop, window.tiled-bottom headerbar:backdrop:first-child, window.tiled-bottom headerbar:backdrop:last-child, window.tiled-bottom headerbar:backdrop:only-child, window.tiled-left headerbar, window.tiled-left headerbar:first-child, window.tiled-left headerbar:last-child, window.tiled-left headerbar:only-child, window.tiled-left headerbar:backdrop, window.tiled-left headerbar:backdrop:first-child, window.tiled-left headerbar:backdrop:last-child, window.tiled-left headerbar:backdrop:only-child, window.maximized headerbar, window.maximized headerbar:first-child, window.maximized headerbar:last-child, window.maximized headerbar:only-child, window.maximized headerbar:backdrop, window.maximized headerbar:backdrop:first-child, window.maximized headerbar:backdrop:last-child, window.maximized headerbar:backdrop:only-child, window.fullscreen headerbar, window.fullscreen headerbar:first-child, window.fullscreen headerbar:last-child, window.fullscreen headerbar:only-child, window.fullscreen headerbar:backdrop, window.fullscreen headerbar:backdrop:first-child, window.fullscreen headerbar:backdrop:last-child, window.fullscreen headerbar:backdrop:only-child, window.solid-csd headerbar, window.solid-csd headerbar:first-child, window.solid-csd headerbar:last-child, window.solid-csd headerbar:only-child, window.solid-csd headerbar:backdrop, window.solid-csd headerbar:backdrop:first-child, window.solid-csd headerbar:backdrop:last-child, window.solid-csd headerbar:backdrop:only-child {
   border-top-left-radius: 0;
@@ -2162,7 +2162,7 @@ menubar,
     menubar > menuitem:hover,
     .menubar > menuitem:hover {
       box-shadow: inset 0 -3px #bc965b;
-      color: #f08762; }
+      color: #ff7e43; }
     menubar > menuitem:disabled,
     .menubar > menuitem:disabled {
       color: #929292;
@@ -2183,7 +2183,7 @@ menu,
   border: 1px solid #181818; }
   .csd menu, .csd .menu, .csd .context-menu {
     border: none;
-    border-radius: 6px; }
+    border-radius: 8px; }
   menu:backdrop,
   .menu:backdrop,
   .context-menu:backdrop {
@@ -2255,8 +2255,8 @@ menu,
     .context-menu > arrow.top {
       margin-top: -4px;
       border-bottom: 1px solid #3c3c3c;
-      border-top-right-radius: 6px;
-      border-top-left-radius: 6px;
+      border-top-right-radius: 8px;
+      border-top-left-radius: 8px;
       -gtk-icon-source: -gtk-icontheme("pan-up-symbolic"); }
     menu > arrow.bottom,
     .menu > arrow.bottom,
@@ -2264,8 +2264,8 @@ menu,
       margin-top: 8px;
       margin-bottom: -12px;
       border-top: 1px solid #3c3c3c;
-      border-bottom-right-radius: 6px;
-      border-bottom-left-radius: 6px;
+      border-bottom-right-radius: 8px;
+      border-bottom-left-radius: 8px;
       -gtk-icon-source: -gtk-icontheme("pan-down-symbolic"); }
     menu > arrow:hover,
     .menu > arrow:hover,
@@ -2305,7 +2305,7 @@ popover.background {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
   .csd popover.background, popover.background {
     border: 1px solid #181818;
-    border-radius: 12px; }
+    border-radius: 15px; }
   .csd popover.background {
     background-clip: padding-box;
     border-color: rgba(24, 24, 24, 0.9); }
@@ -3058,20 +3058,20 @@ check {
   border-radius: 3px; }
   
   check:checked {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/check-symbolic.svg")), -gtk-recolor(url("assets/check-symbolic.symbolic.png"))); }
+    -gtk-icon-source: image(-gtk-recolor(url("assets/check-symbolic.svg")), url("assets/check-symbolic.symbolic.png")); }
   
   check:indeterminate {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/dash-symbolic.svg")), -gtk-recolor(url("assets/dash-symbolic.symbolic.png"))); }
+    -gtk-icon-source: image(-gtk-recolor(url("assets/dash-symbolic.svg")), url("assets/dash-symbolic.symbolic.png")); }
 
 treeview.view radio:selected:focus, treeview.view radio:selected,
 radio {
   border-radius: 100%; }
   treeview.view radio:checked:selected,
   radio:checked {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/bullet-symbolic.svg")), -gtk-recolor(url("assets/bullet-symbolic.symbolic.png"))); }
+    -gtk-icon-source: image(-gtk-recolor(url("assets/bullet-symbolic.svg")), url("assets/bullet-symbolic.symbolic.png")); }
   treeview.view radio:indeterminate:selected,
   radio:indeterminate {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/dash-symbolic.svg")), -gtk-recolor(url("assets/dash-symbolic.symbolic.png"))); }
+    -gtk-icon-source: image(-gtk-recolor(url("assets/dash-symbolic.svg")), url("assets/dash-symbolic.symbolic.png")); }
 
 radio:not(:indeterminate):not(:checked):active:not(:backdrop) {
   -gtk-icon-transform: scale(0); }
@@ -4079,12 +4079,12 @@ messagedialog .titlebar {
   background-image: none;
   background-color: #2c2c2c;
   border-style: none;
-  border-top-left-radius: 13px;
-  border-top-right-radius: 13px; }
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px; }
 
 messagedialog.csd.background {
-  border-bottom-left-radius: 13px;
-  border-bottom-right-radius: 13px; }
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px; }
 
 messagedialog.csd .dialog-action-area button {
   padding: 10px 14px;
@@ -4094,11 +4094,11 @@ messagedialog.csd .dialog-action-area button {
   -gtk-outline-radius: 0; }
   messagedialog.csd .dialog-action-area button:first-child {
     border-left-style: none;
-    border-bottom-left-radius: 13px;
-    -gtk-outline-bottom-left-radius: 13px; }
+    border-bottom-left-radius: 16px;
+    -gtk-outline-bottom-left-radius: 16px; }
   messagedialog.csd .dialog-action-area button:last-child {
-    border-bottom-right-radius: 13px;
-    -gtk-outline-bottom-right-radius: 13px; }
+    border-bottom-right-radius: 16px;
+    -gtk-outline-bottom-right-radius: 16px; }
 
 filechooser .dialog-action-box {
   border-top: 1px solid #181818; }
@@ -4343,7 +4343,7 @@ infobar {
     infobar.info selection, infobar.question selection, infobar.warning selection, infobar.error selection {
       background-color: #131313; }
     infobar.info *:link, infobar.question *:link, infobar.warning *:link, infobar.error *:link {
-      color: #f08762; }
+      color: #ff7e43; }
 
 /************
  * Tooltips *
@@ -4502,7 +4502,7 @@ colorchooser .popover.osd {
  * Window Decorations *
  *********************/
 decoration {
-  border-radius: 12px 12px 0 0;
+  border-radius: 15px 15px 0 0;
   border-width: 0px;
   box-shadow: 0 3px 9px 1px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.75);
   margin: 10px; }
@@ -4526,13 +4526,13 @@ decoration {
   .ssd.maximized decoration, .ssd.maximized decoration:backdrop {
     box-shadow: none; }
   .csd.popup decoration {
-    border-radius: 6px;
+    border-radius: 8px;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.65); }
   tooltip.csd decoration {
     border-radius: 5px;
     box-shadow: none; }
   messagedialog.csd decoration {
-    border-radius: 12px;
+    border-radius: 15px;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.65); }
   .solid-csd decoration {
     margin: 0;
@@ -5297,7 +5297,7 @@ UnityDecoration {
   -UnityDecoration-title-alignment: 0.5; }
   UnityDecoration .top {
     border: none;
-    border-radius: 12px 12px 0 0;
+    border-radius: 15px 15px 0 0;
     padding: 1px 7px 0 7px;
     background-color: #222222;
     color: #F7F7F7;
@@ -5412,11 +5412,11 @@ PanelToplevel.background {
   #PanelPlug menu,
   .mate-panel-menu-bar menu,
   PanelToplevel.background menu {
-    border-radius: 6px;
+    border-radius: 8px;
     padding: 4px 0px; }
     .csd #PanelPlug menu, .csd .mate-panel-menu-bar menu, .csd PanelToplevel.background menu {
       border: none;
-      border-radius: 6px; }
+      border-radius: 8px; }
 
 #PanelPlug menubar {
   box-shadow: none; }
@@ -5428,11 +5428,11 @@ PanelToplevel.background {
 menubar > menuitem menu:dir(rtl), menubar > menuitem menu:dir(ltr),
 .menubar > menuitem menu:dir(rtl),
 .menubar > menuitem menu:dir(ltr) {
-  border-radius: 6px; }
+  border-radius: 8px; }
 
 menubar .csd.popup decoration,
 .menubar .csd.popup decoration {
-  border-radius: 6px; }
+  border-radius: 8px; }
 
 /* hide buttons */
 PanelToplevel > widget > button {
@@ -5446,7 +5446,7 @@ PanelToplevel > widget > button {
   color: #F7F7F7; }
 
 #PanelApplet {
-  border-radius: 6px; }
+  border-radius: 8px; }
 
 PanelWidget > PanelSeparator {
   border-width: 0;
@@ -5533,13 +5533,13 @@ PanelApplet.wnck-applet .wnck-pager {
 /* volume applet */
 .mate-panel-applet-slider,
 .mate-panel-applet-slider.background {
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px solid rgba(24, 24, 24, 0.9);
   background: transparent; }
   .mate-panel-applet-slider frame,
   .mate-panel-applet-slider.background frame {
     background-color: #2c2c2c;
-    border-radius: 6px;
+    border-radius: 8px;
     padding: 1px;
     margin: 1px;
     /* brightness applet */ }
@@ -5586,7 +5586,7 @@ PanelApplet.wnck-applet .wnck-pager {
   .brisk-menu .apps-list, .brisk-menu .categories-list, .brisk-menu entry {
     margin: 4px; }
   .brisk-menu .apps-list, .brisk-menu .categories-list {
-    border-radius: 6px; }
+    border-radius: 8px; }
     .brisk-menu .apps-list row:selected, .brisk-menu .categories-list row:selected {
       background-color: #bc965b;
       color: #FFFFFF; }
@@ -5702,7 +5702,7 @@ foo-scroll-area:selected, foo-scroll-area:selected:focus, foo-scroll-area:select
   background-color: #bc965b; }
 
 MsdOsdWindow.background.osd {
-  border-radius: 12px;
+  border-radius: 15px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   background-color: rgba(29, 29, 29, 0.975);
   color: #eeeeec; }
@@ -5719,7 +5719,7 @@ MsdOsdWindow.background.osd {
   color: #eeeeec;
   background-image: none;
   background-color: rgba(29, 29, 29, 0.975);
-  border-radius: 12px;
+  border-radius: 15px;
   border: 1px solid rgba(255, 255, 255, 0.15); }
   .background.osd :selected {
     background-color: #bc965b; }
@@ -5760,13 +5760,43 @@ window.background.mate-terminal notebook tab {
     color: #ededed;
     border-color: #3c3a3a; }
 
+.csd menu.desktopmenu {
+  border: 1px solid #393939;
+  border-radius: 20px; }
+
 menu.desktopmenu menuitem {
-  margin: 0 .25rem;
-  padding: .5rem;
-  border-radius: 5px; }
+  margin: 0 6px;
+  padding: 10px 0;
+  border-radius: 12px; }
+  menu.desktopmenu menuitem:first-child {
+    margin-top: 2px; }
+  menu.desktopmenu menuitem:last-child {
+    margin-bottom: 2px; }
+  menu.desktopmenu menuitem:dir(ltr) {
+    padding-left: 5px;
+    padding-right: 10px; }
+  menu.desktopmenu menuitem:dir(rtl) {
+    padding-left: 10px;
+    padding-right: 5px; }
 
 menu.desktopmenu separator {
-  margin: .25rem 1rem; }
+  margin: 8px 1rem; }
+  menu.desktopmenu separator:dir(ltr) {
+    margin-left: 2.5em; }
+  menu.desktopmenu separator:dir(rtl) {
+    margin-right: 2.5em; }
+
+menu.desktopmenu > arrow.top {
+  border-top-right-radius: 12px;
+  border-top-left-radius: 12px; }
+
+menu.desktopmenu > arrow.bottom {
+  border-bottom-right-radius: 12px;
+  border-bottom-left-radius: 12px; }
+
+.desktopmenu.csd.popup decoration {
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 2px 4px 0 rgba(0, 0, 0, 0.2); }
 
 headerbar *, button * {
   text-shadow: none;
@@ -6471,7 +6501,7 @@ window.csd.unified:not(.solid-csd):not(.fullscreen) headerbar.selection-mode {
 window.csd.unified:not(.solid-csd):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right):not(.maximized),
 window.csd.unified:not(.solid-csd):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right):not(.maximized) > decoration,
 window.csd.unified:not(.solid-csd):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right):not(.maximized) > decoration-overlay {
-  border-radius: 12px; }
+  border-radius: 15px; }
 
 statuspage > scrolledwindow > viewport > box > clamp > box > .icon {
   color: rgba(247, 247, 247, 0.5); }

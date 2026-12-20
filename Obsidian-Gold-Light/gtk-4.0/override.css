@@ -1,42 +1,42 @@
 /* ==========================================================================
    OBSIDIAN-GOLD-LIGHT (CALACATTA GOLD MARBLE) GTK4 / LIBADWAITA THEME
-   Warm matte Italian alabaster (#edeae1 / #e6e2d9) + antique gold + black icons
+   Warm matte Italian alabaster (#eef0f3 / #ebedf1) + antique gold + black icons
    ========================================================================== */
 
 /* --- Core Libadwaita / GTK4 Light Palette (color-picked from Calacatta Gold stone) --- */
-@define-color accent_bg_color #262018;
+@define-color accent_bg_color #16171a;
 @define-color accent_fg_color #faf4e6;
 @define-color accent_color #967032;
 
-@define-color window_bg_color #e9e6dc;
+@define-color window_bg_color #eef0f3;
 @define-color window_fg_color #1a1916;
 
-@define-color view_bg_color #eeebe2;
+@define-color view_bg_color #f4f5f7;
 @define-color view_fg_color #181715;
 
-@define-color headerbar_bg_color #e7e4db;
+@define-color headerbar_bg_color #ebedf1;
 @define-color headerbar_fg_color #191815;
 @define-color headerbar_border_color rgba(152, 118, 62, 0.26);
-@define-color headerbar_backdrop_color #e3dfd6;
+@define-color headerbar_backdrop_color #e6e9ee;
 @define-color headerbar_shade_color rgba(24, 22, 18, 0.08);
 
-@define-color sidebar_bg_color #e6e2d9;
+@define-color sidebar_bg_color #ebedf1;
 @define-color sidebar_fg_color #1c1a17;
-@define-color sidebar_backdrop_color #e1ddd4;
+@define-color sidebar_backdrop_color #e5e8ed;
 @define-color sidebar_shade_color rgba(24, 22, 18, 0.06);
 @define-color sidebar_border_color rgba(152, 118, 62, 0.26);
 
-@define-color secondary_sidebar_bg_color #e3dfd6;
+@define-color secondary_sidebar_bg_color #e6e9ee;
 @define-color secondary_sidebar_fg_color #1c1a17;
 
-@define-color card_bg_color #f4f1ea;
+@define-color card_bg_color #f8f9fb;
 @define-color card_fg_color #191815;
 @define-color card_shade_color rgba(24, 22, 18, 0.06);
 
-@define-color dialog_bg_color #ece9e0;
+@define-color dialog_bg_color #f1f3f6;
 @define-color dialog_fg_color #191815;
 
-@define-color popover_bg_color #f3f0e9;
+@define-color popover_bg_color #f6f7fa;
 @define-color popover_fg_color #191815;
 @define-color popover_shade_color rgba(24, 22, 18, 0.10);
 
@@ -46,14 +46,14 @@
 /* --- Solid Warm Alabaster Surfaces (pure GTK4 apps like Transmission + clean :backdrop) --- */
 window.background,
 dialog.background {
-  background-color: #e9e6dc;
+  background-color: #eef0f3;
   color: #1a1916;
 }
 
 window.background:backdrop,
 dialog.background:backdrop,
 .background:backdrop {
-  background-color: #e4e0d7;
+  background-color: #e6e9ee;
   color: rgba(26, 25, 22, 0.72);
 }
 
@@ -61,7 +61,7 @@ dialog.background:backdrop,
 treeview.view,
 listview,
 gridview {
-  background-color: #eeebe2;
+  background-color: #f4f5f7;
   color: #181715;
 }
 
@@ -87,20 +87,28 @@ window.csd.tiled headerbar {
   border-radius: 0;
 }
 
-/* --- Headerbar with Calacatta Gold Marble (pixel-exact + origin across split panes!) --- */
+/* --- Headerbar with Statuario Marble (pixel-exact + origin across split panes!) --- */
 headerbar {
   min-height: 46px;
-  background-color: #e7e4db;
+  background-color: #ebedf1;
   background-image: url("assets/header-marble.png");
   background-repeat: repeat-x;
   background-position: top right;
   border: none;
   box-shadow: inset 0 -1px 0 rgba(152, 118, 62, 0.26);
-  color: #191815;
+  color: #16181c;
+}
+
+headerbar label,
+headerbar image,
+headerbar button,
+headerbar .title,
+headerbar viewswitcher button {
+  color: #16181c;
 }
 
 headerbar:backdrop {
-  background-color: #e2ded5;
+  background-color: #e5e8ed;
   background-image: none;
   border: none;
   box-shadow: inset 0 -1px 0 rgba(152, 118, 62, 0.16);
@@ -126,7 +134,7 @@ toolbarview > .top-bar box.collapse-spacing > headerbar {
 .sidebar-pane,
 overlay-split-view > .sidebar-pane,
 navigation-split-view > .sidebar-pane {
-  background-color: #e6e2d9;
+  background-color: #ebedf1;
   background-image: url("assets/sidebar-marble.png");
   background-repeat: repeat-y;
   background-position: top left;
@@ -170,7 +178,7 @@ placessidebar row:hover {
 placessidebar row:selected {
   background-color: rgba(38, 32, 24, 0.12);
   box-shadow: inset 0 0 0 1px rgba(158, 122, 62, 0.45);
-  color: #14120f;
+  color: #0d0e10;
 }
 
 .navigation-sidebar row:selected image,
@@ -190,7 +198,7 @@ overlay-split-view > separator {
 /* --- Nautilus / Files Path Bar & Selection Polish --- */
 .nautilus-window .path-bar-box,
 #NautilusPathBar {
-  background-color: rgba(246, 243, 236, 0.88);
+  background-color: rgba(248, 249, 251, 0.88);
   border: 1px solid rgba(152, 118, 62, 0.28);
   border-radius: 9px;
 }
@@ -212,12 +220,12 @@ flowboxchild {
 flowboxchild:selected {
   background-color: rgba(176, 138, 70, 0.18);
   box-shadow: inset 0 0 0 1px rgba(156, 118, 52, 0.56);
-  color: #14120f;
+  color: #0d0e10;
 }
 
 /* --- Popovers, Menus, Cards & Switches --- */
 popover.background > contents {
-  background-color: #f3f0e9;
+  background-color: #f6f7fa;
   border: 1px solid rgba(152, 118, 62, 0.32);
   box-shadow: 0 8px 22px rgba(24, 20, 14, 0.16);
   border-radius: 13px;
@@ -230,12 +238,12 @@ popover.menu modelbutton:hover {
 
 .card,
 list.boxed-list {
-  background-color: #f5f2eb;
+  background-color: #f8f9fb;
   border: 1px solid rgba(152, 118, 62, 0.20);
 }
 
 switch:checked {
-  background-color: #262018;
+  background-color: #16171a;
   background-image: linear-gradient(90deg, #1d1914, #3b3021);
 }
 
@@ -324,7 +332,7 @@ headerbar.default-decoration windowcontrols button > image,
   min-height: 24px;
   padding: 0;
   border-radius: 9999px;
-  background-color: rgba(246, 243, 236, 0.88);
+  background-color: rgba(248, 249, 251, 0.88);
   background-image: none;
   border: 1px solid rgba(108, 98, 82, 0.26);
   color: #1f1d19;

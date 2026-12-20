@@ -49,6 +49,8 @@ YARU_COLOR_MAP = {
     "rgba(233, 84, 32,": "rgba(188, 150, 91,",
     "rgba(211, 70, 21,": "rgba(163, 128, 76,",
     "rgba(226, 156, 131,": "rgba(200, 162, 104,",
+    "-st-accent-color": "#bc965b",
+    "-st-accent-fg-color": "#faf4e6",
 }
 
 GNOME_SHELL_OVERRIDES = r"""
@@ -131,7 +133,8 @@ GNOME_SHELL_OVERRIDES = r"""
 }
 
 /* --- Smoked Obsidian Pills (zero box-shadow blur -> silky 60/120fps animations!) --- */
-.quick-menu-toggle {
+.quick-menu-toggle,
+.quick-toggle-has-menu {
   background-color: transparent;
   border: none;
   box-shadow: none;
@@ -139,7 +142,9 @@ GNOME_SHELL_OVERRIDES = r"""
 
 .quick-toggle,
 .quick-menu-toggle .quick-toggle,
-.quick-menu-toggle .quick-toggle-arrow {
+.quick-menu-toggle .quick-toggle-arrow,
+.quick-toggle-has-menu .quick-toggle,
+.quick-toggle-has-menu .quick-toggle-menu-button {
   background-color: rgba(12, 12, 13, 0.86);
   color: #e9e7e2;
   box-shadow: none;
@@ -149,24 +154,30 @@ GNOME_SHELL_OVERRIDES = r"""
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.quick-menu-toggle .quick-toggle {
+.quick-menu-toggle .quick-toggle,
+.quick-toggle-has-menu .quick-toggle {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-right-width: 0px;
 }
 
 .quick-menu-toggle .quick-toggle:ltr:last-child,
-.quick-menu-toggle .quick-toggle:rtl:last-child {
+.quick-menu-toggle .quick-toggle:rtl:last-child,
+.quick-toggle-has-menu .quick-toggle:ltr:last-child,
+.quick-toggle-has-menu .quick-toggle:rtl:last-child {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.quick-menu-toggle .quick-toggle-arrow {
+.quick-menu-toggle .quick-toggle-arrow,
+.quick-toggle-has-menu .quick-toggle-menu-button {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left-color: rgba(255, 255, 255, 0.12);
 }
 
 .quick-toggle:hover,
 .quick-menu-toggle .quick-toggle:hover,
-.quick-menu-toggle .quick-toggle-arrow:hover {
+.quick-menu-toggle .quick-toggle-arrow:hover,
+.quick-toggle-has-menu .quick-toggle:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:hover {
   background-color: rgba(23, 23, 24, 0.92);
   border-color: rgba(190, 154, 98, 0.28);
   color: #faf6eb;
@@ -175,7 +186,9 @@ GNOME_SHELL_OVERRIDES = r"""
 /* --- Active Quick Toggles: Subdued Smoked Antique-Gold with Crisp Gold Rim --- */
 .quick-toggle:checked,
 .quick-menu-toggle .quick-toggle:checked,
-.quick-menu-toggle .quick-toggle-arrow:checked {
+.quick-menu-toggle .quick-toggle-arrow:checked,
+.quick-toggle-has-menu .quick-toggle:checked,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked {
   background-color: #382b19;
   background-gradient-direction: horizontal;
   background-gradient-start: #292014;
@@ -185,33 +198,45 @@ GNOME_SHELL_OVERRIDES = r"""
   box-shadow: none;
 }
 
-.quick-menu-toggle .quick-toggle:checked {
+.quick-menu-toggle .quick-toggle:checked,
+.quick-toggle-has-menu .quick-toggle:checked {
   border-right-width: 0px;
 }
 
 .quick-menu-toggle .quick-toggle:checked:ltr:last-child,
-.quick-menu-toggle .quick-toggle:checked:rtl:last-child {
+.quick-menu-toggle .quick-toggle:checked:rtl:last-child,
+.quick-toggle-has-menu .quick-toggle:checked:ltr:last-child,
+.quick-toggle-has-menu .quick-toggle:checked:rtl:last-child {
   border-right-width: 1px;
 }
 
 .quick-toggle:checked .quick-toggle-icon,
-.quick-menu-toggle .quick-toggle:checked .quick-toggle-icon {
+.quick-menu-toggle .quick-toggle:checked .quick-toggle-icon,
+.quick-toggle-has-menu .quick-toggle:checked .quick-toggle-icon {
   color: #e0be86;
 }
 
 .quick-toggle:checked .quick-toggle-subtitle,
-.quick-menu-toggle .quick-toggle:checked .quick-toggle-subtitle {
+.quick-menu-toggle .quick-toggle:checked .quick-toggle-subtitle,
+.quick-toggle-has-menu .quick-toggle:checked .quick-toggle-subtitle {
   color: rgba(244, 224, 174, 0.78);
 }
 
-.quick-menu-toggle .quick-toggle-arrow:checked {
+.quick-menu-toggle .quick-toggle-arrow:checked,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked {
   border: 1px solid rgba(200, 162, 104, 0.58);
   border-left-color: rgba(200, 162, 104, 0.34);
 }
 
+.quick-toggle-has-menu .quick-toggle-separator {
+  background-color: rgba(200, 162, 104, 0.24);
+}
+
 .quick-toggle:checked:hover,
 .quick-menu-toggle .quick-toggle:checked:hover,
-.quick-menu-toggle .quick-toggle-arrow:checked:hover {
+.quick-menu-toggle .quick-toggle-arrow:checked:hover,
+.quick-toggle-has-menu .quick-toggle:checked:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:hover {
   background-color: #493820;
   background-gradient-direction: horizontal;
   background-gradient-start: #362918;
@@ -222,7 +247,9 @@ GNOME_SHELL_OVERRIDES = r"""
 
 .quick-toggle:checked:active,
 .quick-menu-toggle .quick-toggle:checked:active,
-.quick-menu-toggle .quick-toggle-arrow:checked:active {
+.quick-menu-toggle .quick-toggle-arrow:checked:active,
+.quick-toggle-has-menu .quick-toggle:checked:active,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:active {
   background-color: #292014;
   background-gradient-direction: horizontal;
   background-gradient-start: #1f180e;

@@ -28,22 +28,38 @@ def crop_to_aspect(img, target_w, target_h):
     return c.resize((target_w, target_h), Image.Resampling.LANCZOS)
 
 
-def calibrate_calacatta(pil_img, gold_boost=1.35, contrast=1.05, brightness=1.0):
+def calibrate_calacatta(pil_img, gold_boost=1.35, contrast=1.08, brightness=1.0):
     """
-    Preserve 100% authentic matte-honed Calacatta alabaster stone grain while giving
-    the delicate warm gold mineral veins a gentle clarity lift so they read crisply behind UI pills.
+    Crisp Statuario / Gallery Pearl-White grading:
+    Neutralize warm beige/cream cast into cool pearl-white (#f4f5f7) with charcoal-silver
+    mineral veins and clean metallic champagne gold threads (zero ceramic/beige tint).
     """
     arr = np.asarray(pil_img.convert("RGB"), dtype=np.float32) / 255.0
     r, g, b = arr[..., 0], arr[..., 1], arr[..., 2]
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
 
-    # Identify warm gold veins gently (r > b by noticeable margin relative to neutral alabaster)
-    warm = np.clip(((r - b) - 0.065) * 7.5, 0.0, 1.0)
-    # Gently deepen & warm the gold mineral threads without shifting the alabaster stone field
-    arr[..., 0] = np.clip(r - warm * 0.04 * (gold_boost - 1.0), 0.0, 1.0)
-    arr[..., 1] = np.clip(g - warm * 0.14 * (gold_boost - 1.0), 0.0, 1.0)
-    arr[..., 2] = np.clip(b - warm * 0.34 * (gold_boost - 1.0), 0.0, 1.0)
+    # Separate distinct gold mineral veins from neutral/warm stone field
+    warmth = np.clip((r - b) - 0.04, 0.0, 1.0)
+    gold_mask = np.clip((warmth - 0.045) * 10.0, 0.0, 1.0)
 
-    out = Image.fromarray(np.clip(arr * 255.0, 0, 255).astype(np.uint8), mode="RGB")
+    # Cool pearl-white & silver-charcoal stone base
+    cool_r = lum * 0.992
+    cool_g = lum * 0.998
+    cool_b = np.clip(lum * 1.012, 0.0, 1.0)
+
+    # Clean champagne gold veins (boosted clarity without muddy brown shift)
+    g_lift = 0.04 * (gold_boost - 1.0)
+    gold_r = np.clip(lum * 1.06 + 0.04 + g_lift, 0.0, 1.0)
+    gold_g = np.clip(lum * 0.94 + g_lift * 0.4, 0.0, 1.0)
+    gold_b = np.clip(lum * 0.72 - g_lift * 0.6, 0.0, 1.0)
+
+    out_r = cool_r * (1.0 - gold_mask) + gold_r * gold_mask
+    out_g = cool_g * (1.0 - gold_mask) + gold_g * gold_mask
+    out_b = cool_b * (1.0 - gold_mask) + gold_b * gold_mask
+
+    res = np.stack([out_r, out_g, out_b], axis=-1)
+    res = np.clip((res - 0.02) / 0.96, 0.0, 1.0)
+    out = Image.fromarray((res * 255.0).astype(np.uint8), mode="RGB")
     if contrast != 1.0:
         out = ImageEnhance.Contrast(out).enhance(contrast)
     if brightness != 1.0:

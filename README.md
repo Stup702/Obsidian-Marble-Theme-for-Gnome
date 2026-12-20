@@ -2,19 +2,19 @@
 
 # Obsidian Gold Marble
 
-A subdued Italian marble and antique-gold theme suite for **GNOME 46 / Ubuntu 24.04 LTS**.
+A subdued Italian marble and antique-gold theme suite for **GNOME 46–50 / Ubuntu 24.04–26.04 LTS**.
 
 Started out trying to replace Ubuntu's dusty grey with something darker and calmer, got a little carried away with real stone textures, and ended up with a light–dark pair:
 
 - **Obsidian-Gold (Dark):**  Nero Portoro black-and-gold marble, volcanic obsidian surfaces (`#080909`), and antique bronze-gold accents.
-- **Obsidian-Gold-Light (Light):**  Calacatta Gold white marble, warm matte alabaster, and smoked obsidian-gold active controls (keeping the dark icons for contrast).
+- **Obsidian-Gold-Light (Light):**  Crisp Statuario pearl-white marble (`#f4f5f7`), charcoal-silver & champagne-gold veining, and jet-obsidian active controls (keeping the dark icons for contrast).
 - **Smoky Kintsugi (`--mode smoky`):** Procedural smoky gold-veined dark variant, kept as an alternate mode.
 - **Obsidian-Gold-Icons:** Matte-obsidian folders with brushed-gold rims and 26 vertical dark MIME/file icons.
 
 ### Compatibility
 
-- **Desktops:** Designed for **GNOME 46** (shell, Quick Settings, GDM login screen, and auto-sync are GNOME-only). The **GTK3 / GTK4 / Libadwaita** app themes work on other GTK desktops/WMs (XFCE, Cinnamon, MATE, Sway/Hyprland), and **Obsidian-Gold-Icons** works on any Linux desktop (no KDE/Qt theme included).
-- **Later GNOME versions (47+):** Icons and GTK3 work indefinitely, and GTK4/Libadwaita & GNOME Shell mostly carry over (you can re-run [`build_theme.py`](scripts/build_theme.py) / [`build_light_theme.py`](scripts/build_light_theme.py) on a newer release to refresh the base CSS). **Do not** install the prebuilt GNOME 46 GDM `.gresource` on GNOME 47+ — rebuild it on that system with [`build_gdm.py`](scripts/build_gdm.py) / [`build_light_theme.py`](scripts/build_light_theme.py) first.
+- **Desktops:** Built and verified on **Ubuntu 24.04 (GNOME 46)** and **Ubuntu 26.04 (GNOME 50.1)** (shell, Quick Settings, GDM login screen, and auto-sync are GNOME-only). The **GTK3 / GTK4 / Libadwaita** app themes work on other GTK desktops/WMs (XFCE, Cinnamon, MATE, Sway/Hyprland), and **Obsidian-Gold-Icons** works on any Linux desktop (no KDE/Qt theme included).
+- **Cross-version GNOME notes:** Icons and GTK3 work indefinitely, and GTK4/Libadwaita & GNOME Shell carry over cleanly when rebuilt on your target release via [`build_theme.py`](scripts/build_theme.py) / [`build_light_theme.py`](scripts/build_light_theme.py). **Do not** carry a prebuilt GDM `.gresource` across major GNOME versions — rebuild it on the target system with [`build_gdm.py`](scripts/build_gdm.py) / [`build_light_theme.py`](scripts/build_light_theme.py) (`libglib2.0-dev-bin` required) before running `install-gdm.sh`.
 
 ---
 
